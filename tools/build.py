@@ -55,10 +55,10 @@ def fix_vistas(t):
 s = fix_vistas(s)
 # 5. Botão de compra (Folha 11): checkout
 pend = lambda txt: f'<span class="pend">PENDENTE · {txt}</span>'
-caixa_old = '<a class="btn p" href="#comprar">Quero o LAVRA Essencial <span aria-hidden="true">→</span></a>\n<small>'
+caixa_old = '<a class="btn p" href="#comprar"><span>Quero o LAVRA Essencial</span><i aria-hidden="true"><b>→</b></i></a>\n<small>'
 assert caixa_old in s
 if CONFIG["checkout"]:
-    s = s.replace(caixa_old, f'<a class="btn p" href="{CONFIG["checkout"]}" rel="noopener">Quero o LAVRA Essencial <span aria-hidden="true">→</span></a>\n<small>')
+    s = s.replace(caixa_old, f'<a class="btn p" href="{CONFIG["checkout"]}" rel="noopener"><span>Quero o LAVRA Essencial</span><i aria-hidden="true"><b>→</b></i></a>\n<small>')
 else:
     s = s.replace(caixa_old, caixa_old.replace('<small>', pend('link do checkout da Hotmart') + '\n<small>'))
 # 6. Formulário: envio e ida para /obrigado/
