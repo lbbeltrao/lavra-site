@@ -8,7 +8,7 @@ Ao acessar nossas páginas, baixar materiais gratuitos ou adquirir o curso na pl
 
 ## 1. OBJETO E FORMATO DO CURSO
 1.1. O **LAVRA Essencial** é um curso exclusivamente **escrito e digital** (composto pelos Módulos 0 a 7, apostilas, modelos editáveis, checklists, casos fictícios de treino e biblioteca de comandos/prompts para Inteligência Artificial), hospedado na plataforma **Hotmart**.
-1.2. **Ausência de videoaulas e mentoria:** Esta edição não contém videoaulas gravadas nem inclui mentoria individual, consultoria jurídica, análise de casos concretos de clientes ou atendimento personalizado por WhatsApp/telefone.
+1.2. **Ausência de videoaulas e de atendimento individual:** Esta edição não contém videoaulas gravadas nem inclui acompanhamento individual, consultoria jurídica, análise de casos concretos de clientes ou atendimento personalizado por WhatsApp/telefone.
 1.3. **Suporte:** Eventuais dúvidas sobre o conteúdo pedagógico do curso poderão ser enviadas exclusivamente na área de comentários das aulas dentro da plataforma Hotmart, sem garantia de prazo máximo de resposta.
 
 ## 2. PRAZO DE ACESSO E GARANTIA
@@ -27,7 +27,7 @@ Ao acessar nossas páginas, baixar materiais gratuitos ou adquirir o curso na pl
 4.3. **Dever de conferência humana e sigilo:** A Inteligência Artificial pode cometer erros. Todo resultado gerado pelos prompts é meramente preparatório e deve ser rigorosamente conferido pelo profissional antes de qualquer uso. O aluno compromete-se a **não inserir dados pessoais sensíveis ou documentos reais de clientes sem anonimização prévia**, em respeito à LGPD.
 
 ## 5. PROPRIEDADE INTELECTUAL E PROIBIÇÃO DE COMPARTILHAMENTO
-5.1. Todos os textos, metodologia L.A.V.R.A., prompts, fluxogramas, casos fictícios e materiais visuais são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998) e pela Lei de Propriedade Industrial.
+5.1. Os textos, apostilas, modelos, prompts, fluxogramas, casos fictícios e materiais visuais do curso são obras protegidas pela Lei de Direitos Autorais (Lei nº 9.610/1998). A proteção recai sobre esses materiais, na forma em que foram escritos e desenhados; ideias e métodos, como tais, não são objeto de direito autoral (art. 8º, I, da mesma lei). A marca Sistema L.A.V.R.A. está em processo de registro no INPI, nos termos da Lei de Propriedade Industrial (Lei nº 9.279/1996).
 5.2. É concedida ao aluno licença de uso individual para aplicar os modelos editáveis em seus próprios atendimentos profissionais. É **expressamente proibido** copiar, revender, distribuir gratuitamente, ratear o login, publicar em grupos ou utilizar os textos e prompts do curso para criar produtos concorrentes ou treinar modelos de IA públicos.
 
 ## 6. DISPOSIÇÕES GERAIS E FORO

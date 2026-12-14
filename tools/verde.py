@@ -200,6 +200,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)
 .er{min-height:0;font-size:14px;color:#B42318}.er:empty{display:none}[data-tema=noite] .er{color:#FCA5A5}
 .obr{max-width:44em}.obr .hon{margin-top:36px;display:grid;gap:18px;justify-items:start}
 .leg{max-width:46em}.leg h1{font:400 var(--t2)/1.12 var(--tit);margin-bottom:28px}.leg h2{font:400 var(--t4)/1.25 var(--tit);margin:44px 0 14px;padding-top:24px;border-top:1px solid var(--ln)}.leg h3{font:600 17px/1.5 var(--sans);color:var(--ink);margin:26px 0 8px}.leg p,.leg li{font-size:17px;text-wrap:pretty}.leg p+p{margin-top:14px}.leg ul{display:grid;gap:8px;margin:14px 0}.leg li{padding-left:22px;position:relative}.leg li::before{content:"";position:absolute;left:2px;top:.85em;width:10px;height:1px;background:var(--ac)}.leg strong{color:var(--ink);font-weight:600}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;background:var(--pn);color:var(--ink);border:1px solid var(--ln2);text-decoration:none;font:14px/1.25 var(--sans);box-shadow:0 14px 30px -22px rgba(0,0,0,.45);transition:border-color .3s,bottom .35s var(--ease),transform .3s var(--ease),opacity .3s}
+.wa:hover{border-color:var(--ac);transform:translateY(-2px)}.wa:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.wa .ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--ac);color:var(--ac)}.wa .ic svg{width:18px;height:18px}
+.wa small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.wa b{font-weight:600}
+body:has(.bar.on) .wa{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body:has(.ck:not([hidden])) .wa{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){.wa{padding:6px}.wa .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}body.dig .wa{opacity:0;pointer-events:none}}
+.ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;margin:0 auto;max-width:760px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 12px 10px 18px;background:var(--pn);color:var(--tx);border:1px solid var(--ln2);box-shadow:0 18px 40px -24px rgba(0,0,0,.5);font:14px/1.5 var(--sans)}
+.ck[hidden]{display:none}.ck .t{flex:1 1 240px;color:var(--ink);font-weight:600}.ck .m{flex:1 1 100%;order:3;font-size:14px;max-height:40vh;overflow:auto;padding-bottom:6px}
+.ck .bs{display:flex;gap:8px;align-items:center}.ck button{font:600 14px var(--sans);min-height:44px;padding:0 18px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--ln2)}
+.ck button.ok{background:var(--ac);border-color:var(--ac);color:var(--on)}.ck button.dt{border:0;padding:0 6px;font-weight:400;text-decoration:underline;text-underline-offset:4px;color:var(--mu)}
+.ck button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+body:has(.ck:not([hidden])) .bar{transform:translateY(110%)}
+footer button.lk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media print{.wa,.ck{display:none}}
 """
 
 def head(title, desc):
@@ -228,7 +243,7 @@ FOOT = '''<footer><div class="in gut"><div><div class="lg"><svg aria-hidden="tru
 <p>Laura Beltrão · Advogada (OAB/MG) e corretora de imóveis · CRECI-MG nº&nbsp;13359</p>
 <p>Sistema L.A.V.R.A. · marca em processo de registro no INPI</p></div>
 <div><p>Não é parecer jurídico. Resultados dependem do caso, do cartório e de quem aplica o método. Documentos exibidos são fictícios, para uso em treino.</p>
-<p><a href="/termos/">Termos de Uso</a> · <a href="/privacidade/">Política de Privacidade</a> · Pagamento e entrega pela Hotmart</p></div></div></footer>'''
+<p><a href="/termos/">Termos de Uso</a> · <a href="/privacidade/">Política de Privacidade</a> · <button type="button" class="lk" data-ck>Cookies</button> · Pagamento e entrega pela Hotmart</p></div></div></footer>'''
 
 JS_BASE = r"""
 (function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,$$=function(s){return [].slice.call(document.querySelectorAll(s))};
@@ -269,7 +284,7 @@ METODO = [
  ('A','Análise','triagem · não é parecer','Ler a matrícula e as certidões numa triagem inicial. A IA ajuda a destrinchar, e você confere cada resposta.'),
  ('V','Viabilidade','a pendência, não o imóvel','Dar a cada pendência o seu estado: o que falta saber, o que falta confirmar, o que pede especialista e o que já está documentado.'),
  ('R','Regularização','se for preciso','As rotas de regularização e os modelos de pedido, com o caminho de cada pendência e o profissional ou órgão certo.'),
- ('A','Aprovação','pelo cartório ou órgão competente','Dossiê do imóvel, mensagem ao cliente e proposta do seu serviço. A aprovação é do cartório ou do órgão competente.'),
+ ('A','Ação e aprovação','pelo cartório ou órgão competente','Dossiê do imóvel, mensagem ao cliente e proposta do seu serviço. A aprovação é do cartório ou do órgão competente.'),
 ]
 JS_MET = r"""
 (function(){var D=%s,bs=[].slice.call(document.querySelectorAll('.lpl button')),v=document.getElementById('lpv');
@@ -440,6 +455,30 @@ def legal(arq, titulo):
     h += FOOT + '</body></html>'
     return h
 
+EXTRA = r"""<a class="wa" id="wa" href="https://wa.me/5531999616444?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20LAVRA%20Essencial." target="_blank" rel="noopener" aria-label="Dúvidas antes de comprar? Fale no WhatsApp"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.6a8.2 8.2 0 0 1-12.1 7.2L4 20l1.3-3.7A8.2 8.2 0 1 1 20 11.6Z"/><path d="M9 9.2c0 2.9 2.3 5.6 5.6 5.8l1-1.3-1.8-1-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-1-1.8L9.2 9"/></svg></span><span class="tx"><small>WhatsApp</small><b>Dúvidas antes de comprar?</b></span></a>
+<div class="ck" id="ck" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-m" hidden><p class="t" id="ck-t">Cookies de anúncio só se você aceitar.</p>
+<p class="m" id="ck-m" hidden>Podemos usar o pixel da Meta e a tag do Google Ads para medir o resultado dos nossos anúncios e mostrar o anúncio de novo a quem visitou o site. Se você aceitar, um identificador fica gravado no seu navegador, e o endereço IP, a página visitada, a ação feita na página e dados do navegador e do aparelho são enviados à Meta e ao Google, nos Estados Unidos. Se recusar, nada é carregado e o site funciona do mesmo jeito. Você pode mudar a escolha quando quiser no link “Cookies”, no fim da página. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p>
+<div class="bs"><button type="button" class="ok" id="ck-s">Aceitar</button><button type="button" id="ck-n">Recusar</button><button type="button" class="dt" id="ck-d" aria-expanded="false" aria-controls="ck-m">Detalhes</button></div></div>
+<script>(function(){
+/* IDs entram quando a Laura passar (pixel da Meta e tag do Google Ads do LAVRA). Vazios: nada é carregado. */
+var META='',GADS='',K='lavra_cookies',on=false;
+function le(){try{var v=JSON.parse(localStorage.getItem(K)||'null');return v&&v.escolha}catch(e){return null}}
+function grava(e){try{localStorage.setItem(K,JSON.stringify({escolha:e,em:new Date().toISOString()}))}catch(x){}}
+function sc(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s)}
+function liga(){if(on)return;on=true;
+ if(META){var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];fbq('set','autoConfig',false,META);fbq('init',META);fbq('track','PageView');sc('https://connect.facebook.net/en_US/fbevents.js')}
+ if(GADS){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GADS);sc('https://www.googletagmanager.com/gtag/js?id='+GADS)}}
+function desliga(){var d=location.hostname.replace(/^www\./,'');['_fbp','_fbc','_gcl_au','_gcl_aw'].forEach(function(c){['','; domain=.'+d].forEach(function(x){document.cookie=c+'=; Max-Age=0; path=/'+x})});if(window.fbq)fbq('consent','revoke');if(window.gtag)gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})}
+var a=document.getElementById('ck'),m=document.getElementById('ck-m'),d=document.getElementById('ck-d');
+document.getElementById('ck-s').onclick=function(){grava('aceitou');a.hidden=true;liga()};
+document.getElementById('ck-n').onclick=function(){grava('recusou');a.hidden=true;if(on)desliga()};
+d.onclick=function(){var ab=m.hidden;m.hidden=!ab;d.setAttribute('aria-expanded',String(ab))};
+[].forEach.call(document.querySelectorAll('[data-ck]'),function(b){b.onclick=function(){a.hidden=false;document.getElementById('ck-s').focus()}});
+var e=le();if(e==='aceitou')liga();else if(!e)a.hidden=false;
+document.addEventListener('focusin',function(v){if(v.target.matches('input,textarea'))document.body.classList.add('dig')});
+document.addEventListener('focusout',function(){document.body.classList.remove('dig')});
+})();</script>"""
+
 PAGS = {'index.html': venda, 'captura/index.html': captura, 'obrigado/index.html': obrigado,
         'termos/index.html': lambda: legal('Termos-de-Uso-LAVRA.md','Termos de Uso'),
         'privacidade/index.html': lambda: legal('Politica-de-Privacidade-LAVRA.md','Política de Privacidade')}
@@ -447,5 +486,5 @@ for base in ('', 'previa-verde'):
     for rel, fn in PAGS.items():
         if base and rel.split('/')[0] in ('termos','privacidade','obrigado'): continue
         dst = os.path.join(ROOT, base, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
-        open(dst, 'w').write(fn())
+        open(dst, 'w').write(fn().replace('</body></html>', EXTRA + '</body></html>'))
 print('ok')
