@@ -188,7 +188,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)
 .frm input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .frm .ok{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;font:400 14px/1.55 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx)}
 .frm .ok input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}
-.frm .bx{width:100%}.frm .bx[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.frm .bx{width:100%}
 .frm .lgpd{font-size:13px;line-height:1.6;color:var(--mu)}
 .frm .hp{position:absolute;left:-9999px}
 @media(min-width:760px){.lpl button .w{display:block}.mods{grid-template-columns:1fr 1fr;column-gap:48px}.cov{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -393,13 +393,13 @@ def captura():
 <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
 <input class="hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="ok"><input type="checkbox" name="aceite" id="aceite"><span>Quero receber a Matrícula de treino 18.742, o Checklist de certidões e e-mails sobre o Sistema L.A.V.R.A. Li e concordo com a <a href="/privacidade/">Política de Privacidade</a>.</span></label>
-<button class="bx ac" type="submit" aria-disabled="true"><span>Quero meu material de treino</span><i aria-hidden="true"><b>→</b></i></button>
+<button class="bx ac" type="submit"><span>Quero meu material de treino</span><i aria-hidden="true"><b>→</b></i></button>
 <p class="er" id="er" role="alert" aria-live="polite"></p><span class="pend">Pendente · envio do e-mail (Resend) ainda não ligado</span>
 <p class="lgpd">Seus dados (nome e e-mail) são tratados por LUMEN DIGITAL LTDA, CNPJ 64.109.934/0001-49, só para enviar este material e conteúdos sobre o Sistema L.A.V.R.A. Não vendemos nem repassamos seus dados. Você pode sair da lista a qualquer momento pelo link no fim de cada e-mail, ou pedir acesso, correção ou exclusão dos seus dados em contato@sistemalavra.com.br. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p></form>
 </div></div></section></main>'''
     h += FOOT.replace('Curso oferecido','Conteúdo oferecido').replace('Não é parecer jurídico. Resultados','Material fictício, só para treino. O gabarito do caso faz parte do curso LAVRA Essencial. Não é parecer jurídico e não substitui a análise de advogado ou do cartório. Resultados')
     h += f'<script>{JS_BASE}</script>'
-    h += r'''<script>(function(){var f=document.getElementById('frm'),c=document.getElementById('aceite'),b=f.querySelector('button');c.addEventListener('change',function(){b.setAttribute('aria-disabled',c.checked?'false':'true')});f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('er'),n=f.nome,m=f.email;if(!n.value.trim()){er.textContent='Escreva seu nome.';n.focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){er.textContent='Confira o e-mail: parece incompleto.';m.focus();return}if(!c.checked){er.textContent='Marque o aceite para receber o material.';c.focus();return}if(f.empresa.value){return}er.textContent='';b.disabled=true;fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:n.value.trim(),email:m.value.trim(),aceite:true})}).then(function(r){if(r.ok){location.href='/obrigado/'}else{throw 0}}).catch(function(){b.disabled=false;er.textContent='Não conseguimos enviar agora. Tente de novo em alguns minutos ou escreva para contato@sistemalavra.com.br.'})})})();</script>'''
+    h += r'''<script>(function(){var f=document.getElementById('frm'),c=document.getElementById('aceite'),b=f.querySelector('button');c.addEventListener('change',function(){if(c.checked)document.getElementById('er').textContent=''});f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('er'),n=f.nome,m=f.email;if(!n.value.trim()){er.textContent='Escreva seu nome.';n.focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){er.textContent='Confira o e-mail: parece incompleto.';m.focus();return}if(!c.checked){er.textContent='Marque o aceite para receber o material.';c.focus();return}if(f.empresa.value){return}er.textContent='';b.disabled=true;fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:n.value.trim(),email:m.value.trim(),aceite:true})}).then(function(r){if(r.ok){location.href='/obrigado/'}else{throw 0}}).catch(function(){b.disabled=false;er.textContent='Não conseguimos enviar agora. Tente de novo em alguns minutos ou escreva para contato@sistemalavra.com.br.'})})})();</script>'''
     h += '</body></html>'
     return h
 
