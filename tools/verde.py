@@ -10,8 +10,12 @@ ICON = re.search(r'<link rel="icon"[^>]*>', SRC).group(0)
 MARCA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 128 138"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 V119 Q7 131 19 131 H109 Q121 131 121 119 V56"/><path d="M121 9 H59 Q47 9 47 21 V93 H86"/></g></symbol></svg>'
 
 CSS = r"""
-:root{--bg:#FAF9F5;--pn:#FFFFFF;--ink:#17201B;--tx:#3D4741;--mu:#5E6862;--ln:#E4E2DA;--ln2:#CFCBBF;
+:root{color-scheme:light;--bg:#F8F9FA;--pn:#FFFFFF;--ink:#1E242B;--tx:#4A5568;--mu:#5F6B7A;--ln:#E5E9EC;--ln2:#C9D1D8;
 --ac:#1A4331;--ac2:#123326;--mn:#E6F0EC;--on:#FFFFFF;
+--tit:'Marcellus',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-tema=noite]{color-scheme:dark;--bg:#13171A;--pn:#1C2226;--ink:#F1F5F9;--tx:#CBD5E1;--mu:#94A3B8;--ln:#2A3238;--ln2:#3D4850;
+--ac:#8FD3B6;--ac2:#B3E3CD;--mn:#1E3A30;--on:#13171A;}
+:root{
 --tit:'Marcellus',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -33,7 +37,9 @@ h1 em,h2 em{font-style:normal;color:var(--ac)}
 .bx i b{font-weight:400;text-shadow:-54px 0 0 currentColor;transition:transform .45s var(--ease)}
 .bx:hover i b,.bx:focus-visible i b{transform:translateX(54px)}
 .bx.ac{background:var(--ac);border-color:var(--ac);color:var(--on)}.bx.ac:hover{background:var(--ac2);border-color:var(--ac2)}
-.bx.ac i{border-left-color:rgba(255,255,255,.28)}
+.bx.ac i{border-left-color:color-mix(in srgb,var(--on) 28%,transparent)}
+.tema{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--ln);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s,color .3s}.tema:hover{border-color:var(--ink)}.tema:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.tema svg{width:18px;height:18px}.tema .sol{display:none}[data-tema=noite] .tema .lua{display:none}[data-tema=noite] .tema .sol{display:block}
+body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ease),border-color .5s var(--ease),color .5s var(--ease)}
 /* topo */
 .top{position:fixed;top:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
@@ -196,7 +202,7 @@ def head(title, desc):
     return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
-<meta name="theme-color" content="#FAF9F5">{ICON}
+<meta name="theme-color" content="#F8F9FA"><script>try{{if(localStorage.getItem("lavra-tema")==="noite")document.documentElement.dataset.tema="noite"}}catch(e){{}}</script>{ICON}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{MARCA}'''
@@ -208,7 +214,7 @@ def topo(venda=True):
     nav = '<a href="#leitura">A leitura</a><a href="#metodo">O método</a><a href="#recebe">O que você recebe</a><a href="#duvidas">Dúvidas</a>' if venda else ''
     cta = bx('Quero o LAVRA', '#comprar') if venda else bx('Conhecer o curso', '../')
     return f'''<header class="top"><div class="in gut"><a class="logo" href="#topo" aria-label="Sistema LAVRA"><svg aria-hidden="true"><use href="#marca"/></svg><span>Sistema <b>LAVRA</b></span></a>
-<nav class="nav" aria-label="Seções">{nav}</nav><div class="go"><a class="ent" href="#entrar" title="Área do aluno: o link entra quando o curso for publicado">Entrar</a>{cta}</div></div></header>'''
+<nav class="nav" aria-label="Seções">{nav}</nav><div class="go"><button class="tema" type="button" aria-label="Modo noite" aria-pressed="false" onclick="var r=document.documentElement,n=r.dataset.tema!==\'noite\';if(n)r.dataset.tema=\'noite\';else delete r.dataset.tema;this.setAttribute(\'aria-pressed\',n);this.setAttribute(\'aria-label\',n?\'Modo dia\':\'Modo noite\');try{{localStorage.setItem(\'lavra-tema\',n?\'noite\':\'dia\')}}catch(e){{}}"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="ent" href="#entrar" title="Área do aluno: o link entra quando o curso for publicado">Entrar</a>{cta}</div></div></header>'''
 
 def kick(n, nome):
     return f'<div class="kick rot rv"><span><b>0{n}</b> · {nome}</span><span class="num">0{n} / 06</span></div>'
