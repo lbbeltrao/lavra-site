@@ -4,19 +4,20 @@
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOTO = open('/tmp/foto.txt').read().strip()
-SRC = open(os.path.join(ROOT, 'index.html')).read()
-ICON = re.search(r'<link rel="icon"[^>]*>', SRC).group(0)
+import html as H
+FONTE = os.path.join(ROOT, 'tools', 'fonte')
+FOTO = open(os.path.join(FONTE, 'foto.txt')).read().strip()
+ICON = open(os.path.join(FONTE, 'icon.txt')).read().strip()
+LEGAL = os.path.join(ROOT, 'tools', 'legal')
 MARCA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 128 138"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 V119 Q7 131 19 131 H109 Q121 131 121 119 V56"/><path d="M121 9 H59 Q47 9 47 21 V93 H86"/></g></symbol></svg>'
 
 CSS = r"""
 :root{color-scheme:light;--bg:#F8F9FA;--pn:#FFFFFF;--ink:#1E242B;--tx:#4A5568;--mu:#5F6B7A;--ln:#E5E9EC;--ln2:#C9D1D8;
 --ac:#1A4331;--ac2:#123326;--mn:#E6F0EC;--on:#FFFFFF;
+--t1:clamp(38px,4.3vw,60px);--t2:clamp(32px,3.9vw,52px);--t3:clamp(26px,2.4vw,34px);--t4:clamp(22px,1.9vw,26px);--t5:clamp(18px,1.5vw,20px);--n1:clamp(40px,4vw,52px);--pad:clamp(24px,3vw,40px);
 --tit:'Marcellus',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-tema=noite]{color-scheme:dark;--bg:#13171A;--pn:#1C2226;--ink:#F1F5F9;--tx:#CBD5E1;--mu:#94A3B8;--ln:#2A3238;--ln2:#3D4850;
 --ac:#8FD3B6;--ac2:#B3E3CD;--mn:#1E3A30;--on:#13171A;}
-:root{
---tit:'Marcellus',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -25,8 +26,8 @@ body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.7 var(--sans);ove
 .in{max-width:1240px;margin:0 auto;width:100%}
 .rot{font:500 12px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mu)}
 h1,h2,h3{font-family:var(--tit);font-weight:400;color:var(--ink);letter-spacing:.01em;text-wrap:balance}
-h1{font-size:clamp(38px,4.3vw,60px);line-height:1.1}
-h2{font-size:clamp(32px,3.9vw,52px);line-height:1.12}
+h1{font-size:var(--t1);line-height:1.1}
+h2{font-size:var(--t2);line-height:1.12}
 h1 em,h2 em{font-style:normal;color:var(--ac)}
 .num{font-variant-numeric:tabular-nums}
 /* botão Sentinela: retângulo limpo, seta em caixa que desliza */
@@ -64,7 +65,7 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 /* 01 abertura */
 .hero .g{display:grid;gap:48px}
 .preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:28px}
-.preco .v{font:400 clamp(40px,4vw,52px)/1 var(--sans);letter-spacing:-.02em;color:var(--ac)}
+.preco .v{font:400 var(--n1)/1 var(--sans);letter-spacing:-.02em;color:var(--ac)}
 .preco .p{font-size:15px;color:var(--mu)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .lema{margin-top:22px;font-size:15px;color:var(--mu)}
@@ -74,7 +75,7 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .cov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);align-self:start}
 .cov li{padding:18px 0;border-bottom:1px solid var(--ln)}
 .cov li:nth-child(odd){padding-right:16px}
-.cov b{display:block;font:400 clamp(40px,4vw,56px)/1 var(--sans);letter-spacing:-.03em;color:var(--ac)}
+.cov b{display:block;font:400 var(--n1)/1 var(--sans);letter-spacing:-.03em;color:var(--ac)}
 .cov span{display:block;margin-top:8px;font-size:15px;color:var(--tx)}
 /* 02 matrícula */
 .mt{display:grid;border:1px solid var(--ln);background:var(--pn)}
@@ -83,13 +84,13 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .atos{display:grid}
 .ato{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:baseline;width:100%;min-height:56px;padding:14px 20px;border:0;border-bottom:1px solid var(--ln);background:none;text-align:left;font:15px/1.55 var(--sans);color:var(--tx);cursor:pointer;position:relative;transition:background .35s,color .35s}
 .ato:last-child{border-bottom:0}
-.ato b{font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--ink)}
+.ato b{font-weight:600;font-size:12px;letter-spacing:.12em;color:var(--ink)}
 .ato::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);transform:scaleY(0);transition:transform .45s var(--ease)}
 .ato:hover{background:var(--bg)}
 .ato[aria-selected=true]{background:var(--mn);color:var(--ink)}.ato[aria-selected=true]::before{transform:scaleY(1)}
 .ato:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .il{letter-spacing:.02em;color:var(--mu)}
-.lei{display:flex;flex-direction:column;padding:clamp(22px,3vw,36px);background:var(--bg);border-top:1px solid var(--ln)}
+.lei{display:flex;flex-direction:column;padding:var(--pad);background:var(--bg);border-top:1px solid var(--ln)}
 .fade{transition:opacity .35s var(--ease),transform .35s var(--ease)}.fade.out{opacity:0;transform:translateY(6px)}
 .lei .t{font:400 clamp(26px,2.4vw,34px)/1.15 var(--tit);color:var(--ink)}
 .lei dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin-top:20px;font-size:15px}
@@ -111,36 +112,36 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .lpl button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:84px;padding:12px 14px;border:0;border-right:1px solid var(--ln);background:none;color:var(--mu);font:inherit;text-align:left;cursor:pointer;transition:background .35s,color .35s}
 .lpl button:last-child{border-right:0}
 .lpl button .l{font:400 clamp(30px,3vw,44px)/1 var(--tit);letter-spacing:.06em;color:inherit}
-.lpl button .w{font-size:13px;display:none}
+.lpl button .w{font-size:14px;display:none}
 .lpl button[aria-selected=true]{color:var(--ac);background:var(--mn)}
 .lpl button i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .lpl button[aria-selected=true] i{transform:scaleX(1)}
 .lpl button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-.lpv{display:grid;align-content:end;min-height:300px;padding:clamp(24px,3.4vw,48px)}
+.lpv{display:grid;align-content:end;min-height:300px;padding:var(--pad)}
 .lpv .rot b{color:var(--ac);font-weight:600}
-.lpv h3{margin-top:14px;font-size:clamp(32px,3.4vw,48px);line-height:1.1}
+.lpv h3{margin-top:14px;font-size:var(--t3);line-height:1.15}
 .lpv h3 small{display:block;margin-top:6px;font:400 15px var(--sans);letter-spacing:.04em;color:var(--mu)}
 .lpv p{margin-top:16px;max-width:34em;text-wrap:pretty}
-.lpv .tg{display:inline-block;margin-top:18px;padding:4px 12px;background:var(--mn);color:var(--ac);font-size:13px;justify-self:start}
+.lpv .tg{display:inline-block;margin-top:18px;padding:4px 12px;background:var(--mn);color:var(--ac);font-size:14px;justify-self:start}
 /* 04 módulos */
 .mods{display:grid;border-top:1px solid var(--ink)}
 .mods li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--ln)}
 .mods .m{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);font-weight:600;padding-top:6px}
-.mods h3{font-size:clamp(22px,1.9vw,26px);line-height:1.2}
+.mods h3{font-size:var(--t4);line-height:1.2}
 .mods p{margin-top:6px;font-size:15px;color:var(--tx);text-wrap:pretty}
 .hon{margin-top:28px;padding:16px 20px;background:var(--mn);color:var(--ink);font-size:15px;max-width:52em}
 /* 05 autora + oferta */
 .duo{display:grid;gap:40px}
 .bio{display:grid;gap:24px;align-content:start}
 .bio img{width:168px;height:168px;border-radius:50%;object-fit:cover}
-.bio h2{font-size:clamp(28px,3vw,40px)}
+.bio h2{font-size:var(--t2)}
 .bio p{text-wrap:pretty}
 .bio .cr{font-size:15px;color:var(--mu);border-top:1px solid var(--ln);padding-top:18px}
-.of{display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,40px);border:1px solid var(--ac);background:var(--pn)}
+.of{display:flex;flex-direction:column;gap:18px;padding:var(--pad);border:1px solid var(--ac);background:var(--pn)}
 .of .pk{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .of .pk .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);background:var(--mn);padding:3px 10px}
-.of h3{font-size:clamp(26px,2.4vw,34px)}
-.of .pr{font:400 clamp(48px,5vw,68px)/1 var(--sans);letter-spacing:-.03em;color:var(--ac)}
+.of h3{font-size:var(--t3);line-height:1.2}
+.of .pr{font:400 clamp(40px,4.3vw,60px)/1 var(--sans);letter-spacing:-.03em;color:var(--ac)}
 .of .pr small{display:block;margin-top:10px;font-size:15px;letter-spacing:0;color:var(--mu)}
 .of ul{display:grid;border-top:1px solid var(--ln)}
 .of li{padding:12px 0 12px 26px;border-bottom:1px solid var(--ln);font-size:15px;position:relative}
@@ -157,7 +158,7 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .gar{margin-top:20px;padding:16px 20px;border:1px solid var(--ln);background:var(--pn);font-size:15px}
 .faq{border-top:1px solid var(--ink)}
 details{border-bottom:1px solid var(--ln)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font:400 clamp(18px,1.5vw,20px)/1.35 var(--tit);color:var(--ink)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font:400 var(--t5)/1.35 var(--tit);color:var(--ink)}
 summary::-webkit-details-marker{display:none}
 summary .x{font:300 22px var(--sans);color:var(--ac);transition:transform .35s var(--ease)}
 details[open] summary .x{transform:rotate(45deg)}
@@ -169,19 +170,19 @@ details[open] .dz{grid-template-rows:1fr}
 /* rodapé claro */
 footer{padding-block:40px 120px;border-top:1px solid var(--ln);background:var(--bg);font-size:14px;color:var(--mu)}
 footer .in{display:grid;gap:20px}
-footer .lg{display:flex;align-items:center;gap:10px;color:var(--ac);font:400 18px var(--tit)}footer .lg svg{width:16px;height:18px}
+footer .lg{display:flex;align-items:center;gap:10px;color:var(--ac);font:400 21px var(--tit)}footer .lg svg{width:16px;height:18px}
 footer p+p{margin-top:6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--ln2)}
 /* barra do celular */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .5s var(--ease)}
 .bar.on{transform:none}
-.bar .v{font:400 20px var(--sans);color:var(--ac);white-space:nowrap}.bar .v small{display:block;font-size:11px;color:var(--mu);letter-spacing:.04em}
+.bar .v{font:400 20px var(--sans);color:var(--ac);white-space:nowrap}.bar .v small{display:block;font-size:12px;color:var(--mu);letter-spacing:.04em}
 .bar .bx{flex:1}
 /* captura */
 .cap .g{display:grid;gap:48px}
 .cap ul.rec{display:grid;border-top:1px solid var(--ink);margin-top:36px}
 .cap ul.rec li{padding:18px 0;border-bottom:1px solid var(--ln);font-size:15px}.cap ul.rec b{display:block;font:400 20px var(--tit);color:var(--ink);margin-bottom:4px}
-.frm{display:grid;gap:16px;padding:clamp(24px,3vw,40px);border:1px solid var(--ln);background:var(--pn);align-self:start}
+.frm{display:grid;gap:16px;padding:var(--pad);border:1px solid var(--ln);background:var(--pn);align-self:start}
 .frm label{display:grid;gap:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
 .frm input[type=text],.frm input[type=email]{font:400 17px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--ln2);min-height:52px;padding:0 14px;border-radius:0;width:100%}
 .frm input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -196,6 +197,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)
 .mt{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.lei{border-top:0;border-left:1px solid var(--ln)}
 .lp{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:start}
 .dois{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}.cap .g{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:72px}}
+.er{min-height:0;font-size:14px;color:#B42318}.er:empty{display:none}[data-tema=noite] .er{color:#FCA5A5}
+.obr{max-width:44em}.obr .hon{margin-top:36px;display:grid;gap:18px;justify-items:start}
+.leg{max-width:46em}.leg h1{font:400 var(--t2)/1.12 var(--tit);margin-bottom:28px}.leg h2{font:400 var(--t4)/1.25 var(--tit);margin:44px 0 14px;padding-top:24px;border-top:1px solid var(--ln)}.leg h3{font:600 17px/1.5 var(--sans);color:var(--ink);margin:26px 0 8px}.leg p,.leg li{font-size:17px;text-wrap:pretty}.leg p+p{margin-top:14px}.leg ul{display:grid;gap:8px;margin:14px 0}.leg li{padding-left:22px;position:relative}.leg li::before{content:"";position:absolute;left:2px;top:.85em;width:10px;height:1px;background:var(--ac)}.leg strong{color:var(--ink);font-weight:600}
 """
 
 def head(title, desc):
@@ -390,17 +394,58 @@ def captura():
 <input class="hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label class="ok"><input type="checkbox" name="aceite" id="aceite"><span>Quero receber a Matrícula de treino 18.742, o Checklist de certidões e e-mails sobre o Sistema L.A.V.R.A. Li e concordo com a <a href="/privacidade/">Política de Privacidade</a>.</span></label>
 <button class="bx ac" type="submit" aria-disabled="true"><span>Quero meu material de treino</span><i aria-hidden="true"><b>→</b></i></button>
-<span class="pend">Pendente · envio do e-mail (Resend) ainda não ligado</span>
+<p class="er" id="er" role="alert" aria-live="polite"></p><span class="pend">Pendente · envio do e-mail (Resend) ainda não ligado</span>
 <p class="lgpd">Seus dados (nome e e-mail) são tratados por LUMEN DIGITAL LTDA, CNPJ 64.109.934/0001-49, só para enviar este material e conteúdos sobre o Sistema L.A.V.R.A. Não vendemos nem repassamos seus dados. Você pode sair da lista a qualquer momento pelo link no fim de cada e-mail, ou pedir acesso, correção ou exclusão dos seus dados em contato@sistemalavra.com.br. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p></form>
 </div></div></section></main>'''
     h += FOOT.replace('Curso oferecido','Conteúdo oferecido').replace('Não é parecer jurídico. Resultados','Material fictício, só para treino. O gabarito do caso faz parte do curso LAVRA Essencial. Não é parecer jurídico e não substitui a análise de advogado ou do cartório. Resultados')
     h += f'<script>{JS_BASE}</script>'
-    h += r'''<script>(function(){var f=document.getElementById('frm'),c=document.getElementById('aceite'),b=f.querySelector('button');c.addEventListener('change',function(){b.setAttribute('aria-disabled',c.checked?'false':'true')});f.addEventListener('submit',function(e){e.preventDefault();if(!c.checked){c.focus();return}})})();</script>'''
+    h += r'''<script>(function(){var f=document.getElementById('frm'),c=document.getElementById('aceite'),b=f.querySelector('button');c.addEventListener('change',function(){b.setAttribute('aria-disabled',c.checked?'false':'true')});f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('er'),n=f.nome,m=f.email;if(!n.value.trim()){er.textContent='Escreva seu nome.';n.focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){er.textContent='Confira o e-mail: parece incompleto.';m.focus();return}if(!c.checked){er.textContent='Marque o aceite para receber o material.';c.focus();return}if(f.empresa.value){return}er.textContent='';b.disabled=true;fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:n.value.trim(),email:m.value.trim(),aceite:true})}).then(function(r){if(r.ok){location.href='/obrigado/'}else{throw 0}}).catch(function(){b.disabled=false;er.textContent='Não conseguimos enviar agora. Tente de novo em alguns minutos ou escreva para contato@sistemalavra.com.br.'})})})();</script>'''
     h += '</body></html>'
     return h
 
-out = os.path.join(ROOT, 'previa-verde')
-os.makedirs(os.path.join(out, 'captura'), exist_ok=True)
-open(os.path.join(out, 'index.html'), 'w').write(venda())
-open(os.path.join(out, 'captura', 'index.html'), 'w').write(captura())
+def obrigado():
+    h = head('Pronto, seu material está a caminho · Sistema LAVRA','Seu material de treino do Sistema L.A.V.R.A. está a caminho do seu e-mail.')
+    h += topo(False) + '<main>'
+    h += f"""<section class="blk hero" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Pronto</b> · Isca gratuita</span><span>Matrícula 18.742</span></div><div class="obr">
+<h1 class="rv">Pronto. Seu material está <em>a caminho do seu e-mail.</em></h1>
+<p class="sub rv">Se não chegar em alguns minutos, olhe a caixa de promoções ou de spam.</p>
+<p class="sub rv">Enquanto isso: abra a matrícula, leia ato por ato e marque tudo o que pede uma segunda olhada. É assim que o método começa.</p>
+<div class="hon rv"><p><b>Quer ir além da matrícula de treino?</b> O LAVRA Essencial é o curso escrito completo, do Módulo 0 ao 7, com o método inteiro e os modelos editáveis. <b>R$ 297 à vista.</b></p>{bx('Conhecer o curso','/')}</div>
+</div></div></section></main>"""
+    h += FOOT + f'<script>{JS_BASE}</script></body></html>'
+    return h
+
+def md(path):
+    out=[];inlist=False
+    def inl(t):
+        t=H.escape(t,quote=False)
+        return re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
+    for line in open(path,encoding='utf-8'):
+        line=line.rstrip('\n')
+        if line.startswith('- '):
+            if not inlist: out.append('<ul>');inlist=True
+            out.append('<li>'+inl(line[2:])+'</li>');continue
+        if inlist: out.append('</ul>');inlist=False
+        if not line.strip(): continue
+        if line.startswith('# '): out.append('<h1>'+inl(line[2:])+'</h1>')
+        elif line.startswith('## '): out.append('<h2>'+inl(line[3:])+'</h2>')
+        elif line.startswith('### '): out.append('<h3>'+inl(line[4:])+'</h3>')
+        else: out.append('<p>'+inl(line)+'</p>')
+    if inlist: out.append('</ul>')
+    return '\n'.join(out)
+
+def legal(arq, titulo):
+    h = head(titulo + ' · Sistema LAVRA', titulo + ' do curso LAVRA Essencial, oferecido por LUMEN DIGITAL LTDA.')
+    h += topo(False) + f'<main><section class="blk hero" id="topo"><div class="in gut"><article class="leg">{md(os.path.join(LEGAL, arq))}</article></div></section></main>'
+    h += FOOT + '</body></html>'
+    return h
+
+PAGS = {'index.html': venda, 'captura/index.html': captura, 'obrigado/index.html': obrigado,
+        'termos/index.html': lambda: legal('Termos-de-Uso-LAVRA.md','Termos de Uso'),
+        'privacidade/index.html': lambda: legal('Politica-de-Privacidade-LAVRA.md','Política de Privacidade')}
+for base in ('', 'previa-verde'):
+    for rel, fn in PAGS.items():
+        if base and rel.split('/')[0] in ('termos','privacidade','obrigado'): continue
+        dst = os.path.join(ROOT, base, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+        open(dst, 'w').write(fn())
 print('ok')
