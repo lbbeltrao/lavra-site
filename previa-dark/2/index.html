@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Prévia escura 2 · Sistema LAVRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Marcellus&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css"><style>.hero{padding:72px 6vw 88px;display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.palco{perspective:1400px}
+.ficha{position:relative;width:100%;max-width:440px;aspect-ratio:4/5;margin-left:auto;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.ficha.v{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;padding:30px;display:flex;flex-direction:column}
+.frente{background:var(--card);border:1px solid var(--borda);box-shadow:0 30px 80px -30px rgba(27,100,255,.35)}
+.verso{background:var(--papel);color:var(--tinta);transform:rotateY(180deg);border:1px solid #DDD6C6}
+.k{font:600 11px Archivo;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}.verso .k{color:#6A6558}
+.ato{font:400 34px/1.15 Marcellus,serif;margin:auto 0 12px}
+.ato small{display:block;font:600 13px "JetBrains Mono";color:var(--cia);margin-bottom:10px}.verso .ato small{color:#B4502E}
+.campo{border-top:1px solid var(--borda);padding:12px 0;font-size:15px}.verso .campo{border-color:#DDD6C6}
+.campo span{display:block;font:600 10px Archivo;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}.verso .campo span{color:#6A6558}
+.toque{margin-top:16px;display:flex;align-items:center;gap:10px;font:600 11px Archivo;letter-spacing:.2em;text-transform:uppercase;color:var(--cia)}
+.verso .toque{color:#B4502E}
+.toque:before{content:"";width:22px;height:22px;border:1px solid currentColor;border-radius:50%;animation:pulso 2s infinite}
+@keyframes pulso{50%{transform:scale(1.25);opacity:.4}}
+.regra{margin:18px 0 0 auto;max-width:440px;font-size:13px;color:var(--mute)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding:40px 18px 56px}.ficha{margin:0 auto;aspect-ratio:auto;min-height:460px}.regra{margin:16px auto 0}}</style></head><body><div class="tag-previa">PRÉVIA ESCURA 2 · FICHA QUE VIRA</div>
+<nav><div class="marca">Sistema <b>LAVRA</b></div><div class="n">Levantamento · Análise · Viabilidade · Regularização · Aprovação</div></nav><main class="hero"><div><div class="rot"><span>FOLHA 01 · LAVRA ESSENCIAL</span><i>·</i><span>PARA CORRETORES E ADVOGADOS</span></div>
+<h1>A pendência mora num ato da matrícula. <em>Aprenda a <span style="white-space:nowrap">encontrá-la.</span></em></h1>
+<p class="lead">O LAVRA Essencial é um curso escrito, em 8 módulos (0 a 7), que ensina corretores e advogados a levantar, analisar e organizar a documentação de um imóvel antes da venda. Com casos fictícios, modelos editáveis e instruções para montar seus assistentes de IA.</p>
+<div class="preco"><b>R$ 297</b><span>à vista (com opção de parcelamento no cartão pela Hotmart)</span></div>
+<div class="acoes"><a class="btn p" href="#">Quero o LAVRA Essencial <span>→</span></a><a class="btn s" href="#">Ver o método</a></div>
+<p class="lema">A IA prepara. Você confere. A decisão é humana.</p>
+<p class="autora"><b>Laura Beltrão</b> · Advogada (OAB/MG) e corretora de imóveis · CRECI-MG nº 13359</p></div><div class="palco"><div class="ficha" id="f" role="button" tabindex="0" aria-label="Toque para virar a ficha">
+<div class="face frente"><div class="k">ANATOMIA DE UM ATO · EXEMPLO ILUSTRATIVO · FICTÍCIO</div>
+<div class="ato"><small>ATO</small>R-5 · alienação fiduciária</div>
+<div class="campo"><span>Lido sozinho</span>Parece um ônus em aberto</div>
+<div class="campo"><span>Ligado a</span>Av-6 · cancelamento da alienação</div>
+<div class="toque">Toque para virar</div></div>
+<div class="face verso"><div class="k">ANATOMIA DE UM ATO · EXEMPLO ILUSTRATIVO · FICTÍCIO</div>
+<div class="ato"><small>LIDO COM A AV-6</small>Ônus cancelado · providência documentada</div>
+<div class="campo"><span>A regra</span>Um ato posterior pode mudar o sentido de um anterior.</div>
+<div class="toque">Toque para voltar</div></div></div>
+<p class="regra">Este exemplo não é da matrícula 18.742. Ele só mostra a regra: nenhum ato se lê sozinho.</p></div></main><script>const f=document.getElementById('f');const t=()=>f.classList.toggle('v');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}};</script></body></html>
