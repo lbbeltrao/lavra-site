@@ -1,5 +1,5 @@
 HEAD='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Prévia escura {n} · Sistema LAVRA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Marcellus&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css"><style>{css}</style></head><body><div class="tag-previa">PRÉVIA ESCURA {n} · {nome}</div>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Marcellus&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css"><style>{css}</style></head><body>
 <nav><div class="marca">Sistema <b>LAVRA</b></div><div class="n">Levantamento · Análise · Viabilidade · Regularização · Aprovação</div></nav>'''
 TXT='''<div class="rot"><span>FOLHA 01 · LAVRA ESSENCIAL</span><i>·</i><span>PARA CORRETORES E ADVOGADOS</span></div>
 <h1>A pendência mora num ato da matrícula. <em>Aprenda a <span style="white-space:nowrap">encontrá-la.</span></em></h1>
