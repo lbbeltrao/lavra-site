@@ -123,6 +123,17 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .lpv h3 small{display:block;margin-top:6px;font:400 15px var(--sans);letter-spacing:.04em;color:var(--mu)}
 .lpv p{margin-top:16px;max-width:34em;text-wrap:pretty}
 .lpv .tg{display:inline-block;margin-top:18px;padding:4px 12px;background:var(--mn);color:var(--ac);font-size:14px;justify-self:start}
+/* plaquinha A · Pílula menta (amostra interativa: matrícula e método) */
+:root{--pl-bg:#EAF5F0;--pl-bd:#2E7D5B;--pl-tx:#256B4D;--ouro:#C2A14D}
+:root[data-tema=noite]{--pl-bg:rgba(143,211,182,.10);--pl-bd:#8FD3B6;--pl-tx:#8FD3B6}
+#leitura .cab .tag,#metodo .lpv .tg,#leitura .est li.on small{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans);letter-spacing:.02em;text-transform:none}
+#leitura .est li small{font-size:12px;letter-spacing:.02em;text-transform:none}
+#leitura .est li.on small{padding:3px 10px}
+#metodo .lpv .tg{margin-top:20px}
+#leitura .lei,#metodo .lpv{position:relative}
+#leitura .lei::before,#metodo .lpv::before{content:"";position:absolute;left:var(--pad);top:-1px;width:28px;height:2px;background:var(--ouro)}
+#leitura .est li{border-radius:10px}
+#leitura .est li.on{border-color:var(--pl-bd);background:var(--pl-bg)}
 /* 04 módulos */
 .mods{display:grid;border-top:1px solid var(--ink)}
 .mods li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--ln)}
