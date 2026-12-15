@@ -284,7 +284,7 @@ METODO = [
  ('A','Análise','triagem · não é parecer','Ler a matrícula e as certidões numa triagem inicial. A IA ajuda a destrinchar, e você confere cada resposta.'),
  ('V','Viabilidade','a pendência, não o imóvel','Dar a cada pendência o seu estado: o que falta saber, o que falta confirmar, o que pede especialista e o que já está documentado.'),
  ('R','Regularização','se for preciso','As rotas de regularização e os modelos de pedido, com o caminho de cada pendência e o profissional ou órgão certo.'),
- ('A','Ação e aprovação','pelo cartório ou órgão competente','Dossiê do imóvel, mensagem ao cliente e proposta do seu serviço. A aprovação é do cartório ou do órgão competente.'),
+ ('A','Aprovação','pelo cartório ou órgão competente','Dossiê do imóvel, mensagem ao cliente e proposta do seu serviço. A aprovação é do cartório ou do órgão competente.'),
 ]
 JS_MET = r"""
 (function(){var D=%s,bs=[].slice.call(document.querySelectorAll('.lpl button')),v=document.getElementById('lpv');
