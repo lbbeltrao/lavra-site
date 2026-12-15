@@ -398,7 +398,8 @@ function progressoQ(){if(!temAudio||modo!=='sync')return;const q=qs[atual];if(!q
  const a=ini[atual]*au.duration,b=ini[atual+1]*au.duration,fr=(au.currentTime-a)/(b-a);
  q.querySelectorAll('[data-auto]').forEach(g=>{const n=g.querySelectorAll('.lt,.ct').length;sel(g,Math.max(0,Math.min(n-1,Math.floor((fr-.08)/.9*n))))})}
 function quadroDe(t){const f=t/au.duration;let i=0;for(let j=0;j<N;j++)if(f>=ini[j]-.002)i=j;return i}
-function vai(i){i=Math.max(0,Math.min(N-1,i));if(temAudio&&modo!=='ver')au.currentTime=ini[i]*au.duration+.05;mostra(i);if(modo==='ver'||!temAudio)barra(i)}
+let pend=null;
+function vai(i){i=Math.max(0,Math.min(N-1,i));if(temAudio&&modo!=='ver'){pend=ini[i]*au.duration+.05;try{au.currentTime=pend}catch(e){}}mostra(i);if(modo==='ver'||!temAudio)barra(i)}
 function barra(i){document.querySelectorAll('.barra .feito').forEach(b=>b.style.width=((i+1)/N*100)+'%')}
 function marcos(){document.querySelectorAll('.barra').forEach(b=>{ini.slice(1,N).forEach(f=>{const m=document.createElement('span');m.className='mk';m.style.left=(f*100)+'%';b.appendChild(m)})})}
 function setModo(m){modo=m;document.body.className='m-'+m;document.querySelectorAll('.modo').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));
@@ -412,9 +413,10 @@ au.addEventListener('error',()=>{temAudio=false;$('aviso').classList.add('on');t
 au.addEventListener('timeupdate',()=>{if(!temAudio)return;const w=(au.currentTime/au.duration*100)+'%';document.querySelectorAll('.barra .feito').forEach(b=>b.style.width=w);
  $('barra').setAttribute('aria-valuenow',Math.round(au.currentTime/au.duration*100));
  const t=fmt(au.currentTime)+' / '+fmt(au.duration);$('tempo').textContent=t;$('tempo2').textContent=t;
- const i=quadroDe(au.currentTime);if(i!==atual){toques[i]=false;mostra(i)}progressoQ()});
+ const i=quadroDe(au.currentTime);if(i!==atual&&!au.paused&&pend===null){toques[i]=false;mostra(i)}progressoQ()});
 const pl=()=>{if(!temAudio){toast('Coloque o arquivo Audio-M5.mp3 na mesma pasta para ouvir.');return}au.paused?au.play():au.pause()};
-au.addEventListener('play',()=>{$('play').textContent='❚❚ Pausar';$('play2').textContent='❚❚';$('play2').setAttribute('aria-label','Pausar')});
+au.addEventListener('seeked',()=>{if(pend!==null&&Math.abs(au.currentTime-pend)<1)pend=null});
+au.addEventListener('play',()=>{if(pend!==null){if(quadroDe(au.currentTime)!==atual)try{au.currentTime=pend}catch(e){}pend=null}$('play').textContent='❚❚ Pausar';$('play2').textContent='❚❚';$('play2').setAttribute('aria-label','Pausar')});
 au.addEventListener('pause',()=>{$('play').textContent='▶ Ouvir';$('play2').textContent='▶';$('play2').setAttribute('aria-label','Ouvir')});
 $('play').onclick=pl;$('play2').onclick=pl;$('ant').onclick=()=>vai(atual-1);$('prox').onclick=()=>vai(atual+1);
 $('bleg').onclick=()=>{const on=$('leg').classList.toggle('on');$('bleg').setAttribute('aria-pressed',on)};
