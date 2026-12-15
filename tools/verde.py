@@ -124,7 +124,7 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .lpv p{margin-top:16px;max-width:34em;text-wrap:pretty}
 .lpv .tg{display:inline-block;margin-top:18px;padding:4px 12px;background:var(--mn);color:var(--ac);font-size:14px;justify-self:start}
 /* plaquinha A · Pílula menta (amostra interativa: matrícula e método) */
-:root{--pl-bg:#EAF5F0;--pl-bd:#2E7D5B;--pl-tx:#256B4D;--ouro:#C2A14D}
+:root{--pl-bg:#F0F8F4;--pl-bd:#2E7D5B;--pl-tx:#276E50;--ouro:#C2A14D}
 :root[data-tema=noite]{--pl-bg:rgba(143,211,182,.10);--pl-bd:#8FD3B6;--pl-tx:#8FD3B6}
 #leitura .cab .tag,#metodo .lpv .tg,#leitura .est li.on small{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans);letter-spacing:.02em;text-transform:none}
 #leitura .est li small{font-size:12px;letter-spacing:.02em;text-transform:none}
@@ -134,6 +134,8 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 #leitura .lei::before,#metodo .lpv::before{content:"";position:absolute;left:var(--pad);top:-1px;width:28px;height:2px;background:var(--ouro)}
 #leitura .est li{border-radius:10px}
 #leitura .est li.on{border-color:var(--pl-bd);background:var(--pl-bg)}
+#leitura .insp{display:inline-flex;align-items:center;gap:6px;margin:0 20px 0;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans)}
+#leitura .insp-l{padding:12px 0 12px;border-bottom:1px solid var(--ln)}
 /* 04 módulos */
 .mods{display:grid;border-top:1px solid var(--ink)}
 .mods li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--ln)}
@@ -355,7 +357,7 @@ def venda():
 <h2 class="rv">O negócio andando, o&nbsp;cliente animado e <em>um&nbsp;ato que ninguém leu.</em></h2>
 <p class="sub rv">Quem olha só o último ato vê uma rua com número. A matrícula se lê inteira, de cima para baixo, na ordem em que cada ato foi lançado. Toque em cada ato e veja o que ele fez com o imóvel.</p>
 <div class="mt rv" style="margin-top:44px"><div><div class="cab"><span>Matrícula 18.742 · Casa das Paineiras</span><span class="tag">Fictício · uso em treino</span></div>
-<div class="atos" role="tablist" aria-label="Atos da matrícula 18.742" aria-orientation="vertical">{atos}</div></div>
+<p class="insp-l"><span class="insp"><span aria-hidden="true">⌕</span> Clique para inspecionar</span></p><div class="atos" role="tablist" aria-label="Atos da matrícula 18.742" aria-orientation="vertical">{atos}</div></div>
 <div class="lei" id="lei" role="tabpanel" aria-live="polite"><div class="fade" id="leiC"></div>
 <div class="est"><span class="rot">4 pendências · 4 estados</span><ul>{est}</ul><p class="nota" id="estN"></p></div></div></div>
 <p class="nota rv">Sem semáforo e sem veredito: o estado é da pendência, nunca do imóvel inteiro.</p>
