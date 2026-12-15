@@ -304,7 +304,7 @@ MODS = [
  ('7','Caso integrado','A Casa das Paineiras, com 7 documentos, gabarito por agente e a oficina do fluxo completo.'),
 ]
 REGRAS = [
- ('É um curso escrito.','Textos, PDFs, modelos editáveis e casos fictícios. Não há videoaulas nesta edição.'),
+ ('É um curso escrito.','Curso escrito com 8 áudios explicativos na voz da autora + quadros visuais interativos em todos os módulos (M0 a M7). Não há videoaulas gravadas nesta edição. Textos, PDFs, modelos editáveis e casos fictícios.'),
  ('Não é parecer jurídico.','O curso ensina a organizar e conferir. Ele não substitui advogado, engenheiro nem cartório, não dá fé pública a nenhum documento e não habilita para a intermediação imobiliária, que é só de quem tem CRECI.'),
  ('Não promete resultado.','Não garante aprovação, registro, prazo de cartório, venda nem renda.'),
  ('A IA é sua.','Os assistentes rodam na sua conta de ChatGPT. O curso não inclui conta nem assinatura de IA, e os recursos dependem do seu plano.'),
@@ -319,7 +319,7 @@ FAQ = [
  ('Preciso pagar alguma IA?','O curso não inclui assinatura de IA. Você monta os assistentes na conta que já usa; o que dá para fazer depende do seu plano.'),
  ('O LAVRA diz se o imóvel está aprovado?','Não. Cada pendência recebe um estado e um próximo passo. A decisão é humana.'),
  ('Por quanto tempo tenho acesso?','12 meses na área de membros da Hotmart.'),
- ('Tem vídeo?','Não nesta edição. É um curso escrito: você lê e aplica os módulos.'),
+ ('Tem vídeo?','Não há videoaulas gravadas nesta edição. É um curso escrito com 8 áudios explicativos na voz da autora + quadros visuais interativos em todos os módulos (M0 a M7).'),
  ('Como tiro dúvidas?','Pelos comentários na área de membros da Hotmart.'),
 ]
 EST = [('◆','Penhora AV-4','avaliação especializada'),('◇','Três áreas diferentes','providência a confirmar'),('○','Página 3 ilegível','informação pendente'),('●','Protocolo no RI','providência documentada')]
@@ -362,7 +362,7 @@ def venda():
 <h2 class="rv">Oito módulos escritos (Módulo 0 ao 7) e&nbsp;<em>um&nbsp;caso para treinar.</em></h2>
 <p class="sub rv">Você lê e aplica os módulos escritos, pratica na Casa das Paineiras, um caso fictício, e sai com os modelos para usar no seu atendimento.</p>
 <ul class="mods" style="margin-top:44px">{mods}</ul>
-<p class="hon rv">O curso é escrito, sem videoaulas nesta edição. Os assistentes rodam na sua própria conta de IA: o curso não inclui conta nem assinatura de IA.</p>
+<p class="hon rv">Curso escrito com 8 áudios explicativos na voz da autora + quadros visuais interativos em todos os módulos (M0 a M7). Não há videoaulas gravadas nesta edição. Os assistentes rodam na sua própria conta de IA: o curso não inclui conta nem assinatura de IA.</p>
 </div></section>'''
     # 05
     h += f'''<section class="blk" id="comprar"><div class="in gut">{kick(5,'Quem conduz e a oferta')}<div class="duo">
@@ -373,9 +373,9 @@ def venda():
 <div class="of rv"><div class="pk"><span class="rot">LAVRA Essencial</span><span class="tag">Curso escrito</span></div>
 <h3>Leia a matrícula inteira antes de o negócio andar.</h3>
 <div class="pr num">R$ 297<small>à vista (com opção de parcelamento no cartão pela Hotmart)</small></div>
-<ul><li>Oito módulos escritos (Módulo 0 ao 7), do primeiro ato ao Dossiê do Imóvel.</li><li>Caso fictício Casa das Paineiras, com 7 documentos para treinar.</li><li>Instruções para montar os 6 agentes de leitura na sua conta de IA.</li><li>13 rotas de providência e diretório das 27 UFs.</li><li>Acesso por 12 meses na área de membros da Hotmart.</li><li>Garantia de 7 dias pela Hotmart.</li></ul>
+<ul><li>Oito módulos escritos (Módulo 0 ao 7), do primeiro ato ao Dossiê do Imóvel.</li><li>8 áudios explicativos na voz da autora + quadros visuais interativos em todos os módulos (M0 a M7).</li><li>Caso fictício Casa das Paineiras, com 7 documentos para treinar.</li><li>Instruções para montar os 6 agentes de leitura na sua conta de IA.</li><li>13 rotas de providência e diretório das 27 UFs.</li><li>Acesso por 12 meses na área de membros da Hotmart.</li><li>Garantia de 7 dias pela Hotmart.</li></ul>
 {bx('Quero o LAVRA Essencial','#comprar')}<span class="pend">Pendente · link do checkout da Hotmart</span>
-<p class="fine">Pagamento e entrega pela Hotmart. Curso escrito, sem videoaulas.</p></div>
+<p class="fine">Pagamento e entrega pela Hotmart. Curso escrito com áudios e quadros visuais, sem videoaulas gravadas.</p></div>
 </div></div></section>'''
     # 06
     reg = ''.join(f'<li><span><b>{a}</b> {b}</span></li>' for a,b in REGRAS)
