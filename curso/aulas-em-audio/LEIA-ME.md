@@ -23,6 +23,8 @@ Os quadros mudam nas pausas reais da voz. Plaquinhas "Toque para virar" e "Cliqu
 
 M2: matrícula fictícia nº 00.000 animada com a voz. Cabeçalho, R-1, R-2, Av-3 e Av-4 acendem na ordem da narração, com alertas de estado civil e ônus. Quando a Av-4 acende, o R-2 fica riscado como "Cancelada pela Av-4". Depois vem o comparativo "o que aparece na matrícula x o que só aparece nas certidões".
 
+Velocidade (15/12, aprovada): botão ao lado de Legenda e no modo Só Ouvir; 1× → 1,25× → 1,5× → 1,75× → 2× → 0,75×; o aparelho lembra a escolha.
+
 Correção de 15/12: a página agora reconhece o áudio mesmo quando ele carrega antes do resto (antes, em computador rápido, o relógio podia ficar em "–:––").
 
 Imagens de conferência: previas-v5/. Régua 1366/390/360: 0 problemas.
