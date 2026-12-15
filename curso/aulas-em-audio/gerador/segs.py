@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+# Cada segmento: (titulo_quadro, texto_falado). Fala = roteiro exato.
+M0 = [
+("Boas-vindas",
+"Este é o Módulo 0, Comece aqui. Antes de abrir qualquer documento, quero te contar como este curso funciona, para você não se perder."),
+("O nome",
+"Primeiro, o nome. L, A, V, R, A quer dizer: Levantamento, Análise, Viabilidade, Regularização e Aprovação. Aprovação, aqui, é a conferência final feita por você. Não é a IA aprovando nada, nem garantia de cartório ou de banco. Documentação com alma."),
+("O que você vai aprender",
+"O LAVRA é um curso escrito e prático. Você vai aprender a organizar o que recebeu do cliente, identificar o que falta e preparar a próxima pergunta. Primeiro num caso fictício. Depois, no seu trabalho."),
+("Onde o curso vive",
+"O curso vive em dois lugares. Aqui, na Hotmart, fica todo o material: lições, modelos, ferramentas, o caso fictício e os downloads. E no seu Claude ficam os seis agentes do LAVRA, num Projeto que você mesmo monta seguindo o passo a passo do Módulo 3. Um aviso honesto: o curso não inclui conta nem assinatura do Claude ou de qualquer outra ferramenta de IA."),
+("A ordem recomendada",
+"A ordem que eu recomendo é simples: Módulo 1, depois o 2, depois o 3, e fecha com o 7. Os Módulos 4, 5 e 6 são de consulta. Você volta neles sempre que um caso pedir."),
+("O caso que te acompanha",
+"Ao longo do caminho, um caso vai te acompanhar: a Casa das Paineiras. É fictício, tem sete documentos e alguns problemas escondidos. Você vai encontrar esse caso nos Módulos 1, 2, 3 e 7."),
+("As quatro regras",
+"Agora, as quatro regras do LAVRA. Guarde bem. Primeira: documento é fonte a conferir. Relato é informação a confirmar. Segunda: a IA organiza, você confere. Nada vai para o cliente sem a sua leitura. Terceira: cada achado leva a uma providência, ou ao profissional certo. Quarta: dados do cliente são do cliente. Treine com material fictício."),
+("Limites e próximo passo",
+"E para ficar claro desde já: este curso não substitui advogado, engenheiro nem cartório. Não garante aprovação, registro ou prazo. E não habilita para a intermediação, que é só de quem tem inscrição no Conselho Regional de Corretores de Imóveis. Ficou alguma dúvida? Deixe nos comentários da aula, aqui na Hotmart. Agora é com você. Comece pelo Módulo 1."),
+]
+M1 = [
+("Três conquistas",
+"Neste módulo você vai usar a IA a seu favor, com segurança e com conferência. São oito lições curtas, e você sai com três conquistas práticas: organizar o relato do cliente, encontrar um erro e saber qual é o próximo passo."),
+("Lição 1 · Do áudio à lista",
+"Na lição um, você transforma o áudio de uma cliente numa lista clara de documentos a pedir. É a sua primeira vitória em dez minutos."),
+("Lição 2 · Prepare as ferramentas",
+"Na lição dois, antes de qualquer documento real, você prepara as ferramentas. Documento de imóvel tem nome, CPF, endereço, estado civil. É dado pessoal protegido pela Lei Geral de Proteção de Dados. Por isso, revise as configurações de privacidade e mande só o necessário."),
+("Lição 3 · O método CORTE",
+"Na lição três, você aprende a pedir como profissional, com o método CORTE: Contexto, Objetivo, Recursos, Travas e Entrega. Guarde isto: as Travas são o seu escudo. Sempre diga à IA o que ela não pode fazer. Não inventar dados. Não dar prazo. Não dizer se a venda é segura."),
+("Lição 4 · A regra de ouro",
+"Na lição quatro, você trabalha com uma matrícula. E aqui vai a regra de ouro: enviar o documento não prova que a IA leu. Você sempre pergunta e confere, página por página."),
+("Lições 5 e 6 · As ferramentas",
+"Nas lições cinco e seis, você compara ChatGPT e Claude, conhece o NotebookLM para estudar com a fonte na mão, e vê a voz e o Gemini como opcionais. No Sistema LAVRA, você vai trabalhar com os Projetos do Claude."),
+("Lição 7 · Os cinco erros",
+"A lição sete é a mais importante. A IA escreve com a mesma segurança quando acerta e quando erra. Você vai conhecer os cinco tipos de erro: invenção, relato que vira fato, omissão, obediência a texto escondido no documento e passar do limite. Depois, vai procurar esses erros numa resposta que parece perfeita."),
+("Lição 8 · Por que um método",
+"E na lição oito você vê por que um método resolve o que o improviso deixa escapar. Com dez clientes ao mesmo tempo, algo sempre escapa. É aí que entra o Sistema. Na prática: faça os exercícios com o caso Casa das Paineiras, nunca com documento real de cliente. E lembre: o seu valor não está em usar IA. Está em saber conferir. Quando terminar, siga para o Módulo 2."),
+]
