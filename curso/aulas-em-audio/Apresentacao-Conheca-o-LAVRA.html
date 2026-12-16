@@ -374,11 +374,18 @@ body.m-ver .aj{display:none}
 .ctrl>.barra::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
 .ctrl>.barra .mk{display:none}
 .ctrl>.barra .feito{background:var(--verde)}
+/* v17 · Laura 00:20: logo atual do site (símbolo construído + "Sistema LAVRA") */
+.marca{display:block;color:var(--verde)}
+.marca .mr1{display:flex;align-items:center;gap:10px}
+.marca .mq{width:20px;height:22px;flex:none;color:#1A4331}
+.marca b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.02em;color:#1A4331;line-height:1.15;display:block;white-space:nowrap}
+.marca b strong{font-weight:400;letter-spacing:.12em}
+.marca small{display:block;margin:3px 0 0 30px;font-size:12px;color:var(--sub);letter-spacing:.04em}
 </style>
 </head>
 <body class="m-sync">
 <header class="topo"><div class="wrap">
- <div class="marca"><span class="lq" aria-hidden="true">L</span><div><b>Sistema L.A.V.R.A.</b><small>Apresentação · Conheça o LAVRA</small></div></div>
+ <div class="marca"><div class="mr1"><svg class="mq" viewBox="0 0 128 138" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 V119 Q7 131 19 131 H109 Q121 131 121 119 V56"/><path d="M121 9 H59 Q47 9 47 21 V93 H86"/></g></svg><b>Sistema <strong>LAVRA</strong></b></div><small>Apresentação · Conheça o LAVRA</small></div>
  <div class="modos" role="radiogroup" aria-label="Como você quer estudar esta aula">
   <button class="modo" role="radio" aria-checked="true" data-m="sync"><b><span class="ico" id="icoA" aria-hidden="true">▶</span> Acompanhar</b><span>Voz + quadros juntos</span></button>
   <button class="modo" role="radio" aria-checked="false" data-m="ver"><b>Ler e clicar</b><span>Leitura no seu ritmo</span></button>
