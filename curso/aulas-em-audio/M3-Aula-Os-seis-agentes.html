@@ -21,7 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible+.box{outline:3px solid 
 .topo{position:sticky;top:0;z-index:20;background:rgba(248,249,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
 .topo .wrap{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:10px;margin-right:auto}
-.marca .lq{width:34px;height:34px;display:grid;place-items:center;background:var(--verde);color:#fff;font-family:var(--serif);font-size:20px}
+.marca .lq{width:28px;height:28px;transform:translateY(-1px);line-height:1;padding:0 1px 1px 0;box-sizing:border-box;display:grid;place-items:center;background:var(--verde);color:#fff;font-family:var(--serif);font-size:18px}
 .marca b{font-family:var(--serif);font-weight:400;color:var(--verde);font-size:17px;letter-spacing:.06em;display:block;line-height:1.1}
 .marca small{display:block;font-size:12px;color:var(--sub);letter-spacing:.04em}
 .modos{display:grid;grid-template-columns:repeat(3,auto);background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:4px;gap:4px}
@@ -184,7 +184,7 @@ input:checked~span:last-child{color:var(--sub)}
 /* matrícula */
 .mat{margin-top:18px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:16px 20px;max-width:820px}
 .mat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--graf);padding-bottom:10px}
-.mat-n{font-family:var(--serif);font-size:20px}
+.mat-n{font-family:var(--serif);font-size:18px}
 .atos{list-style:none}
 .atos li{border-bottom:1px solid var(--borda)}
 .ato{width:100%;display:grid;grid-template-columns:72px 1fr 28px;align-items:center;gap:12px;min-height:52px;padding:8px 4px;text-align:left;transition:background .3s}
@@ -342,13 +342,45 @@ input:checked+.box{background:var(--esm);border-color:var(--esm)}
 .pil-ra span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#F0F8F4;border:1px solid var(--verde);color:var(--verde);font-size:14px;font-weight:600}
 .pil-ra span b{font-family:var(--serif);font-weight:400;font-size:18px}
 .nota-pen{margin-top:10px;font-size:13px;color:var(--sub)}
+/* v14 · Laura 16/12 00:14: engrenagem Ajustes com Legenda e Velocidade dentro (substitui as pílulas) */
+.aj{position:relative}
+.bt.aj-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-color:var(--graf);color:var(--graf);background:#fff}
+.bt.aj-b[aria-expanded="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.bt.aj-b.mud::after{content:"";width:8px;height:8px;border-radius:50%;background:#B4833E;margin-left:2px}
+.aj-p{position:absolute;right:0;bottom:calc(100% + 10px);z-index:40;width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #E5E9EC;box-shadow:0 12px 32px rgba(30,36,43,.16);padding:16px 18px 18px;border-top:2px solid #C2A14D}
+.aj-p[hidden]{display:none}
+.aj-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #E5E9EC;margin-bottom:12px}
+.aj-l,.aj-l2{font-size:15px;font-weight:600;color:var(--graf)}.aj-l2{margin-bottom:10px}
+.sw{width:56px;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative;flex:none}
+.sw i{position:absolute;left:4px;right:4px;top:10px;height:24px;border-radius:999px;background:#CBD3D9;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-pressed="true"] i{background:var(--verde)}.sw[aria-pressed="true"] i::after{transform:translateX(24px)}
+.aj-vs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.aj-v{min-height:44px;border:1px solid #CBD3D9;background:#fff;color:var(--graf);font:600 15px/1 inherit;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.aj-v[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.aj-b:focus-visible,.aj-v:focus-visible,.sw:focus-visible{outline:3px solid #C2A14D;outline-offset:2px}
+body.m-ver .aj{display:none}
+.ouv-bts .aj-p{left:0;right:auto}
+@media (prefers-reduced-motion:reduce){.sw i,.sw i::after{transition:none}}
+/* v15 · Laura 00:15: play/pause no botão Acompanhar do topo; sem "Ouvir" embaixo */
+.lc #play{display:none}
+.modo .ico{display:inline-block;min-width:1.3em;font-size:.9em}
+.modo b{white-space:nowrap}.modo .ico{display:inline-block;width:1.1em;text-align:center;font-size:.8em;letter-spacing:-.12em;vertical-align:.05em;margin-right:.25em}
+.sw#bleg,.sw#bleg2,.sw#bleg[aria-pressed="true"],.sw#bleg2[aria-pressed="true"]{background:none;border:0;min-width:0}
+@media (max-width:700px){.aj-p,.ouv-bts .aj-p{position:fixed;left:16px;right:16px;bottom:16px;width:auto;max-width:none}}
+/* v16 · Laura 00:18: caixa dos controles discreta, linha do tempo fininha */
+.ctrl{background:transparent;border:0;box-shadow:none;padding:4px 0}
+.ctrl>.barra{height:3px;background:#E5E9EC;margin:14px 0 18px}
+.ctrl>.barra::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.ctrl>.barra .mk{display:none}
+.ctrl>.barra .feito{background:var(--verde)}
 </style>
 </head>
 <body class="m-sync">
 <header class="topo"><div class="wrap">
  <div class="marca"><span class="lq" aria-hidden="true">L</span><div><b>Sistema L.A.V.R.A.</b><small>Módulo 3 · Os seis agentes</small></div></div>
  <div class="modos" role="radiogroup" aria-label="Como você quer estudar esta aula">
-  <button class="modo" role="radio" aria-checked="true" data-m="sync"><b>Acompanhar</b><span>Voz + quadros juntos</span></button>
+  <button class="modo" role="radio" aria-checked="true" data-m="sync"><b><span class="ico" id="icoA" aria-hidden="true">▶</span> Acompanhar</b><span>Voz + quadros juntos</span></button>
   <button class="modo" role="radio" aria-checked="false" data-m="ver"><b>Ler e clicar</b><span>Leitura no seu ritmo</span></button>
   <button class="modo" role="radio" aria-checked="false" data-m="ouvir"><b>Só áudio</b><span>Só a voz, tela limpa</span></button>
  </div>
@@ -364,8 +396,7 @@ input:checked+.box{background:var(--esm);border-color:var(--esm)}
    <button class="bt" id="ant" aria-label="Quadro anterior">← Voltar</button>
    <button class="bt p" id="play">▶ Ouvir</button>
    <button class="bt" id="prox" aria-label="Próximo quadro">Avançar →</button>
-   <button class="bt" id="bleg" aria-pressed="false">Legenda</button>
-   <button class="bt vel" data-vel aria-label="Velocidade da voz: 1 vez. Toque para mudar">1×</button>
+   <div class="aj"><button class="bt aj-b" type="button" aria-expanded="false" aria-controls="ajp" aria-label="Ajustes: legenda e velocidade da voz"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg><span>Ajustes</span></button><div class="aj-p" id="ajp" role="dialog" aria-label="Ajustes" hidden><div class="aj-row"><span class="aj-l" id="ajl">Legenda</span><button class="sw" id="bleg" type="button" aria-pressed="false" aria-labelledby="ajl"><i></i></button></div><div class="aj-l2">Velocidade da voz</div><div class="aj-vs" role="group" aria-label="Velocidade da voz"><button type="button" class="aj-v" data-v="0.75" aria-pressed="false">0,75×</button><button type="button" class="aj-v" data-v="1" aria-pressed="false">1×</button><button type="button" class="aj-v" data-v="1.25" aria-pressed="false">1,25×</button><button type="button" class="aj-v" data-v="1.5" aria-pressed="false">1,5×</button><button type="button" class="aj-v" data-v="1.75" aria-pressed="false">1,75×</button><button type="button" class="aj-v" data-v="2" aria-pressed="false">2×</button></div></div></div>
    <span class="tempo" id="tempo">0:00 / –:––</span>
   </div>
   <p class="leg" id="leg" aria-live="polite"></p>
@@ -376,7 +407,7 @@ input:checked+.box{background:var(--esm);border-color:var(--esm)}
    <div><p class="ouv-agora">Agora</p><p class="ouv-t" id="ouvt"></p><p class="sub2" id="ouvtx"></p></div>
    <div class="barra" id="barra2"><div class="feito"></div></div>
    <p class="tempo2" id="tempo2">0:00 / –:––</p>
-   <div class="ouv-bts"><button class="bt vel vel2" data-vel aria-label="Velocidade da voz: 1 vez. Toque para mudar">1×</button><button class="bt" id="bleg2" aria-pressed="false">Legenda</button></div>
+   <div class="ouv-bts"><div class="aj"><button class="bt aj-b" type="button" aria-expanded="false" aria-controls="ajp2" aria-label="Ajustes: legenda e velocidade da voz"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg><span>Ajustes</span></button><div class="aj-p" id="ajp2" role="dialog" aria-label="Ajustes" hidden><div class="aj-row"><span class="aj-l" id="ajl2">Legenda</span><button class="sw" id="bleg2" type="button" aria-pressed="false" aria-labelledby="ajl2"><i></i></button></div><div class="aj-l2">Velocidade da voz</div><div class="aj-vs" role="group" aria-label="Velocidade da voz"><button type="button" class="aj-v" data-v="0.75" aria-pressed="false">0,75×</button><button type="button" class="aj-v" data-v="1" aria-pressed="false">1×</button><button type="button" class="aj-v" data-v="1.25" aria-pressed="false">1,25×</button><button type="button" class="aj-v" data-v="1.5" aria-pressed="false">1,5×</button><button type="button" class="aj-v" data-v="1.75" aria-pressed="false">1,75×</button><button type="button" class="aj-v" data-v="2" aria-pressed="false">2×</button></div></div></div></div>
   </div>
   <ol class="caps"><li><button type="button"><span class="cn">01</span><span>O método ganha forma</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">02</span><span>Monte o Projeto</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">03</span><span>O teste de um minuto</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">04</span><span>Um projeto por caso</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">05</span><span>Os seis agentes</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">06</span><span>O segredo do método</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">07</span><span>O percurso no caso</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">08</span><span>Um lembrete honesto</span><span class="cd"></span></button></li></ol>
  </section>
@@ -415,7 +446,7 @@ function marcos(){document.querySelectorAll('.barra').forEach(b=>{ini.slice(1,N)
 function setModo(m){modo=m;document.body.className='m-'+m;document.querySelectorAll('.modo').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));
  if(m==='ver')au.pause();try{localStorage.setItem('lavra-modo',m)}catch(e){}
  const q=qs[atual];if(q)entra(q)}
-document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{const m=b.dataset.m;setModo(m);if(m!=='ver'&&temAudio&&au.paused){if(pend===null&&quadroDe(au.currentTime)!==atual){try{au.currentTime=ini[atual]*au.duration+.05}catch(e){}}au.play().catch(()=>{})}});
+document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='sync'&&modo==='sync'&&temAudio&&!au.paused){au.pause();toast('❚❚ Pausado. Toque em Acompanhar para continuar.');return}setModo(m);if(m!=='ver'&&temAudio&&au.paused){if(pend===null&&quadroDe(au.currentTime)!==atual){try{au.currentTime=ini[atual]*au.duration+.05}catch(e){}}au.play().catch(()=>{})}});
 const okMeta=()=>{if(temAudio)return;temAudio=true;$('aviso').classList.remove('on');$('tempo').textContent='0:00 / '+fmt(au.duration);$('tempo2').textContent=$('tempo').textContent;
  caps.forEach((c,j)=>{const d=c.querySelector('.cd');if(d)d.textContent=fmt(ini[j]*au.duration)})};
 au.addEventListener('loadedmetadata',okMeta);if(au.readyState>=1&&isFinite(au.duration))okMeta();
@@ -426,8 +457,8 @@ au.addEventListener('timeupdate',()=>{if(!temAudio)return;const w=(au.currentTim
  const i=quadroDe(au.currentTime);if(i!==atual&&!au.paused&&pend===null){toques[i]=false;mostra(i)}progressoQ()});
 const pl=()=>{if(!temAudio){toast('Coloque o arquivo Audio-M3.mp3 na mesma pasta para ouvir.');return}au.paused?au.play():au.pause()};
 au.addEventListener('seeked',()=>{if(pend!==null&&Math.abs(au.currentTime-pend)<1)pend=null});
-au.addEventListener('play',()=>{if(pend!==null){if(quadroDe(au.currentTime)!==atual)try{au.currentTime=pend}catch(e){}pend=null}$('play').textContent='❚❚ Pausar';$('play2').textContent='❚❚';$('play2').setAttribute('aria-label','Pausar')});
-au.addEventListener('pause',()=>{$('play').textContent='▶ Ouvir';$('play2').textContent='▶';$('play2').setAttribute('aria-label','Ouvir')});
+au.addEventListener('play',()=>{if(pend!==null){if(quadroDe(au.currentTime)!==atual)try{au.currentTime=pend}catch(e){}pend=null}$('play').textContent='❚❚ Pausar';$('icoA').textContent='❚❚';$('play2').textContent='❚❚';$('play2').setAttribute('aria-label','Pausar')});
+au.addEventListener('pause',()=>{$('play').textContent='▶ Ouvir';$('icoA').textContent='▶';$('play2').textContent='▶';$('play2').setAttribute('aria-label','Ouvir')});
 $('play').onclick=pl;$('play2').onclick=pl;$('ant').onclick=()=>vai(atual-1);$('prox').onclick=()=>vai(atual+1);
 function aplicaLeg(on){$('leg').classList.toggle('on',on);document.body.classList.toggle('leg-on',on);['bleg','bleg2'].forEach(id=>$(id).setAttribute('aria-pressed',on));try{localStorage.setItem('lavra-leg',on?'1':'0')}catch(e){}}
 $('bleg').onclick=$('bleg2').onclick=()=>{const on=!$('leg').classList.contains('on');aplicaLeg(on);toast(on?'Legenda ligada':'Legenda desligada')};
@@ -440,8 +471,9 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagNam
 /* velocidade */
 const VELS=[1,1.25,1.5,1.75,2,0.75];let vel=1;try{vel=+localStorage.getItem('lavra-vel')||1}catch(e){}
 const fv=v=>String(v).replace('.',',')+'×';
-function aplicaVel(){au.playbackRate=vel;au.defaultPlaybackRate=vel;document.querySelectorAll('[data-vel]').forEach(b=>{b.textContent=fv(vel);b.classList.toggle('on',vel!==1);b.setAttribute('aria-label','Velocidade da voz: '+fv(vel).replace('×',' vezes')+'. Toque para mudar')})}
-document.querySelectorAll('[data-vel]').forEach(b=>b.onclick=()=>{vel=VELS[(VELS.indexOf(vel)+1)%VELS.length]||1;try{localStorage.setItem('lavra-vel',vel)}catch(e){}aplicaVel();toast('Velocidade da voz: '+fv(vel))});
+function aplicaVel(){au.playbackRate=vel;au.defaultPlaybackRate=vel;document.querySelectorAll('.aj-v').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.v===vel)+''));document.querySelectorAll('.aj-b').forEach(b=>b.classList.toggle('mud',vel!==1));document.querySelectorAll('[data-vel]').forEach(b=>{b.textContent=fv(vel);b.classList.toggle('on',vel!==1);b.setAttribute('aria-label','Velocidade da voz: '+fv(vel).replace('×',' vezes')+'. Toque para mudar')})}
+document.querySelectorAll('.aj-v').forEach(b=>b.onclick=()=>{vel=+b.dataset.v;try{localStorage.setItem('lavra-vel',vel)}catch(e){}aplicaVel();toast('Velocidade da voz: '+fv(vel))});
+document.querySelectorAll('.aj').forEach(w=>{const bt=w.querySelector('.aj-b'),pn=w.querySelector('.aj-p');const fecha=()=>{pn.hidden=true;bt.setAttribute('aria-expanded','false')};bt.onclick=e=>{e.stopPropagation();const ab=pn.hidden;document.querySelectorAll('.aj-p').forEach(x=>x.hidden=true);document.querySelectorAll('.aj-b').forEach(x=>x.setAttribute('aria-expanded','false'));if(ab){pn.hidden=false;bt.setAttribute('aria-expanded','true')}};pn.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',fecha);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){fecha();bt.focus()}})});
 au.addEventListener('loadedmetadata',aplicaVel);aplicaVel();
 /* interações */
 document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{const v=f.classList.toggle('virado');f.setAttribute('aria-pressed',v)});
