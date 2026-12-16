@@ -221,7 +221,7 @@ body.m-ver .leitura{display:block}
 .bt.p:hover{background:var(--verde2)}
 .bt[aria-pressed="true"]{background:var(--menta);}
 .vel{min-width:64px;font-variant-numeric:tabular-nums}.vel.on{background:var(--menta2);border-color:#2E7D5B;color:#276E50}
-.ouv-card .vel2{grid-column:1/-1;justify-self:start;margin-top:-8px}
+.ouv-bts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:-8px}#ouvtx{display:none}body.leg-on #ouvtx{display:block}#bleg2[aria-pressed="true"],#bleg[aria-pressed="true"]{background:var(--menta2);border-color:#2E7D5B;color:#276E50}
 .tempo{margin-left:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
 .leg{display:none;margin-top:12px;font-size:16px;line-height:1.55;color:var(--graf);border-top:1px solid var(--borda);padding-top:12px}
 .leg.on{display:block}
@@ -366,7 +366,7 @@ input:checked+.box{background:var(--esm);border-color:var(--esm)}
    <div><p class="ouv-agora">Agora</p><p class="ouv-t" id="ouvt"></p><p class="sub2" id="ouvtx"></p></div>
    <div class="barra" id="barra2"><div class="feito"></div></div>
    <p class="tempo2" id="tempo2">0:00 / –:––</p>
-   <button class="bt vel vel2" data-vel aria-label="Velocidade da voz: 1 vez. Toque para mudar">1×</button>
+   <div class="ouv-bts"><button class="bt vel vel2" data-vel aria-label="Velocidade da voz: 1 vez. Toque para mudar">1×</button><button class="bt" id="bleg2" aria-pressed="false">Legenda</button></div>
   </div>
   <ol class="caps">%%CAPS%%</ol>
  </section>
@@ -405,7 +405,7 @@ function marcos(){document.querySelectorAll('.barra').forEach(b=>{ini.slice(1,N)
 function setModo(m){modo=m;document.body.className='m-'+m;document.querySelectorAll('.modo').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));
  if(m==='ver')au.pause();try{localStorage.setItem('lavra-modo',m)}catch(e){}
  const q=qs[atual];if(q)entra(q)}
-document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>setModo(b.dataset.m));
+document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{const m=b.dataset.m;setModo(m);if(m!=='ver'&&temAudio&&au.paused){if(pend===null&&quadroDe(au.currentTime)!==atual){try{au.currentTime=ini[atual]*au.duration+.05}catch(e){}}au.play().catch(()=>{})}});
 const okMeta=()=>{if(temAudio)return;temAudio=true;$('aviso').classList.remove('on');$('tempo').textContent='0:00 / '+fmt(au.duration);$('tempo2').textContent=$('tempo').textContent;
  caps.forEach((c,j)=>{const d=c.querySelector('.cd');if(d)d.textContent=fmt(ini[j]*au.duration)})};
 au.addEventListener('loadedmetadata',okMeta);if(au.readyState>=1&&isFinite(au.duration))okMeta();
@@ -419,7 +419,10 @@ au.addEventListener('seeked',()=>{if(pend!==null&&Math.abs(au.currentTime-pend)<
 au.addEventListener('play',()=>{if(pend!==null){if(quadroDe(au.currentTime)!==atual)try{au.currentTime=pend}catch(e){}pend=null}$('play').textContent='❚❚ Pausar';$('play2').textContent='❚❚';$('play2').setAttribute('aria-label','Pausar')});
 au.addEventListener('pause',()=>{$('play').textContent='▶ Ouvir';$('play2').textContent='▶';$('play2').setAttribute('aria-label','Ouvir')});
 $('play').onclick=pl;$('play2').onclick=pl;$('ant').onclick=()=>vai(atual-1);$('prox').onclick=()=>vai(atual+1);
-$('bleg').onclick=()=>{const on=$('leg').classList.toggle('on');$('bleg').setAttribute('aria-pressed',on)};
+function aplicaLeg(on){$('leg').classList.toggle('on',on);document.body.classList.toggle('leg-on',on);['bleg','bleg2'].forEach(id=>$(id).setAttribute('aria-pressed',on));try{localStorage.setItem('lavra-leg',on?'1':'0')}catch(e){}}
+$('bleg').onclick=$('bleg2').onclick=()=>{const on=!$('leg').classList.contains('on');aplicaLeg(on);toast(on?'Legenda ligada':'Legenda desligada')};
+try{if(localStorage.getItem('lavra-leg')==='1')aplicaLeg(true)}catch(e){}
+$('palco').addEventListener('click',e=>{if(modo==='ver'||!temAudio)return;if(e.target.closest('button,a,input,select,textarea,label,[role=tab],[role=button],[tabindex],.flip,.ato,.no,.tarja,.lt,.ct'))return;if(window.getSelection&&String(window.getSelection()).length)return;const vaiTocar=au.paused;pl();toast(vaiTocar?'▶ Tocando':'❚❚ Pausado. Toque no quadro para continuar.')});
 document.querySelectorAll('.barra').forEach(b=>b.onclick=e=>{if(!temAudio)return;const r=b.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
 pts.forEach((p,j)=>p.onclick=()=>vai(j));caps.forEach((c,j)=>c.onclick=()=>{vai(j);if(temAudio&&au.paused)au.play()});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
