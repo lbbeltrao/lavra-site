@@ -7,7 +7,7 @@ M0 = [
 "Primeiro, o nome. L, A, V, R, A quer dizer: Levantamento, Análise, Viabilidade, Regularização e Aprovação. Aprovação, aqui, é a conferência final feita por você. Não é a IA aprovando nada, nem garantia de cartório ou de banco. Documentação com alma."),
 ("O que você vai aprender",
 "O LAVRA é um curso escrito e prático. Você vai aprender a organizar o que recebeu do cliente, identificar o que falta e preparar a próxima pergunta. Primeiro num caso fictício. Depois, no seu trabalho."),
-("Onde o curso vive",
+("Onde o curso mora",
 "O curso vive em dois lugares. Aqui, na Hotmart, fica todo o material: lições, modelos, ferramentas, o caso fictício e os downloads. E no seu Claude ficam os seis agentes do LAVRA, num Projeto que você mesmo monta seguindo o passo a passo do Módulo 3. Um aviso honesto: o curso não inclui conta nem assinatura do Claude ou de qualquer outra ferramenta de IA."),
 ("A ordem recomendada",
 "A ordem que eu recomendo é simples: Módulo 1, depois o 2, depois o 3, e fecha com o 7. Os Módulos 4, 5 e 6 são de consulta. Você volta neles sempre que um caso pedir."),

@@ -332,15 +332,25 @@ input:checked+.box{background:var(--esm);border-color:var(--esm)}
 .chipsg{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .chipsg span{background:#fff;border:1px solid var(--borda2);padding:8px 14px;border-radius:999px;font-size:15px;box-shadow:var(--sh)}
 @media (max-width:560px){.comp{grid-template-columns:1fr}.tab-p{font-size:13px}.tab-p th,.tab-p td{padding:8px}.ll.sm{font-size:20px}}
+/* v10 · Laura 16/12: um verde só (floresta), grafite nos secundários, Legenda e Velocidade em pílulas */
+:root{--esm:#1A4331;--esm2:#EAF5F0}
+.vire,.insp{color:#1A4331;border-color:#1A4331}
+.bt:not(.p){border-color:var(--graf);color:var(--graf)}
+.bt#bleg,.bt#bleg2,.bt.vel{border-radius:999px;min-height:44px;padding:0 18px;font-size:14px;font-weight:600;background:#F0F8F4;border:1px solid var(--verde);color:var(--verde)}
+.bt.vel.on,.bt#bleg[aria-pressed="true"],.bt#bleg2[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.pil-ra{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.pil-ra span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#F0F8F4;border:1px solid var(--verde);color:var(--verde);font-size:14px;font-weight:600}
+.pil-ra span b{font-family:var(--serif);font-weight:400;font-size:18px}
+.nota-pen{margin-top:10px;font-size:13px;color:var(--sub)}
 </style>
 </head>
 <body class="m-sync">
 <header class="topo"><div class="wrap">
  <div class="marca"><span class="lq" aria-hidden="true">L</span><div><b>Sistema L.A.V.R.A.</b><small>%%MOD%% · %%TIT%%</small></div></div>
  <div class="modos" role="radiogroup" aria-label="Como você quer estudar esta aula">
-  <button class="modo" role="radio" aria-checked="true" data-m="sync"><b>Ouvir e Acompanhar</b><span>Áudio + quadros sincronizados</span></button>
-  <button class="modo" role="radio" aria-checked="false" data-m="ver"><b>Só Ver e Clicar</b><span>Modo leitura visual</span></button>
-  <button class="modo" role="radio" aria-checked="false" data-m="ouvir"><b>Só Ouvir</b><span>Modo áudio limpo</span></button>
+  <button class="modo" role="radio" aria-checked="true" data-m="sync"><b>Acompanhar</b><span>Voz + quadros juntos</span></button>
+  <button class="modo" role="radio" aria-checked="false" data-m="ver"><b>Ler e clicar</b><span>Leitura no seu ritmo</span></button>
+  <button class="modo" role="radio" aria-checked="false" data-m="ouvir"><b>Só áudio</b><span>Só a voz, tela limpa</span></button>
  </div>
 </div></header>
 <main class="wrap">
@@ -348,7 +358,7 @@ input:checked+.box{background:var(--esm);border-color:var(--esm)}
  <div class="palco" id="palco">%%QS%%</div>
  <div class="leitura" aria-live="polite"><p class="lk">O que a Laura explica neste quadro</p><p id="ltxt"></p></div>
  <div class="ctrl">
-  <p class="aviso" id="aviso">Áudio não encontrado. Deixe o arquivo <b>%%AUDIO%%</b> na mesma pasta desta aula. Enquanto isso, use o modo “Só Ver e Clicar”.</p>
+  <p class="aviso" id="aviso">Áudio não encontrado. Deixe o arquivo <b>%%AUDIO%%</b> na mesma pasta desta aula. Enquanto isso, use o modo “Ler e clicar”.</p>
   <div class="barra" id="barra" role="slider" aria-label="Posição do áudio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="feito"></div></div>
   <div class="lc">
    <button class="bt" id="ant" aria-label="Quadro anterior">← Voltar</button>
@@ -409,7 +419,7 @@ document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{const m=b.dataset.m
 const okMeta=()=>{if(temAudio)return;temAudio=true;$('aviso').classList.remove('on');$('tempo').textContent='0:00 / '+fmt(au.duration);$('tempo2').textContent=$('tempo').textContent;
  caps.forEach((c,j)=>{const d=c.querySelector('.cd');if(d)d.textContent=fmt(ini[j]*au.duration)})};
 au.addEventListener('loadedmetadata',okMeta);if(au.readyState>=1&&isFinite(au.duration))okMeta();
-au.addEventListener('error',()=>{temAudio=false;$('aviso').classList.add('on');toast('Áudio não encontrado nesta pasta. Os quadros funcionam no modo Só Ver e Clicar.')});
+au.addEventListener('error',()=>{temAudio=false;$('aviso').classList.add('on');toast('Áudio não encontrado nesta pasta. Os quadros funcionam no modo Ler e clicar.')});
 au.addEventListener('timeupdate',()=>{if(!temAudio)return;const w=(au.currentTime/au.duration*100)+'%';document.querySelectorAll('.barra .feito').forEach(b=>b.style.width=w);
  $('barra').setAttribute('aria-valuenow',Math.round(au.currentTime/au.duration*100));
  const t=fmt(au.currentTime)+' / '+fmt(au.duration);$('tempo').textContent=t;$('tempo2').textContent=t;
@@ -442,6 +452,10 @@ document.querySelectorAll('.mat').forEach(m=>m.querySelectorAll('.ato').forEach(
 document.querySelectorAll('.priv').forEach(p=>p.querySelectorAll('.tarja').forEach(t=>t.onclick=()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');p.querySelector('.nt2').textContent=p.querySelectorAll('.tarja[aria-pressed="true"]').length}));
 document.querySelectorAll('.checklist').forEach(c=>{const ins=[...c.querySelectorAll('input')],up=()=>{c.querySelector('.ok').textContent=ins.filter(i=>i.checked).length};
  ins.forEach(i=>{try{i.checked=localStorage.getItem('lavra-'+i.dataset.k)==='1'}catch(e){}i.onchange=()=>{try{localStorage.setItem('lavra-'+i.dataset.k,i.checked?'1':'0')}catch(e){}up();if(ins.every(x=>x.checked))toast('Tudo marcado. Pode seguir.')}});up()});
+(()=>{const SEQ=['Apresentacao-Conheca-o-LAVRA.html','M0-Aula-Comece-aqui.html','M1-Aula-IA-na-Pratica.html','M2-Aula-Fundamentos.html','M3-Aula-Os-seis-agentes.html','M4-Aula-Da-pendencia-a-providencia.html','M5-Aula-Ferramentas-de-trabalho.html','M6-Aula-Dossie-e-comunicacao.html','M7-Aula-Caso-integrado.html'];const aqui=decodeURIComponent(location.pathname.split('/').pop());const k=SEQ.indexOf(aqui);const b=$('prox');if(!b)return;const prox=(k>=0&&k<SEQ.length-1)?SEQ[k+1]:null;
+const rot=()=>{const fim=atual>=N-1;const t=fim?(prox?'Próxima aula →':'Concluir ✓'):'Avançar →';if(b.textContent!==t){b.textContent=t;b.setAttribute('aria-label',fim?(prox?'Ir para a próxima aula':'Concluir o curso'):'Próximo quadro')}};
+b.onclick=()=>{if(atual>=N-1){if(prox)location.href=prox;else toast('Parabéns! Você concluiu as aulas do Sistema L.A.V.R.A. Essencial.');return}vai(atual+1);rot()};
+setInterval(rot,300);rot()})();
 (()=>{const SEQ=['M0-Aula-Comece-aqui.html','M1-Aula-IA-na-Pratica.html','M2-Aula-Fundamentos.html','M3-Aula-Os-seis-agentes.html','M4-Aula-Da-pendencia-a-providencia.html','M5-Aula-Ferramentas-de-trabalho.html','M6-Aula-Dossie-e-comunicacao.html','M7-Aula-Caso-integrado.html'];const aqui=decodeURIComponent(location.pathname.split('/').pop());const k=SEQ.indexOf(aqui);document.querySelectorAll('[data-acao="fim"]').forEach(a=>{if(k>=0&&k<SEQ.length-1){a.href=SEQ[k+1];a.onclick=null}else{a.onclick=e=>{e.preventDefault();toast('Parabéns! Você concluiu as aulas do Sistema L.A.V.R.A. Essencial.')}}})})();
 
 // v3: faixa guia nos quadros interativos + convite no 1º cartão

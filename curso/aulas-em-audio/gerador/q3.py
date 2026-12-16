@@ -61,7 +61,7 @@ V2=[
    ("Termo","Matrícula","O que é","A ficha do imóvel no Registro de Imóveis, onde cada ato é lançado com letra e número."),
    ("Termo","Transcrição","O que é","O registro do sistema antigo, de antes da matrícula. Ainda aparece em imóveis com histórico longo."),
    ("Termo","Contrato × registro","A diferença","O contrato é o combinado entre as partes. O registro é o ato lançado na matrícula.")]),
- head(3,"Lendo a matrícula","R é registro. Av é averbação.","Cabeçalho primeiro. Depois cada ato, na ordem.")+matricula_sync(),
+ head(3,"Lendo a matrícula","Registro ou averbação?","Cabeçalho primeiro. Depois cada ato, na ordem.")+'<div class="pil-ra"><span><b>R</b> Registro: muda o dono ou cria um ônus</span><span><b>Av</b> Averbação: atualiza, altera ou encerra</span></div>'+matricula_sync(),
  head(4,"Matrícula e certidões","O que a matrícula não mostra","Uma completa a outra. Por isso andam juntas.")+comparativo(),
  head(5,"Aulas 6 a 8","Estado civil e união estável","Anote em três campos separados.")+cards(["Estado civil","Situação familiar","Regime de bens"])+flips([
    ("Na captação você ouve","“A casa está no nome dele, mas a gente mora junto há anos.”","O que fazer","Pergunte sobre união estável, mesmo quando a matrícula diz solteiro.")]),

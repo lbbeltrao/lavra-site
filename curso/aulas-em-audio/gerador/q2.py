@@ -78,7 +78,7 @@ V0 = [
  <div class="chips2"><span class="chip2" style="--d:0">Curso escrito</span><span class="chip2" style="--d:1">8 áudios</span><span class="chip2" style="--d:2">Quadros interativos</span></div></div>''',
  head(2,"O nome","L·A·V·R·A","Toque em cada letra para ver a etapa na prática.") + lavra_line() + '<p class="nota">Documentação com alma.</p>',
  head(3,"Curso escrito e prático","O que você vai aprender") + '<ol class="cards3">' + "".join(f'<li class="card hov" style="--d:{i}"><span class="n-amb">{i+1:02d}</span><span>{t}</span></li>' for i,t in enumerate(["Organizar o que recebeu do cliente","Identificar o que falta","Preparar a próxima pergunta"])) + '</ol><p class="nota">Primeiro num caso fictício. Depois, no seu trabalho.</p>',
- head(4,"Onde o curso vive","Dois lugares") + '<div class="dois2">' +
+ head(4,"Onde o curso mora","Dois lugares") + '<div class="dois2">' +
    '<div class="card hov lugar" style="--d:0"><span class="ic" aria-hidden="true">▤</span><h3>Na Hotmart</h3><p>Lições, modelos, ferramentas, o caso fictício e os downloads.</p></div>' +
    '<div class="card hov lugar" style="--d:1"><span class="ic" aria-hidden="true">◆</span><h3>No seu Claude</h3><p>Os seis agentes do LAVRA, num Projeto que você monta no Módulo 3.</p></div></div>' +
    '<p class="aviso-amb"><span class="selo">Aviso</span>O curso não inclui conta nem assinatura do Claude ou de outra ferramenta de IA.</p>',

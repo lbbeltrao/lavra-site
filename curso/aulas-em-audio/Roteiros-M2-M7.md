@@ -7,7 +7,7 @@ Neste módulo está a base do LAVRA. Sem ela, a IA fala e você não sabe se ela
 **2. O vocabulário**  
 Nas cinco primeiras aulas, você aprende o vocabulário do dia a dia: qual cartório procurar para cada finalidade, a diferença entre transcrição e matrícula, e a separação entre o contrato e o registro.
 **3. Lendo a matrícula**  
-Na matrícula, cada ato tem uma letra e um número. R é registro. A, V, é averbação. Leia na ordem: primeiro o cabeçalho, com o imóvel e o proprietário. Depois cada ato, um por um. E repare: um ônus registrado só deixa de valer quando uma averbação posterior o cancela. Se o cancelamento não aparece, o ônus continua ativo.
+Na matrícula, cada ato tem uma letra e um número. R é registro: ele transfere o dono do imóvel, como numa compra e venda, numa doação ou numa partilha, ou cria um direito ou um ônus novo, como uma hipoteca ou uma alienação fiduciária. A, V, é averbação: ela não transfere a propriedade. Ela altera, atualiza ou encerra uma informação do imóvel, das pessoas ou de um registro anterior, como um casamento, um divórcio, uma construção, a mudança do nome da rua ou a baixa de uma dívida. Leia na ordem: primeiro o cabeçalho, com o imóvel e o proprietário. Depois cada ato, um por um. E repare: um ônus registrado só deixa de valer quando uma averbação posterior o cancela. Se o cancelamento não aparece, o ônus continua ativo.
 **4. O que a matrícula não mostra**  
 A matrícula mostra muito, mas não mostra tudo. Ações judiciais, dívidas e a situação das pessoas aparecem nas certidões. Por isso, matrícula e certidões andam juntas.
 **5. Estado civil e união estável**  
