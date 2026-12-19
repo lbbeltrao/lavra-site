@@ -426,7 +426,7 @@ def captura():
 <input type="hidden" name="isca" value="{ISCAS['atual']}">
 <label class="ok"><input type="checkbox" name="aceite" id="aceite"><span>Aceito receber e-mails do Sistema L.A.V.R.A. Posso sair quando quiser.</span></label>
 <button class="bx ac" type="submit"><span>Quero o material grátis</span><i aria-hidden="true"><b>→</b></i></button>
-<p class="er" id="er" role="alert" aria-live="polite"></p><span class="pend">Pendente · envio do e-mail (Resend) ainda não ligado</span>
+<p class="er" id="er" role="alert" aria-live="polite"></p>
 <p class="lgpd">O material vai para o seu e-mail, por isso a caixinha é necessária. Seus dados (nome e e-mail) são tratados por LUMEN DIGITAL LTDA, CNPJ 64.109.934/0001-49, só para enviar este material e conteúdos sobre o Sistema L.A.V.R.A. Não vendemos nem repassamos seus dados. Todo e-mail traz um link para sair da lista. Para pedir acesso, correção ou exclusão dos seus dados, escreva para contato@sistemalavra.com.br. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p></form>
 </div></div></section></main>'''
     h += FOOT.replace('Curso oferecido','Conteúdo oferecido').replace('Não é parecer jurídico. Resultados','Material fictício, só para treino. O gabarito do caso faz parte do curso LAVRA Essencial. Não é parecer jurídico e não substitui a análise de advogado ou do cartório. Resultados')

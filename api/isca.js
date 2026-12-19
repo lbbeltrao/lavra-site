@@ -1,5 +1,6 @@
 // Isca gratuita: grava o contato no Resend (com o aceite LGPD e a etiqueta da isca) e envia o e-mail com o material.
-// Variáveis na Vercel (nenhuma fica no código): RESEND_API_KEY, ISCA_FROM, ISCA_SECRET, SITE_URL e, opcional, RESEND_SEGMENT_ID.
+// Na Vercel só é obrigatória RESEND_API_KEY (segredo). ISCA_FROM, SITE_URL, RESEND_SEGMENT_ID e ISCA_SECRET têm padrão abaixo
+// e podem ser trocados por variável. Sem ISCA_SECRET, o link de sair é assinado com um derivado da chave do Resend.
 // A isca de cada dia vem de iscas.json (raiz do site).
 const crypto = require('crypto');
 const ISCAS = require('../iscas.json');
@@ -35,8 +36,12 @@ module.exports = async (req, res) => {
   if (aceite !== true || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || e.length > 320 || !n)
     return res.status(400).json({ ok: false, erro: 'dados' });
   const chave = ISCAS.iscas[slug] ? slug : ISCAS.atual, isca = ISCAS.iscas[chave];
-  const { RESEND_API_KEY: key, ISCA_FROM: from, ISCA_SECRET: secret, SITE_URL: site, RESEND_SEGMENT_ID: seg } = process.env;
-  if (!key || !from || !secret || !site) return res.status(503).json({ ok: false, erro: 'configuracao' });
+  const env = process.env, key = env.RESEND_API_KEY;
+  const from = env.ISCA_FROM || 'Sistema L.A.V.R.A. <isca@sistemalavra.com.br>';
+  const site = env.SITE_URL || 'https://www.sistemalavra.com.br';
+  const seg = env.RESEND_SEGMENT_ID || '71b958f1-aab5-4527-8c1d-5fae0f30f170'; // segmento "LAVRA · isca"
+  const secret = env.ISCA_SECRET || (key && crypto.createHash('sha256').update('lavra-sair:' + key).digest('hex'));
+  if (!key) return res.status(503).json({ ok: false, erro: 'configuracao' });
   const H = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
   const hoje = new Date().toISOString();
   // Etiqueta: data e tema da isca que trouxe a pessoa (as propriedades precisam existir no Resend).
