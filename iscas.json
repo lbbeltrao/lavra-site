@@ -1,0 +1,20 @@
+{
+  "_leia": "Isca do dia. Para trocar: acrescente uma entrada em 'iscas', mude 'atual' e rode python3 tools/verde.py. O arquivo da isca fica em /iscas/.",
+  "atual": "matricula-18742",
+  "iscas": {
+    "matricula-18742": {
+      "tema": "Matrícula de treino 18.742 + Checklist de certidões",
+      "data": "2026-12-18",
+      "arquivo": "/iscas/matricula-18742.pdf",
+      "assunto": "Sua Matrícula de treino 18.742 chegou",
+      "titulo": "Leia uma matrícula de verdade, ato por ato, <em>antes do seu próximo cliente.</em>",
+      "sub": "Baixe grátis a Matrícula de treino 18.742 e o Checklist de certidões do Sistema L.A.V.R.A. Um caso fictício, montado para você treinar o olho sem arriscar nenhum negócio real.",
+      "itens": [
+        ["Matrícula de treino 18.742", "Uma matrícula fictícia, com registros (R) e averbações (Av), para você praticar a leitura do começo ao fim."],
+        ["Checklist de certidões", "Os 10 pontos que o método confere em cada certidão: emissor, tipo, abrangência, validade, ressalvas e autenticidade."]
+      ],
+      "email_intro": "Aqui está o seu material de treino: a Matrícula de treino 18.742 e o Checklist de certidões.",
+      "email_dica": "Abra a matrícula, leia ato por ato e anote tudo o que pede uma segunda olhada: quem figura em cada ato, estado civil, ônus e se há cancelamento. É assim que o método começa."
+    }
+  }
+}

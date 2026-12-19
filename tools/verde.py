@@ -1,7 +1,7 @@
 # Gera previa-verde/ (venda) e previa-verde/captura/ (isca).
 # Arquitetura do Prazo Sentinela (blocos numerados 01/06, botão com seta que desliza,
 # abas, sanfona, rodapé claro) na identidade do LAVRA. Texto: só o do FINAL-13-12 e do site atual.
-import os, re
+import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import html as H
@@ -407,28 +407,43 @@ def venda():
     h += '</body></html>'
     return h
 
+ISCAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'iscas.json'), encoding='utf-8'))
+
 def captura():
-    h = head('Sistema LAVRA · Matrícula de treino 18.742 grátis','Baixe grátis a Matrícula de treino 18.742 e o Checklist de certidões do Sistema L.A.V.R.A.')
+    I = ISCAS['iscas'][ISCAS['atual']]
+    h = head('Sistema LAVRA · Material grátis: ' + I['tema'], I['sub'])
     h += topo(False) + '<main>'
-    h += f'''<section class="blk hero cap" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Grátis</b> · Material de treino</span><span>L·A·V·R·A · Documentação com alma</span></div><div class="g"><div>
-<h1 class="rv">Leia uma matrícula de verdade, ato por ato, <em>antes do seu próximo cliente.</em></h1>
-<p class="sub rv">Baixe grátis a Matrícula de treino 18.742 e o Checklist de certidões do Sistema L.A.V.R.A. Um caso fictício, montado para você treinar o olho sem arriscar nenhum negócio real.</p>
-<ul class="rec rv"><li><b>Matrícula de treino 18.742</b>Uma matrícula fictícia, com registros (R) e averbações (Av), para você praticar a leitura do começo ao fim.</li><li><b>Checklist de certidões</b>O que pedir, de quem pedir e o que conferir em cada certidão antes de seguir com a venda.</li></ul>
-<p class="sub rv"><b style="color:var(--ink)">Para quem é.</b> Para corretoras e corretores de imóveis, e para advogadas e advogados que começam a trabalhar com documentação imobiliária.</p>
-<p class="sub rv">Pendência escondida na matrícula não aparece na visita. Aparece no cartório, quando o cliente já confiou em você.</p></div>
-<form class="frm rv" id="frm" action="/api/isca" method="post" novalidate><span class="rot">Material de treino fictício · grátis</span>
+    itens = ''.join(f'<li><b>{H.escape(t)}</b>{H.escape(d)}</li>' for t, d in I['itens'])
+    h += f'''<section class="blk hero cap" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Grátis</b> · Material de hoje</span><span>@sistemalavra · Documentação com alma</span></div><div class="g"><div>
+<h1 class="rv">{I['titulo']}</h1>
+<p class="sub rv">{H.escape(I['sub'])}</p>
+<ul class="rec rv">{itens}</ul>
+<p class="sub rv"><b style="color:var(--ink)">Para quem é.</b> Para corretoras e corretores de imóveis, e para advogadas e advogados que trabalham com documentação imobiliária.</p></div>
+<form class="frm rv" id="frm" action="/api/isca" method="post" novalidate><span class="rot">Material grátis · chega no seu e-mail</span>
 <label>Nome<input type="text" name="nome" autocomplete="name" required></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
 <input class="hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="ok"><input type="checkbox" name="aceite" id="aceite"><span>Quero receber a Matrícula de treino 18.742, o Checklist de certidões e e-mails sobre o Sistema L.A.V.R.A. Li e concordo com a <a href="/privacidade/">Política de Privacidade</a>.</span></label>
-<button class="bx ac" type="submit"><span>Quero meu material de treino</span><i aria-hidden="true"><b>→</b></i></button>
-<p class="er" id="er" role="alert" aria-live="polite"></p><span class="pend">Pendente · envio do e-mail (Resend) ainda não ligado</span>
-<p class="lgpd">Seus dados (nome e e-mail) são tratados por LUMEN DIGITAL LTDA, CNPJ 64.109.934/0001-49, só para enviar este material e conteúdos sobre o Sistema L.A.V.R.A. Não vendemos nem repassamos seus dados. Você pode sair da lista a qualquer momento pelo link no fim de cada e-mail, ou pedir acesso, correção ou exclusão dos seus dados em contato@sistemalavra.com.br. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p></form>
+<input type="hidden" name="isca" value="{ISCAS['atual']}">
+<label class="ok"><input type="checkbox" name="aceite" id="aceite"><span>Aceito receber e-mails do Sistema L.A.V.R.A. Posso sair quando quiser.</span></label>
+<button class="bx ac" type="submit"><span>Quero o material grátis</span><i aria-hidden="true"><b>→</b></i></button>
+<p class="er" id="er" role="alert" aria-live="polite"></p>
+<p class="lgpd">O material vai para o seu e-mail, por isso a caixinha é necessária. Seus dados (nome e e-mail) são tratados por LUMEN DIGITAL LTDA, CNPJ 64.109.934/0001-49, só para enviar este material e conteúdos sobre o Sistema L.A.V.R.A. Não vendemos nem repassamos seus dados. Todo e-mail traz um link para sair da lista. Para pedir acesso, correção ou exclusão dos seus dados, escreva para contato@sistemalavra.com.br. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p></form>
 </div></div></section></main>'''
     h += FOOT.replace('Curso oferecido','Conteúdo oferecido').replace('Não é parecer jurídico. Resultados','Material fictício, só para treino. O gabarito do caso faz parte do curso LAVRA Essencial. Não é parecer jurídico e não substitui a análise de advogado ou do cartório. Resultados')
     h += f'<script>{JS_BASE}</script>'
-    h += r'''<script>(function(){var f=document.getElementById('frm'),c=document.getElementById('aceite'),b=f.querySelector('button');c.addEventListener('change',function(){if(c.checked)document.getElementById('er').textContent=''});f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('er'),n=f.nome,m=f.email;if(!n.value.trim()){er.textContent='Escreva seu nome.';n.focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){er.textContent='Confira o e-mail: parece incompleto.';m.focus();return}if(!c.checked){er.textContent='Marque o aceite para receber o material.';c.focus();return}if(f.empresa.value){return}er.textContent='';b.disabled=true;fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:n.value.trim(),email:m.value.trim(),aceite:true})}).then(function(r){if(r.ok){location.href='/obrigado/'}else{throw 0}}).catch(function(){b.disabled=false;er.textContent='Não conseguimos enviar agora. Tente de novo em alguns minutos ou escreva para contato@sistemalavra.com.br.'})})})();</script>'''
+    h += r'''<script>(function(){var f=document.getElementById('frm'),c=document.getElementById('aceite'),b=f.querySelector('button');c.addEventListener('change',function(){if(c.checked)document.getElementById('er').textContent=''});f.addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('er'),n=f.nome,m=f.email;if(!n.value.trim()){er.textContent='Escreva seu nome.';n.focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim())){er.textContent='Confira o e-mail: parece incompleto.';m.focus();return}if(!c.checked){er.textContent='Marque a caixinha para receber o material por e-mail.';c.focus();return}if(f.empresa.value){return}er.textContent='';b.disabled=true;fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:n.value.trim(),email:m.value.trim(),aceite:true,isca:f.isca.value})}).then(function(r){if(r.ok){location.href='/obrigado/'}else{throw 0}}).catch(function(){b.disabled=false;er.textContent='Não conseguimos enviar agora. Tente de novo em alguns minutos ou escreva para contato@sistemalavra.com.br.'})})})();</script>'''
     h += '</body></html>'
+    return h
+
+def sair():
+    h = head('Pronto, você saiu da lista · Sistema LAVRA','Você não vai mais receber e-mails do Sistema L.A.V.R.A.')
+    h += topo(False) + '<main>'
+    h += """<section class="blk hero" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Lista de e-mails</b></span><span>@sistemalavra</span></div><div class="obr">
+<h1 class="rv">Pronto. Você <em>saiu da lista.</em></h1>
+<p class="sub rv">Você não vai mais receber e-mails do Sistema L.A.V.R.A. Se foi engano, é só se inscrever de novo pela página do material grátis.</p>
+<p class="sub rv">Para pedir acesso, correção ou exclusão dos seus dados, escreva para contato@sistemalavra.com.br.</p>
+</div></div></section></main>"""
+    h += FOOT + f'<script>{JS_BASE}</script></body></html>'
     return h
 
 def obrigado():
@@ -492,12 +507,12 @@ document.addEventListener('focusin',function(v){if(v.target.matches('input,texta
 document.addEventListener('focusout',function(){document.body.classList.remove('dig')});
 })();</script>"""
 
-PAGS = {'index.html': venda, 'captura/index.html': captura, 'obrigado/index.html': obrigado,
+PAGS = {'index.html': venda, 'captura/index.html': captura, 'obrigado/index.html': obrigado, 'sair/index.html': sair,
         'termos/index.html': lambda: legal('Termos-de-Uso-LAVRA.md','Termos de Uso'),
         'privacidade/index.html': lambda: legal('Politica-de-Privacidade-LAVRA.md','Política de Privacidade')}
 for base in ('', 'previa-verde'):
     for rel, fn in PAGS.items():
-        if base and rel.split('/')[0] in ('termos','privacidade','obrigado'): continue
+        if base and rel.split('/')[0] in ('termos','privacidade','obrigado','sair'): continue
         dst = os.path.join(ROOT, base, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w').write(fn().replace('</body></html>', EXTRA + '</body></html>'))
 print('ok')
