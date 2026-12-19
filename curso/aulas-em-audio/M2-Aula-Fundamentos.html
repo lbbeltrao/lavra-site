@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema L.A.V.R.A. · Módulo 2 · Fundamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#C2A14D;--esm:#2E7D5B;--esm2:#E3F2EA;--terra:#B85D43;--terra-t:#9C4A33;--terra2:#FBEDE8;--bg:#F8F9FA;--card:#FFFFFF;--verde:#1A4331;--verde2:#245A43;--menta:#D1EAE0;--menta2:#EAF5F0;--amb:#B4833E;--amb2:#F6EDDF;--graf:#1E242B;--sub:#4A5568;--borda:rgba(30,36,43,.13);--borda2:rgba(30,36,43,.22);
+--sh:0 1px 2px rgba(30,36,43,.06),0 6px 18px rgba(30,36,43,.07);--sh2:0 2px 4px rgba(30,36,43,.08),0 14px 34px rgba(26,67,49,.14);
+--serif:"Marcellus",Georgia,serif;--sans:"Archivo",system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--graf);font-family:var(--sans);font-size:16px;line-height:1.5;min-height:100vh;
+ background-image:linear-gradient(rgba(26,67,49,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(26,67,49,.035) 1px,transparent 1px);background-size:48px 48px}
+button{font-family:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,a:focus-visible,input:focus-visible+.box{outline:3px solid var(--amb);outline-offset:2px}
+.wrap{width:min(100% - 32px,1180px);margin:0 auto}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(248,249,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+.topo .wrap{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca .lq{width:28px;height:28px;transform:translateY(-1px);line-height:1;padding:0 1px 1px 0;box-sizing:border-box;display:grid;place-items:center;background:var(--verde);color:#fff;font-family:var(--serif);font-size:18px}
+.marca b{font-family:var(--serif);font-weight:400;color:var(--verde);font-size:17px;letter-spacing:.06em;display:block;line-height:1.1}
+.marca small{display:block;font-size:12px;color:var(--sub);letter-spacing:.04em}
+.modos{display:grid;grid-template-columns:repeat(3,auto);background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:4px;gap:4px}
+.modo{min-height:44px;padding:6px 14px;text-align:left;display:flex;flex-direction:column;justify-content:center;transition:background .25s,color .25s}
+.modo b{font-size:14px;font-weight:600;color:var(--graf)}
+.modo span{font-size:11.5px;color:var(--sub)}
+.modo:hover{background:var(--menta2)}
+.modo[aria-checked="true"]{background:var(--verde)}
+.modo[aria-checked="true"] b,.modo[aria-checked="true"] span{color:#fff}
+/* stepper */
+.passos-top{display:flex;gap:6px;margin:18px 0 12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.passos-top::-webkit-scrollbar{display:none}
+.pt{flex:1 0 auto;min-width:44px;min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border:1px solid var(--borda);font-size:13px;color:var(--sub);transition:all .3s var(--ease);text-align:left}
+.pt .pn{font-weight:700;color:var(--verde);font-variant-numeric:tabular-nums}
+.pt .ptt{white-space:nowrap;max-width:15ch;overflow:hidden;text-overflow:ellipsis}
+.pt:hover{border-color:var(--verde);color:var(--graf)}
+.pt.feito{background:var(--menta2)}
+.pt.on{background:var(--verde);color:#fff;border-color:var(--verde);box-shadow:var(--sh2)}
+.pt.on .pn{color:var(--menta)}
+/* palco */
+.palco{display:grid;grid-template-columns:minmax(0,1fr);position:relative;overflow-x:clip}
+.q{grid-area:1/1;min-width:0;padding:clamp(18px,3vw,36px) clamp(4px,2vw,24px) 12px;display:none}
+.q.on{display:block;animation:qin .6s var(--ease) both}
+.q.on.volta{animation-name:qback}
+@keyframes qin{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes qback{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+.kick{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);margin-bottom:10px}
+.tag{background:var(--amb);color:var(--graf);font-weight:700;padding:2px 8px;letter-spacing:.04em}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.5vw,96px);line-height:1;color:var(--verde)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1.1;color:var(--verde)}
+h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.9vw,24px);color:var(--graf);line-height:1.2;margin-bottom:6px}
+.sub{font-size:clamp(17px,2vw,24px);color:var(--sub);max-width:34ch;margin-top:14px}
+.sub2{font-size:clamp(15px,1.5vw,18px);color:var(--sub);margin-top:8px;max-width:60ch}
+.nota{margin-top:20px;padding-left:14px;border-left:3px solid var(--verde);color:var(--sub);font-size:15px}
+.card{background:var(--card);border:1px solid var(--borda);box-shadow:var(--sh);padding:clamp(14px,1.8vw,22px)}
+.hov{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.hov:hover,.hov:active{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--verde)}
+.selo{display:inline-block;background:var(--amb);color:var(--graf);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;margin-right:10px;vertical-align:middle}
+/* entrada progressiva */
+.q.on [style*="--d"]{animation:sobe .6s var(--ease) both;animation-delay:calc(var(--d) * 110ms + 200ms)}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.q.on .anim-t{animation:letra 1s var(--ease) both}
+@keyframes letra{from{opacity:0;letter-spacing:.2em;filter:blur(4px)}to{opacity:1;letter-spacing:normal;filter:none}}
+/* capa */
+.capa2{padding:clamp(20px,6vw,70px) 0}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip2{background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:10px 16px;font-weight:500;color:var(--verde)}
+/* LAVRA */
+.lavra{margin-top:26px}
+.trilho{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:10px}
+.fio-l{position:absolute;left:5%;right:5%;top:42px;height:3px;background:var(--borda);z-index:0}
+.fio-l i{display:block;height:100%;width:var(--p,0%);background:var(--verde);transition:width .6s var(--ease)}
+.lt{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:6px 4px}
+.ll{width:84px;height:84px;display:grid;place-items:center;font-family:var(--serif);font-size:42px;color:var(--verde);background:#fff;border:2px solid var(--borda2);box-shadow:var(--sh);transition:all .45s var(--ease)}
+.lw{font-size:14px;font-weight:600;color:var(--sub);transition:color .3s;text-align:center}
+.lt:hover .ll{border-color:var(--verde);transform:translateY(-3px)}
+.lt.feito .ll{background:var(--menta);border-color:var(--menta)}
+.lt[aria-selected="true"] .ll{background:var(--verde);color:#fff;border-color:var(--verde);transform:scale(1.08);box-shadow:0 0 0 6px var(--menta),var(--sh2)}
+.lt[aria-selected="true"] .lw{color:var(--verde)}
+.painel{margin-top:18px;display:grid}
+.lp{grid-area:1/1;background:#fff;border:1px solid var(--borda);border-left:4px solid var(--verde);box-shadow:var(--sh);padding:18px 22px;animation:abre .45s var(--ease)}
+.lp-k{margin-bottom:2px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);filter:brightness(.8)}
+.lp p:last-child{color:var(--graf);max-width:70ch}
+@keyframes abre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* cards3 */
+.cards3{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.cards3 li{display:flex;flex-direction:column;gap:10px;font-size:18px;font-weight:500}
+.n-amb{font-size:28px;font-weight:600;color:var(--amb);font-variant-numeric:tabular-nums;border-bottom:2px solid var(--amb);width:max-content;padding-bottom:4px}
+/* dois lugares */
+.dois2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.lugar .ic{display:grid;place-items:center;width:48px;height:48px;background:var(--menta);color:var(--verde);font-size:22px;margin-bottom:12px}
+.lugar p{color:var(--sub)}
+.aviso-amb{margin-top:18px;background:var(--amb2);border:1px solid rgba(180,131,62,.4);padding:12px 16px;color:var(--graf)}
+/* trilha */
+.trilha2 .rot{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:22px 0 10px}
+.lin{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.no{min-width:120px;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;background:var(--verde);color:#fff;box-shadow:var(--sh);transition:transform .3s var(--ease),box-shadow .3s}
+.no .nm{font-size:24px;font-weight:600;line-height:1}
+.no .nt{font-size:13px;opacity:0;max-height:0;transition:opacity .3s,max-height .3s}
+.no:hover,.no.aberto{transform:translateY(-3px);box-shadow:var(--sh2)}
+.no:hover .nt,.no.aberto .nt{opacity:1;max-height:40px}
+.no.leve{background:#fff;color:var(--verde);border:1px solid var(--verde)}
+.ar{align-self:center;width:28px;height:2px;background:var(--verde);position:relative}
+.ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--verde)}
+.q.on .ar{animation:cresce .5s var(--ease) both;animation-delay:.6s}
+@keyframes cresce{from{transform:scaleX(0);transform-origin:left}to{transform:none}}
+/* caso */
+.caso2{display:flex;gap:clamp(24px,6vw,80px);align-items:flex-end;margin-top:26px;flex-wrap:wrap}
+.kpi{display:flex;flex-direction:column;gap:8px}
+.kn{font-size:clamp(72px,10vw,128px);font-weight:600;line-height:.9;color:var(--amb);font-variant-numeric:tabular-nums}
+.kl{border-top:2px solid var(--amb);padding-top:8px;font-weight:500;color:var(--sub)}
+.pilha{position:relative;width:150px;height:130px;margin-left:auto}
+.pilha i{position:absolute;inset:0 0 auto auto;width:100px;height:120px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sh)}
+.pilha i::before{content:"";position:absolute;left:14px;right:14px;top:18px;height:40px;background:repeating-linear-gradient(var(--menta) 0 3px,transparent 3px 10px)}
+.q.on .pilha i{animation:leque .7s var(--ease) both}
+.pilha i:nth-child(1){--r:-14deg;--x:-40px;animation-delay:.2s}.pilha i:nth-child(2){--r:-9deg;--x:-28px;animation-delay:.28s}.pilha i:nth-child(3){--r:-5deg;--x:-16px;animation-delay:.36s}.pilha i:nth-child(4){--r:0deg;--x:-6px;animation-delay:.44s}.pilha i:nth-child(5){--r:4deg;--x:2px;animation-delay:.52s}.pilha i:nth-child(6){--r:8deg;--x:10px;animation-delay:.6s}.pilha i:nth-child(7){--r:12deg;--x:18px;animation-delay:.68s}
+.pilha i{transform:translateX(var(--x)) rotate(var(--r))}
+@keyframes leque{from{transform:none;opacity:0}to{transform:translateX(var(--x)) rotate(var(--r));opacity:1}}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.flips.f5{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.flip{position:relative;min-height:190px;perspective:1000px;text-align:left;display:grid}
+.face{grid-area:1/1;display:flex;flex-direction:column;gap:10px;padding:20px;backface-visibility:hidden;transition:transform .7s var(--ease);border:1px solid var(--borda);box-shadow:var(--sh)}
+.face.f{background:#fff}
+.face.b{background:var(--verde);color:#fff;transform:rotateY(180deg)}
+.flip.virado .f{transform:rotateY(-180deg)}
+.flip.virado .b{transform:rotateY(0)}
+.flip:hover .f{box-shadow:var(--sh2);border-color:var(--verde)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--verde)}
+.face.b .lbl{color:var(--menta)}
+.txt{font-family:var(--serif);font-size:clamp(18px,1.7vw,22px);line-height:1.3}
+.vire{margin-top:auto;font-size:13px;color:var(--sub)}
+/* checklist */
+.checklist{margin-top:20px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:8px 20px}
+.checklist ul{list-style:none}
+.checklist li{border-bottom:1px solid var(--borda)}
+.checklist li:last-child{border:0}
+.checklist label{display:flex;align-items:center;gap:14px;min-height:52px;cursor:pointer;font-size:16px}
+.checklist input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:0 0 26px;height:26px;border:2px solid var(--borda2);display:grid;place-items:center;transition:all .3s var(--ease)}
+.box::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) scale(0);transition:transform .3s var(--ease);margin-top:-3px}
+input:checked+.box{background:var(--verde);border-color:var(--verde)}
+input:checked+.box::after{transform:rotate(-45deg) scale(1)}
+input:checked~span:last-child{color:var(--sub)}
+.cont-check{font-size:14px;color:var(--sub);padding:10px 0 6px}
+.cont-check .ok{font-weight:700;color:var(--verde)}
+.btn-p{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--verde);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;min-height:48px;box-shadow:var(--sh);transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn-p:hover{background:var(--verde2);transform:translateY(-2px);box-shadow:var(--sh2)}
+/* privacidade */
+.priv{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.doc-f{background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:16px 20px}
+.doc-f ul{list-style:none;margin-top:10px}
+.doc-f li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--borda);min-height:50px}
+.pk{font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+.tarja{position:relative;min-height:40px;padding:4px 12px;font-family:"Courier New",monospace;font-size:15px;border:1px solid var(--borda);transition:all .35s var(--ease)}
+.tarja:hover{border-color:var(--verde)}
+.tarja .tc{display:none}
+.tarja[aria-pressed="true"]{background:var(--graf);color:var(--graf);border-color:var(--graf)}
+.tarja[aria-pressed="true"] .tv{visibility:hidden}
+.tarja[aria-pressed="true"] .tc{display:block;position:absolute;inset:0;display:grid;place-items:center;color:var(--menta);font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.priv-dica{font-size:16px;color:var(--sub)}
+.priv-dica b{color:var(--verde)}
+.selo-f{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;background:var(--amb2);color:var(--graf);border:1px solid rgba(180,131,62,.5);padding:2px 8px}
+.destaque2{margin-top:18px;font-weight:600;color:var(--verde)}
+/* CORTE */
+.corte2{margin-top:22px}
+.cts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ct{background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);min-height:44px;padding:14px 12px;display:flex;flex-direction:column;gap:6px;text-align:left;transition:all .35s var(--ease)}
+.cl{font-family:var(--serif);font-size:46px;line-height:1;color:var(--verde)}
+.cw{font-size:14px;font-weight:600;color:var(--sub)}
+.ct:hover{transform:translateY(-3px);border-color:var(--verde)}
+.ct.esc{border:2px solid var(--amb)}
+.ct.esc .cl{color:var(--amb)}
+.ct[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);box-shadow:var(--sh2);transform:translateY(-3px)}
+.ct[aria-pressed="true"] .cl,.ct[aria-pressed="true"] .cw{color:#fff}
+.ct.esc[aria-pressed="true"]{background:var(--amb)}
+.ct.esc[aria-pressed="true"] .cl,.ct.esc[aria-pressed="true"] .cw{color:var(--graf)}
+.cps{display:grid;margin-top:14px}
+.cp{grid-area:1/1;background:#fff;border:1px solid var(--borda);border-left:4px solid var(--verde);box-shadow:var(--sh);padding:16px 20px;font-size:17px;animation:abre .4s var(--ease)}
+/* matrícula */
+.mat{margin-top:18px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:16px 20px;max-width:820px}
+.mat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--graf);padding-bottom:10px}
+.mat-n{font-family:var(--serif);font-size:18px}
+.atos{list-style:none}
+.atos li{border-bottom:1px solid var(--borda)}
+.ato{width:100%;display:grid;grid-template-columns:72px 1fr 28px;align-items:center;gap:12px;min-height:52px;padding:8px 4px;text-align:left;transition:background .3s}
+.ato:hover{background:var(--menta2)}
+.cod{font-weight:700;color:var(--verde)}
+.dsc{font-size:15px}
+.st{width:22px;height:22px;border:2px solid var(--borda2);border-radius:50%;transition:all .35s var(--ease)}
+.ato.lido-ok .st{background:var(--menta);border-color:var(--verde)}
+.ato.lido-al .st{background:var(--amb);border-color:var(--amb);box-shadow:0 0 0 5px rgba(180,131,62,.2)}
+.alerta{margin:0 0 10px 84px;padding:10px 14px;font-size:15px;animation:abre .4s var(--ease)}
+.alerta.ok{background:var(--menta);color:var(--verde)}
+.alerta.al{background:var(--amb2);border-left:4px solid var(--amb);color:var(--graf)}
+.mat-placar{padding-top:10px;font-size:14px;color:var(--sub)}
+.mat-placar b{color:var(--graf)}
+/* ferramentas */
+.ferr2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.ferr2 p{color:var(--sub)}
+.destaque-c{background:var(--menta);border-color:var(--verde)}
+.destaque-c p{color:var(--graf)}
+.destaque-c .selo{margin-bottom:8px}
+/* leitura e controles */
+.leitura{display:none;margin:18px 0 0;background:#fff;border:1px solid var(--borda);border-left:4px solid var(--amb);box-shadow:var(--sh);padding:16px 20px}
+.leitura .lk{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+.leitura p{font-size:17px;max-width:75ch}
+body.m-ver .leitura{display:block}
+.ctrl{margin:18px 0 28px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:12px 16px}
+.barra{position:relative;height:8px;background:#DDE7E2;cursor:pointer;margin:6px 0 12px}
+.barra .feito{position:absolute;inset:0 auto 0 0;background:var(--verde);width:0}
+.barra .mk{position:absolute;top:-3px;width:2px;height:14px;background:var(--graf);opacity:.3}
+.lc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bt{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--verde);color:var(--verde);background:#fff;font-weight:600;font-size:15px;transition:all .25s}
+.bt:hover{background:var(--menta2)}
+.bt.p{background:var(--verde);color:#fff}
+.bt.p:hover{background:var(--verde2)}
+.bt[aria-pressed="true"]{background:var(--menta);}
+.vel{min-width:64px;font-variant-numeric:tabular-nums}.vel.on{background:var(--menta2);border-color:#2E7D5B;color:#276E50}
+.ouv-bts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:-8px}#ouvtx{display:none}body.leg-on #ouvtx{display:block}#bleg2[aria-pressed="true"],#bleg[aria-pressed="true"]{background:var(--menta2);border-color:#2E7D5B;color:#276E50}
+.tempo{margin-left:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.leg{display:none;margin-top:12px;font-size:16px;line-height:1.55;color:var(--graf);border-top:1px solid var(--borda);padding-top:12px}
+.leg.on{display:block}
+.aviso{display:none;background:var(--amb2);border-left:4px solid var(--amb);padding:10px 14px;font-size:14px;margin-bottom:10px}
+.aviso.on{display:block}
+body.m-ver .barra,body.m-ver #play,body.m-ver #bleg,body.m-ver .tempo,body.m-ver .aviso{display:none}
+/* modo só ouvir */
+.ouvir{display:none;margin:24px 0 32px}
+body.m-ouvir .ouvir{display:block}
+body.m-ouvir .passos-top,body.m-ouvir .palco,body.m-ouvir .ctrl,body.m-ouvir .leitura{display:none}
+.ouv-card{background:#fff;border:1px solid var(--borda);box-shadow:var(--sh2);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.big{width:96px;height:96px;border-radius:50%;background:var(--verde);color:#fff;font-size:34px;display:grid;place-items:center;box-shadow:0 0 0 8px var(--menta);transition:transform .3s var(--ease)}
+.big:hover{transform:scale(1.05)}
+.ouv-agora{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.ouv-t{font-family:var(--serif);font-size:clamp(24px,3vw,36px);color:var(--verde);margin:4px 0 10px}
+.ouv-card .barra{grid-column:1/-1;margin:0}
+.ouv-card .tempo2{grid-column:1/-1;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;margin-top:-16px}
+.caps{list-style:none;margin-top:18px;background:#fff;border:1px solid var(--borda);box-shadow:var(--sh)}
+.caps li+li{border-top:1px solid var(--borda)}
+.caps button{width:100%;min-height:52px;display:flex;gap:14px;align-items:center;padding:8px 18px;text-align:left;font-size:16px;transition:background .25s}
+.caps button:hover{background:var(--menta2)}
+.caps button .cn{font-weight:700;color:var(--amb);filter:brightness(.8);font-variant-numeric:tabular-nums}
+.caps button .cd{margin-left:auto;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.caps button.on{background:var(--menta)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--graf);color:#fff;padding:12px 18px;font-size:15px;transition:all .35s var(--ease);pointer-events:none;z-index:30;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* responsivo */
+@media (max-width:900px){.ferr2{grid-template-columns:1fr 1fr}.modo span{display:none}}
+@media (max-width:700px){
+ .topo .wrap{gap:10px}.modos{width:100%;grid-template-columns:repeat(3,1fr)}.modo{padding:6px 8px;align-items:center;text-align:center}.modo b{font-size:13px;line-height:1.15}
+ .cards3,.dois2,.priv{grid-template-columns:1fr}
+ .trilho{grid-template-columns:repeat(var(--n,5),1fr);gap:2px}.ll{width:50px;height:50px;font-size:28px}.lw{display:none}.fio-l{top:30px}.lt[aria-selected="true"] .ll{transform:none;box-shadow:0 0 0 4px var(--menta)}
+ .cts{grid-template-columns:repeat(5,1fr);gap:6px}.ct{padding:10px 4px;align-items:center}.cl{font-size:32px}.cw{font-size:11px}
+ .pilha{display:none}.ato{grid-template-columns:52px 1fr 24px}.alerta{margin-left:0}
+ .ferr2{grid-template-columns:1fr}.ouv-card{grid-template-columns:1fr;justify-items:start}
+ .pt .ptt{display:none}
+}
+
+/* v3 · interatividade óbvia (15/12) */
+.guia{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:9px 14px;background:var(--esm2);border-left:3px solid var(--esm);color:var(--verde);font-size:14px;font-weight:500}
+.guia b{font-weight:700}
+.vire{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;background:var(--esm);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em}
+.volta-b{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;background:var(--menta);color:var(--verde);font-size:13px;font-weight:700}
+.flip{cursor:pointer}
+.flip:hover .vire{background:var(--verde)}
+.flip:hover .f{outline:2px solid var(--verde);outline-offset:-1px}
+.q.on .flip.convite .f{animation:convite 1.6s var(--ease) 1.1s 2 both}
+@keyframes convite{0%,100%{transform:rotateY(0)}30%{transform:rotateY(-22deg)}55%{transform:rotateY(6deg)}75%{transform:rotateY(0)}}
+.insp{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:3px 10px;border:1px solid var(--esm);color:var(--esm);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff}
+.mat .insp{margin-top:12px}
+.lt,.ato,.ct,.no,.tarja{cursor:pointer}
+.lt:hover .ll,.ct:hover,.tarja:hover{border-color:var(--verde);outline:2px solid var(--verde);outline-offset:-2px}
+.ato:hover{background:var(--esm2);box-shadow:inset 3px 0 0 var(--verde)}
+.ato:hover .st{border-color:var(--verde)}
+/* esmeralda: ativo, progresso, correto */
+.barra .feito{background:var(--esm)}
+.fio-l i{background:var(--esm)}
+.pt.on{background:var(--esm);border-color:var(--esm)}
+.pt.on .pn{color:#fff}
+.lt[aria-selected="true"] .ll{background:var(--esm);border-color:var(--esm);box-shadow:0 0 0 6px var(--esm2),var(--sh2)}
+.lt[aria-selected="true"] .lw{color:var(--esm)}
+.ct[aria-pressed="true"]{background:var(--esm);border-color:var(--esm)}
+input:checked+.box{background:var(--esm);border-color:var(--esm)}
+.ato.lido-ok .st{background:var(--esm);border-color:var(--esm)}
+.alerta.ok{background:var(--esm2);border-left:4px solid var(--esm);color:var(--verde)}
+/* terracota: risco */
+.ato.lido-al .st{background:var(--terra);border-color:var(--terra);box-shadow:0 0 0 5px rgba(184,93,67,.2)}
+.alerta.al{background:var(--terra2);border-left:4px solid var(--terra);color:var(--graf)}
+.risco{display:inline-block;margin-right:6px;padding:1px 8px;background:var(--terra-t);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mat-placar .alertas{color:var(--terra-t)}
+.ct.esc{border-color:var(--terra)}
+.ct.esc .cl{color:var(--terra-t)}
+.ct.esc[aria-pressed="true"]{background:var(--terra-t);border-color:var(--terra-t)}
+.ct.esc[aria-pressed="true"] .cl,.ct.esc[aria-pressed="true"] .cw{color:#fff}
+
+/* v4 · opção A pílula menta (Laura 15/12) */
+.guia{border-radius:10px;background:var(--esm2);border:1px solid var(--menta);border-left:3px solid var(--ouro);font-size:14px}
+.face.f{position:relative}
+.face.f::before{content:"";position:absolute;left:20px;top:-1px;width:28px;height:2px;background:var(--ouro)}
+.vire{min-height:0;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;background:var(--esm2);border:1px solid var(--esm);color:var(--esm)}
+.flip:hover .vire{background:var(--menta);border-color:var(--verde);color:var(--verde)}
+.volta-b{min-height:0;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;background:transparent;border:1px solid var(--ouro);color:#F1E3B5}
+.insp{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;background:var(--esm2);border:1px solid var(--esm);color:var(--esm)}
+
+/* v4.1 · régua (15/12): contraste e alvos */
+.vire,.insp{background:#F0F8F4;color:#276E50}
+.lp-k{color:#7E6122;filter:none}
+.tarja{min-height:44px}
+.selo-f{font-size:12px}
+@media (max-width:560px){.cw{font-size:12px;letter-spacing:-.01em}}
+@media (prefers-reduced-motion:reduce){.q.on .flip.convite .f{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v5: matrícula sincronizada (M2), comparativo, tabela de papéis */
+.ll.sm{font-size:30px}
+.mat.sync .ato{transition:background .5s,box-shadow .5s}
+.mat.sync .ato.acende{background:var(--esm2);box-shadow:inset 3px 0 0 var(--esm)}
+.ato.cancelado .cod{text-decoration:line-through;text-decoration-color:var(--esm)}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.comp .card h3{display:flex;align-items:center;gap:10px}
+.comp ul{list-style:none;margin-top:10px}
+.comp li{padding:9px 0;border-bottom:1px solid var(--borda);font-size:16px}
+.comp li:last-child{border-bottom:0}
+.tab-p{width:100%;border-collapse:collapse;margin-top:18px;background:#fff;box-shadow:var(--sh);font-size:15px}
+.tab-p th{background:var(--esm2);color:var(--verde);text-align:left;padding:10px 12px;font-weight:600}
+.tab-p td{padding:10px 12px;border-top:1px solid var(--borda);vertical-align:top}
+.citacao{font-family:var(--serif);font-size:clamp(28px,4vw,44px);line-height:1.2;color:var(--verde);margin-top:22px}
+.chipsg{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chipsg span{background:#fff;border:1px solid var(--borda2);padding:8px 14px;border-radius:999px;font-size:15px;box-shadow:var(--sh)}
+@media (max-width:560px){.comp{grid-template-columns:1fr}.tab-p{font-size:13px}.tab-p th,.tab-p td{padding:8px}.ll.sm{font-size:20px}}
+/* v10 · Laura 16/12: um verde só (floresta), grafite nos secundários, Legenda e Velocidade em pílulas */
+:root{--esm:#1A4331;--esm2:#EAF5F0}
+.vire,.insp{color:#1A4331;border-color:#1A4331}
+.bt:not(.p){border-color:var(--graf);color:var(--graf)}
+.bt#bleg,.bt#bleg2,.bt.vel{border-radius:999px;min-height:44px;padding:0 18px;font-size:14px;font-weight:600;background:#F0F8F4;border:1px solid var(--verde);color:var(--verde)}
+.bt.vel.on,.bt#bleg[aria-pressed="true"],.bt#bleg2[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.pil-ra{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.pil-ra span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#F0F8F4;border:1px solid var(--verde);color:var(--verde);font-size:14px;font-weight:600}
+.pil-ra span b{font-family:var(--serif);font-weight:400;font-size:18px}
+.nota-pen{margin-top:10px;font-size:13px;color:var(--sub)}
+/* v14 · Laura 16/12 00:14: engrenagem Ajustes com Legenda e Velocidade dentro (substitui as pílulas) */
+.aj{position:relative}
+.bt.aj-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-color:var(--graf);color:var(--graf);background:#fff}
+.bt.aj-b[aria-expanded="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.bt.aj-b.mud::after{content:"";width:8px;height:8px;border-radius:50%;background:#B4833E;margin-left:2px}
+.aj-p{position:absolute;right:0;bottom:calc(100% + 10px);z-index:40;width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #E5E9EC;box-shadow:0 12px 32px rgba(30,36,43,.16);padding:16px 18px 18px;border-top:2px solid #C2A14D}
+.aj-p[hidden]{display:none}
+.aj-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #E5E9EC;margin-bottom:12px}
+.aj-l,.aj-l2{font-size:15px;font-weight:600;color:var(--graf)}.aj-l2{margin-bottom:10px}
+.sw{width:56px;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative;flex:none}
+.sw i{position:absolute;left:4px;right:4px;top:10px;height:24px;border-radius:999px;background:#CBD3D9;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-pressed="true"] i{background:var(--verde)}.sw[aria-pressed="true"] i::after{transform:translateX(24px)}
+.aj-vs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.aj-v{min-height:44px;border:1px solid #CBD3D9;background:#fff;color:var(--graf);font:600 15px/1 inherit;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.aj-v[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.aj-b:focus-visible,.aj-v:focus-visible,.sw:focus-visible{outline:3px solid #C2A14D;outline-offset:2px}
+body.m-ver .aj{display:none}
+.ouv-bts .aj-p{left:0;right:auto}
+@media (prefers-reduced-motion:reduce){.sw i,.sw i::after{transition:none}}
+/* v15 · Laura 00:15: play/pause no botão Acompanhar do topo; sem "Ouvir" embaixo */
+.lc #play{display:none}
+.modo .ico{display:inline-block;min-width:1.3em;font-size:.9em}
+.modo b{white-space:nowrap}.modo .ico{display:inline-block;width:1.1em;text-align:center;font-size:.8em;letter-spacing:-.12em;vertical-align:.05em;margin-right:.25em}
+.sw#bleg,.sw#bleg2,.sw#bleg[aria-pressed="true"],.sw#bleg2[aria-pressed="true"]{background:none;border:0;min-width:0}
+@media (max-width:700px){.aj-p,.ouv-bts .aj-p{position:fixed;left:16px;right:16px;bottom:16px;width:auto;max-width:none}}
+/* v16 · Laura 00:18: caixa dos controles discreta, linha do tempo fininha */
+.ctrl{background:transparent;border:0;box-shadow:none;padding:4px 0}
+.ctrl>.barra{height:3px;background:#E5E9EC;margin:14px 0 18px}
+.ctrl>.barra::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.ctrl>.barra .mk{display:none}
+.ctrl>.barra .feito{background:var(--verde)}
+/* v17 · Laura 00:20: logo atual do site (símbolo construído + "Sistema LAVRA") */
+.marca{display:block;color:var(--verde)}
+.marca .mr1{display:flex;align-items:center;gap:10px}
+.marca .mq{width:20px;height:22px;flex:none;color:#1A4331}
+.marca b{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.02em;color:#1A4331;line-height:1.15;display:block;white-space:nowrap}
+.marca b strong{font-weight:400;letter-spacing:.12em}
+.marca small{display:block;margin:3px 0 0 30px;font-size:12px;color:var(--sub);letter-spacing:.04em}
+</style>
+</head>
+<body class="m-sync">
+<header class="topo"><div class="wrap">
+ <div class="marca"><div class="mr1"><svg class="mq" viewBox="0 0 128 138" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 V119 Q7 131 19 131 H109 Q121 131 121 119 V56"/><path d="M121 9 H59 Q47 9 47 21 V93 H86"/></g></svg><b>Sistema <strong>LAVRA</strong></b></div><small>Módulo 2 · Fundamentos</small></div>
+ <div class="modos" role="radiogroup" aria-label="Como você quer estudar esta aula">
+  <button class="modo" role="radio" aria-checked="true" data-m="sync"><b><span class="ico" id="icoA" aria-hidden="true">▶</span> Acompanhar</b><span>Voz + quadros juntos</span></button>
+  <button class="modo" role="radio" aria-checked="false" data-m="ver"><b>Ler e clicar</b><span>Leitura no seu ritmo</span></button>
+  <button class="modo" role="radio" aria-checked="false" data-m="ouvir"><b>Só áudio</b><span>Só a voz, tela limpa</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <nav class="passos-top" aria-label="Quadros da aula"><button class="pt" type="button"><span class="pn">01</span><span class="ptt">A base do método</span></button><button class="pt" type="button"><span class="pn">02</span><span class="ptt">O vocabulário</span></button><button class="pt" type="button"><span class="pn">03</span><span class="ptt">Lendo a matrícula</span></button><button class="pt" type="button"><span class="pn">04</span><span class="ptt">O que a matrícula não mostra</span></button><button class="pt" type="button"><span class="pn">05</span><span class="ptt">Estado civil e união estável</span></button><button class="pt" type="button"><span class="pn">06</span><span class="ptt">Quem participa do ato</span></button><button class="pt" type="button"><span class="pn">07</span><span class="ptt">Contrato, título e registro</span></button><button class="pt" type="button"><span class="pn">08</span><span class="ptt">Na prática</span></button></nav>
+ <div class="palco" id="palco"><section class="q" data-i="0" aria-label="Quadro 1 de 8: A base do método"><div class="capa2"><p class="kick"><span class="tag">01</span>Módulo 2</p><h1 class="anim-t">Fundamentos</h1><p class="sub">A base do método. Sem ela, você não sabe se a IA acertou.</p><div class="chips2"><span class="chip2" style="--d:0">11 aulas</span><span class="chip2" style="--d:1">Comece sem IA</span><span class="chip2" style="--d:2">Leitura de matrícula</span></div></div></section><section class="q" data-i="1" aria-label="Quadro 2 de 8: O vocabulário"><p class="kick"><span class="tag">02</span>Aulas 1 a 5</p><h2>O vocabulário do dia a dia</h2><p class="sub2">Toque em cada cartão para ver o significado.</p><div class="flips"><button class="flip" type="button" aria-pressed="false" style="--d:0"><span class="face f"><span class="lbl">Termo</span><span class="txt">Matrícula</span><span class="vire"><span aria-hidden="true">↻</span> Toque para virar</span></span><span class="face b"><span class="lbl">O que é</span><span class="txt">A ficha do imóvel no Registro de Imóveis, onde cada ato é lançado com letra e número.</span><span class="volta-b"><span aria-hidden="true">↺</span> Voltar</span></span></button><button class="flip" type="button" aria-pressed="false" style="--d:1"><span class="face f"><span class="lbl">Termo</span><span class="txt">Transcrição</span><span class="vire"><span aria-hidden="true">↻</span> Toque para virar</span></span><span class="face b"><span class="lbl">O que é</span><span class="txt">O registro do sistema antigo, de antes da matrícula. Ainda aparece em imóveis com histórico longo.</span><span class="volta-b"><span aria-hidden="true">↺</span> Voltar</span></span></button><button class="flip" type="button" aria-pressed="false" style="--d:2"><span class="face f"><span class="lbl">Termo</span><span class="txt">Contrato × registro</span><span class="vire"><span aria-hidden="true">↻</span> Toque para virar</span></span><span class="face b"><span class="lbl">A diferença</span><span class="txt">O contrato é o combinado entre as partes. O registro é o ato lançado na matrícula.</span><span class="volta-b"><span aria-hidden="true">↺</span> Voltar</span></span></button></div></section><section class="q" data-i="2" aria-label="Quadro 3 de 8: Lendo a matrícula"><p class="kick"><span class="tag">03</span>Lendo a matrícula</p><h2>Registro ou averbação?</h2><p class="sub2">Cabeçalho primeiro. Depois cada ato, na ordem.</p><div class="pil-ra"><span><b>R</b> Registro: muda o dono ou cria um ônus</span><span><b>Av</b> Averbação: atualiza, altera ou encerra</span></div><div class="mat sync"><div class="mat-top"><span class="selo-f">FICTÍCIO · USO EM TREINO</span><span class="mat-n">Matrícula nº 00.000</span></div><p class="insp"><span aria-hidden="true">⌕</span> Ouça: os atos acendem na ordem da voz. Ou clique para inspecionar cada ato</p><ol class="atos"><li><button type="button" class="ato" data-t="ok" data-at="0.691" aria-expanded="false" style="--d:0"><span class="cod">Cabeçalho</span><span class="dsc">Imóvel: lote 12, quadra 4, com área e confrontações. Proprietário: Ana.</span><span class="st" aria-hidden="true"></span></button><p class="alerta ok" hidden>Lido. Confira se a descrição bate com o imóvel que vai ser anunciado.</p></li><li><button type="button" class="ato" data-t="al" data-at="0.765" data-c="R1" aria-expanded="false" style="--d:1"><span class="cod">R-1</span><span class="dsc">Compra e venda: o imóvel passa de Ana para João, solteiro.</span><span class="st" aria-hidden="true"></span></button><p class="alerta al" hidden><b class="risco">Estado civil</b> “Solteiro” é o que constava na data do ato. Confira se continua igual hoje.</p></li><li><button type="button" class="ato" data-t="al" data-at="0.782" data-c="R2" data-antes="&lt;b class=&quot;risco&quot;&gt;Ônus ativo&lt;/b&gt; Até aqui, nenhum ato cancela esta hipoteca." data-depois="Lido. Cancelada pela averbação Av-4." aria-expanded="false" style="--d:2"><span class="cod">R-2</span><span class="dsc">Hipoteca em favor de um banco.</span><span class="st" aria-hidden="true"></span></button><p class="alerta al" hidden><b class="risco">Ônus ativo</b> Até aqui, nenhum ato cancela esta hipoteca.</p></li><li><button type="button" class="ato" data-t="al" data-at="0.800" aria-expanded="false" style="--d:3"><span class="cod">Av-3</span><span class="dsc">Averbação do casamento de João.</span><span class="st" aria-hidden="true"></span></button><p class="alerta al" hidden><b class="risco">Estado civil</b> Mudou depois do R-1. Confira o regime de bens e leve a dúvida ao profissional.</p></li><li><button type="button" class="ato" data-t="ok" data-at="0.884" data-cancela="R2" aria-expanded="false" style="--d:4"><span class="cod">Av-4</span><span class="dsc">Cancelamento da hipoteca do R-2.</span><span class="st" aria-hidden="true"></span></button><p class="alerta ok" hidden>Lido. <b>Cancelamento por averbação posterior</b>: o ônus do R-2 deixa de valer.</p></li></ol><p class="mat-placar">Atos lidos: <b class="lidos">0</b> de 5 · Alertas: <b class="alertas">0</b></p></div></section><section class="q" data-i="3" aria-label="Quadro 4 de 8: O que a matrícula não mostra"><p class="kick"><span class="tag">04</span>Matrícula e certidões</p><h2>O que a matrícula não mostra</h2><p class="sub2">Uma completa a outra. Por isso andam juntas.</p><div class="comp"><div class="card hov" style="--d:0"><h3><span class="ic" aria-hidden="true">▤</span>O que aparece na matrícula</h3><ul><li>O imóvel: descrição, área e confrontações</li><li>Quem é o proprietário</li><li>Registros (R) e averbações (Av), na ordem</li><li>Ônus e os cancelamentos averbados</li></ul></div><div class="card hov" style="--d:1"><h3><span class="ic" aria-hidden="true">◇</span>O que só aparece nas certidões</h3><ul><li>Ações judiciais contra as pessoas</li><li>Dívidas e protestos</li><li>A situação atual das pessoas, como o estado civil de hoje</li></ul></div></div></section><section class="q" data-i="4" aria-label="Quadro 5 de 8: Estado civil e união estável"><p class="kick"><span class="tag">05</span>Aulas 6 a 8</p><h2>Estado civil e união estável</h2><p class="sub2">Anote em três campos separados.</p><ol class="cards3"><li class="card hov" style="--d:0"><span class="n-amb">01</span><span>Estado civil</span></li><li class="card hov" style="--d:1"><span class="n-amb">02</span><span>Situação familiar</span></li><li class="card hov" style="--d:2"><span class="n-amb">03</span><span>Regime de bens</span></li></ol><div class="flips"><button class="flip" type="button" aria-pressed="false" style="--d:0"><span class="face f"><span class="lbl">Na captação você ouve</span><span class="txt">“A casa está no nome dele, mas a gente mora junto há anos.”</span><span class="vire"><span aria-hidden="true">↻</span> Toque para virar</span></span><span class="face b"><span class="lbl">O que fazer</span><span class="txt">Pergunte sobre união estável, mesmo quando a matrícula diz solteiro.</span><span class="volta-b"><span aria-hidden="true">↺</span> Voltar</span></span></button></div></section><section class="q" data-i="5" aria-label="Quadro 6 de 8: Quem participa do ato"><p class="kick"><span class="tag">06</span>Aula 9</p><h2>Quem participa do ato</h2><p class="sub2">Uma tabela de papéis. Exemplo fictício.</p><span class="selo-f">FICTÍCIO · USO EM TREINO</span><table class="tab-p"><thead><tr><th>Pessoa</th><th>Papel</th><th>Fonte</th><th>O que falta</th></tr></thead><tbody><tr><td>Marta</td><td>Oferece o imóvel</td><td>Relato</td><td>Saber se é titular</td></tr><tr><td>João</td><td>Titular</td><td>Matrícula</td><td>Certidão de estado civil atualizada</td></tr></tbody></table><p class="nota">Quem oferece o imóvel nem sempre é quem é titular.</p></section><section class="q" data-i="6" aria-label="Quadro 7 de 8: Contrato, título e registro"><p class="kick"><span class="tag">07</span>Aulas 10 e 11</p><h2>Contrato, título e registro</h2><p class="sub2">Toque em cada etapa.</p><div class="lavra" data-auto="1"><p class="insp"><span aria-hidden="true">⌕</span> Clique para inspecionar cada etapa</p><div class="trilho" role="tablist" style="--n:3"><span class="fio-l" aria-hidden="true"><i></i></span><button type="button" class="lt" role="tab" aria-selected="false" data-i="0"><span class="ll">1</span><span class="lw">Contrato</span></button><button type="button" class="lt" role="tab" aria-selected="false" data-i="1"><span class="ll">2</span><span class="lw">Título</span></button><button type="button" class="lt" role="tab" aria-selected="false" data-i="2"><span class="ll">3</span><span class="lw">Registro</span></button></div><div class="painel"><div class="lp" data-i="0" hidden><p class="lp-k">Contrato · o que é</p><h3>É o combinado.</h3><p>Identifique se ele transfere, promete ou só permite usar. Compare as partes com a matrícula.</p></div><div class="lp" data-i="1" hidden><p class="lp-k">Título · o que é</p><h3>É a forma.</h3><p>É o documento que pode ser levado ao Registro de Imóveis.</p></div><div class="lp" data-i="2" hidden><p class="lp-k">Registro · o que é</p><h3>É o ato na matrícula.</h3><p>A providência só termina com a certidão atualizada em mãos.</p></div></div></div></section><section class="q" data-i="7" aria-label="Quadro 8 de 8: Na prática"><p class="kick"><span class="tag">08</span>Em cada aula</p><h2>Dois quadros para usar</h2><p class="sub2">Marque quando tiver lido os dois.</p><div class="checklist" data-id="m2"><ul><li style="--d:0"><label><input type="checkbox" data-k="m2-0"><span class="box" aria-hidden="true"></span><span>Li o quadro “O que levar para a prática”.</span></label></li><li style="--d:1"><label><input type="checkbox" data-k="m2-1"><span class="box" aria-hidden="true"></span><span>Li o quadro “Quando chamar um profissional”.</span></label></li><li style="--d:2"><label><input type="checkbox" data-k="m2-2"><span class="box" aria-hidden="true"></span><span>Entendi: eu monto o levantamento, quem decide é o profissional.</span></label></li></ul><p class="cont-check"><span class="ok">0</span> de 3 marcados</p></div><a class="btn-p" href="#" data-acao="fim">Seguir para o Módulo 3 <span aria-hidden="true">→</span></a></section></div>
+ <div class="leitura" aria-live="polite"><p class="lk">O que a Laura explica neste quadro</p><p id="ltxt"></p></div>
+ <div class="ctrl">
+  <p class="aviso" id="aviso">Áudio não encontrado. Deixe o arquivo <b>Audio-M2.mp3</b> na mesma pasta desta aula. Enquanto isso, use o modo “Ler e clicar”.</p>
+  <div class="barra" id="barra" role="slider" aria-label="Posição do áudio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="feito"></div></div>
+  <div class="lc">
+   <button class="bt" id="ant" aria-label="Quadro anterior">← Voltar</button>
+   <button class="bt p" id="play">▶ Ouvir</button>
+   <button class="bt" id="prox" aria-label="Próximo quadro">Avançar →</button>
+   <div class="aj"><button class="bt aj-b" type="button" aria-expanded="false" aria-controls="ajp" aria-label="Ajustes: legenda e velocidade da voz"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg><span>Ajustes</span></button><div class="aj-p" id="ajp" role="dialog" aria-label="Ajustes" hidden><div class="aj-row"><span class="aj-l" id="ajl">Legenda</span><button class="sw" id="bleg" type="button" aria-pressed="false" aria-labelledby="ajl"><i></i></button></div><div class="aj-l2">Velocidade da voz</div><div class="aj-vs" role="group" aria-label="Velocidade da voz"><button type="button" class="aj-v" data-v="0.75" aria-pressed="false">0,75×</button><button type="button" class="aj-v" data-v="1" aria-pressed="false">1×</button><button type="button" class="aj-v" data-v="1.25" aria-pressed="false">1,25×</button><button type="button" class="aj-v" data-v="1.5" aria-pressed="false">1,5×</button><button type="button" class="aj-v" data-v="1.75" aria-pressed="false">1,75×</button><button type="button" class="aj-v" data-v="2" aria-pressed="false">2×</button></div></div></div>
+   <span class="tempo" id="tempo">0:00 / –:––</span>
+  </div>
+  <p class="leg" id="leg" aria-live="polite"></p>
+ </div>
+ <section class="ouvir" aria-label="Modo só ouvir">
+  <div class="ouv-card">
+   <button class="big" id="play2" aria-label="Ouvir">▶</button>
+   <div><p class="ouv-agora">Agora</p><p class="ouv-t" id="ouvt"></p><p class="sub2" id="ouvtx"></p></div>
+   <div class="barra" id="barra2"><div class="feito"></div></div>
+   <p class="tempo2" id="tempo2">0:00 / –:––</p>
+   <div class="ouv-bts"><div class="aj"><button class="bt aj-b" type="button" aria-expanded="false" aria-controls="ajp2" aria-label="Ajustes: legenda e velocidade da voz"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg><span>Ajustes</span></button><div class="aj-p" id="ajp2" role="dialog" aria-label="Ajustes" hidden><div class="aj-row"><span class="aj-l" id="ajl2">Legenda</span><button class="sw" id="bleg2" type="button" aria-pressed="false" aria-labelledby="ajl2"><i></i></button></div><div class="aj-l2">Velocidade da voz</div><div class="aj-vs" role="group" aria-label="Velocidade da voz"><button type="button" class="aj-v" data-v="0.75" aria-pressed="false">0,75×</button><button type="button" class="aj-v" data-v="1" aria-pressed="false">1×</button><button type="button" class="aj-v" data-v="1.25" aria-pressed="false">1,25×</button><button type="button" class="aj-v" data-v="1.5" aria-pressed="false">1,5×</button><button type="button" class="aj-v" data-v="1.75" aria-pressed="false">1,75×</button><button type="button" class="aj-v" data-v="2" aria-pressed="false">2×</button></div></div></div></div>
+  </div>
+  <ol class="caps"><li><button type="button"><span class="cn">01</span><span>A base do método</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">02</span><span>O vocabulário</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">03</span><span>Lendo a matrícula</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">04</span><span>O que a matrícula não mostra</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">05</span><span>Estado civil e união estável</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">06</span><span>Quem participa do ato</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">07</span><span>Contrato, título e registro</span><span class="cd"></span></button></li><li><button type="button"><span class="cn">08</span><span>Na prática</span><span class="cd"></span></button></li></ol>
+ </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<audio id="au" src="Audio-M2.mp3" preload="metadata"></audio>
+<script>
+(function(){
+const P=[156, 200, 722, 166, 304, 140, 282, 221],LEG=["Neste módulo está a base do LAVRA. Sem ela, a IA fala e você não sabe se ela acertou. São onze aulas, e você pode começar sem usar nenhuma ferramenta de IA.", "Nas cinco primeiras aulas, você aprende o vocabulário do dia a dia: qual cartório procurar para cada finalidade, a diferença entre transcrição e matrícula, e a separação entre o contrato e o registro.", "Na matrícula, cada ato tem uma letra e um número. R é registro: ele transfere o dono do imóvel, como numa compra e venda, numa doação ou numa partilha, ou cria um direito ou um ônus novo, como uma hipoteca ou uma alienação fiduciária. A, V, é averbação: ela não transfere a propriedade. Ela altera, atualiza ou encerra uma informação do imóvel, das pessoas ou de um registro anterior, como um casamento, um divórcio, uma construção, a mudança do nome da rua ou a baixa de uma dívida. Leia na ordem: primeiro o cabeçalho, com o imóvel e o proprietário. Depois cada ato, um por um. E repare: um ônus registrado só deixa de valer quando uma averbação posterior o cancela. Se o cancelamento não aparece, o ônus continua ativo.", "A matrícula mostra muito, mas não mostra tudo. Ações judiciais, dívidas e a situação das pessoas aparecem nas certidões. Por isso, matrícula e certidões andam juntas.", "Nas aulas seis, sete e oito, entram estado civil, regimes de bens e união estável. Anote estado civil, situação familiar e regime de bens em campos separados. E pergunte sempre, mesmo quando a matrícula diz solteiro. A frase 'a casa está no nome dele, mas a gente mora junto há anos' muda o seu trabalho.", "Na aula nove, você monta uma tabela de papéis: pessoa, papel, fonte e o que falta. E separa quem está oferecendo o imóvel de quem é titular.", "Nas aulas dez e onze, os contratos civis. Você identifica se o contrato transfere, promete ou só permite usar, e compara as partes com a matrícula. Contrato é o combinado. Título é a forma. Registro é o ato na matrícula. E a providência só termina com a certidão atualizada em mãos.", "Em cada aula, há um quadro 'O que levar para a prática' e outro 'Quando chamar um profissional'. Use os dois. Você não vai decidir direitos. Vai montar um levantamento limpo para quem decide. Depois, siga para o Módulo 3."],TIT=["A base do método", "O vocabulário", "Lendo a matrícula", "O que a matrícula não mostra", "Estado civil e união estável", "Quem participa do ato", "Contrato, título e registro", "Na prática"],N=P.length,tot=P.reduce((a,b)=>a+b,0),ID="Módulo 2";
+const ini=[0.0, 0.07342, 0.15376, 0.49185, 0.57112, 0.71002, 0.7754, 0.90719, 1];
+const $=i=>document.getElementById(i),qs=[...document.querySelectorAll('.q')],pts=[...document.querySelectorAll('.pt')],caps=[...document.querySelectorAll('.caps button')],au=$('au');
+let atual=-1,temAudio=false,modo='sync',toques={};
+const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'–:––';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function mostra(i){i=Math.max(0,Math.min(N-1,i));if(i===atual)return;const ant=atual;atual=i;
+ qs.forEach((q,j)=>{q.classList.toggle('on',j===i);q.classList.toggle('volta',j===i&&i<ant);q.setAttribute('aria-hidden',j!==i)});
+ pts.forEach((p,j)=>{p.classList.toggle('on',j===i);p.classList.toggle('feito',j<i);p.setAttribute('aria-current',j===i?'step':'false')});
+ caps.forEach((c,j)=>c.classList.toggle('on',j===i));
+ $('ltxt').textContent=LEG[i];$('leg').textContent=LEG[i];$('ouvt').textContent=TIT[i];$('ouvtx').textContent=LEG[i];
+ entra(qs[i]);const pt=pts[i];if(pt&&pt.scrollIntoView&&ant>=0)pt.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});}
+function entra(q){q.querySelectorAll('.kn').forEach(k=>{const to=+k.dataset.to,t0=performance.now();k.textContent='0';
+  const r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(r){k.textContent=to;return}
+  (function f(t){const p=Math.min(1,(t-t0)/900);k.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
+ q.querySelectorAll('[data-auto]').forEach(g=>{if(!toques[q.dataset.i]&&(modo!=='sync'||!temAudio))sel(g,0)})}
+function sel(g,i){const bs=[...g.querySelectorAll('.lt,.ct')],ps=[...g.querySelectorAll('.lp,.cp')];
+ bs.forEach((b,j)=>{const on=j===i;b.setAttribute(b.classList.contains('lt')?'aria-selected':'aria-pressed',on);b.classList.toggle('feito',j<i)});
+ ps.forEach((p,j)=>p.hidden=j!==i);const f=g.querySelector('.fio-l');if(f)f.style.setProperty('--p',(i/(bs.length-1)*100)+'%')}
+function progressoQ(){if(!temAudio||modo!=='sync')return;const q=qs[atual];if(!q||toques[atual])return;
+ const a=ini[atual]*au.duration,b=ini[atual+1]*au.duration,fr=(au.currentTime-a)/(b-a);
+ q.querySelectorAll('[data-auto]').forEach(g=>{const n=g.querySelectorAll('.lt,.ct').length;sel(g,Math.max(0,Math.min(n-1,Math.floor((fr-.08)/.9*n))))})}
+function quadroDe(t){const f=t/au.duration;let i=0;for(let j=0;j<N;j++)if(f>=ini[j]-.002)i=j;return i}
+let pend=null;
+function vai(i){i=Math.max(0,Math.min(N-1,i));if(temAudio&&modo!=='ver'){pend=ini[i]*au.duration+.05;try{au.currentTime=pend}catch(e){}}mostra(i);if(modo==='ver'||!temAudio)barra(i)}
+function barra(i){document.querySelectorAll('.barra .feito').forEach(b=>b.style.width=((i+1)/N*100)+'%')}
+function marcos(){document.querySelectorAll('.barra').forEach(b=>{ini.slice(1,N).forEach(f=>{const m=document.createElement('span');m.className='mk';m.style.left=(f*100)+'%';b.appendChild(m)})})}
+function setModo(m){modo=m;document.body.className='m-'+m;document.querySelectorAll('.modo').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m));
+ if(m==='ver')au.pause();try{localStorage.setItem('lavra-modo',m)}catch(e){}
+ const q=qs[atual];if(q)entra(q)}
+document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='sync'&&modo==='sync'&&temAudio&&!au.paused){au.pause();toast('❚❚ Pausado. Toque em Acompanhar para continuar.');return}setModo(m);if(m!=='ver'&&temAudio&&au.paused){if(pend===null&&quadroDe(au.currentTime)!==atual){try{au.currentTime=ini[atual]*au.duration+.05}catch(e){}}au.play().catch(()=>{})}});
+const okMeta=()=>{if(temAudio)return;temAudio=true;$('aviso').classList.remove('on');$('tempo').textContent='0:00 / '+fmt(au.duration);$('tempo2').textContent=$('tempo').textContent;
+ caps.forEach((c,j)=>{const d=c.querySelector('.cd');if(d)d.textContent=fmt(ini[j]*au.duration)})};
+au.addEventListener('loadedmetadata',okMeta);if(au.readyState>=1&&isFinite(au.duration))okMeta();
+au.addEventListener('error',()=>{temAudio=false;$('aviso').classList.add('on');toast('Áudio não encontrado nesta pasta. Os quadros funcionam no modo Ler e clicar.')});
+au.addEventListener('timeupdate',()=>{if(!temAudio)return;const w=(au.currentTime/au.duration*100)+'%';document.querySelectorAll('.barra .feito').forEach(b=>b.style.width=w);
+ $('barra').setAttribute('aria-valuenow',Math.round(au.currentTime/au.duration*100));
+ const t=fmt(au.currentTime)+' / '+fmt(au.duration);$('tempo').textContent=t;$('tempo2').textContent=t;
+ const i=quadroDe(au.currentTime);if(i!==atual&&!au.paused&&pend===null){toques[i]=false;mostra(i)}progressoQ()});
+const pl=()=>{if(!temAudio){toast('Coloque o arquivo Audio-M2.mp3 na mesma pasta para ouvir.');return}au.paused?au.play():au.pause()};
+au.addEventListener('seeked',()=>{if(pend!==null&&Math.abs(au.currentTime-pend)<1)pend=null});
+au.addEventListener('play',()=>{if(pend!==null){if(quadroDe(au.currentTime)!==atual)try{au.currentTime=pend}catch(e){}pend=null}$('play').textContent='❚❚ Pausar';$('icoA').textContent='❚❚';$('play2').textContent='❚❚';$('play2').setAttribute('aria-label','Pausar')});
+au.addEventListener('pause',()=>{$('play').textContent='▶ Ouvir';$('icoA').textContent='▶';$('play2').textContent='▶';$('play2').setAttribute('aria-label','Ouvir')});
+$('play').onclick=pl;$('play2').onclick=pl;$('ant').onclick=()=>vai(atual-1);$('prox').onclick=()=>vai(atual+1);
+function aplicaLeg(on){$('leg').classList.toggle('on',on);document.body.classList.toggle('leg-on',on);['bleg','bleg2'].forEach(id=>$(id).setAttribute('aria-pressed',on));try{localStorage.setItem('lavra-leg',on?'1':'0')}catch(e){}}
+$('bleg').onclick=$('bleg2').onclick=()=>{const on=!$('leg').classList.contains('on');aplicaLeg(on);toast(on?'Legenda ligada':'Legenda desligada')};
+try{if(localStorage.getItem('lavra-leg')==='1')aplicaLeg(true)}catch(e){}
+$('palco').addEventListener('click',e=>{if(modo==='ver'||!temAudio)return;if(e.target.closest('button,a,input,select,textarea,label,[role=tab],[role=button],[tabindex],.flip,.ato,.no,.tarja,.lt,.ct'))return;if(window.getSelection&&String(window.getSelection()).length)return;const vaiTocar=au.paused;pl();toast(vaiTocar?'▶ Tocando':'❚❚ Pausado. Toque no quadro para continuar.')});
+document.querySelectorAll('.barra').forEach(b=>b.onclick=e=>{if(!temAudio)return;const r=b.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
+pts.forEach((p,j)=>p.onclick=()=>vai(j));caps.forEach((c,j)=>c.onclick=()=>{vai(j);if(temAudio&&au.paused)au.play()});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='ArrowRight')vai(atual+1);else if(e.key==='ArrowLeft')vai(atual-1);else if(e.key===' '&&modo!=='ver'){e.preventDefault();pl()}});
+/* velocidade */
+const VELS=[1,1.25,1.5,1.75,2,0.75];let vel=1;try{vel=+localStorage.getItem('lavra-vel')||1}catch(e){}
+const fv=v=>String(v).replace('.',',')+'×';
+function aplicaVel(){au.playbackRate=vel;au.defaultPlaybackRate=vel;document.querySelectorAll('.aj-v').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.v===vel)+''));document.querySelectorAll('.aj-b').forEach(b=>b.classList.toggle('mud',vel!==1));document.querySelectorAll('[data-vel]').forEach(b=>{b.textContent=fv(vel);b.classList.toggle('on',vel!==1);b.setAttribute('aria-label','Velocidade da voz: '+fv(vel).replace('×',' vezes')+'. Toque para mudar')})}
+document.querySelectorAll('.aj-v').forEach(b=>b.onclick=()=>{vel=+b.dataset.v;try{localStorage.setItem('lavra-vel',vel)}catch(e){}aplicaVel();toast('Velocidade da voz: '+fv(vel))});
+document.querySelectorAll('.aj').forEach(w=>{const bt=w.querySelector('.aj-b'),pn=w.querySelector('.aj-p');const fecha=()=>{pn.hidden=true;bt.setAttribute('aria-expanded','false')};bt.onclick=e=>{e.stopPropagation();const ab=pn.hidden;document.querySelectorAll('.aj-p').forEach(x=>x.hidden=true);document.querySelectorAll('.aj-b').forEach(x=>x.setAttribute('aria-expanded','false'));if(ab){pn.hidden=false;bt.setAttribute('aria-expanded','true')}};pn.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',fecha);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){fecha();bt.focus()}})});
+au.addEventListener('loadedmetadata',aplicaVel);aplicaVel();
+/* interações */
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>{const v=f.classList.toggle('virado');f.setAttribute('aria-pressed',v)});
+document.querySelectorAll('[data-auto]').forEach(g=>g.querySelectorAll('.lt,.ct').forEach((b,j)=>b.onclick=()=>{toques[atual]=true;sel(g,j)}));
+document.querySelectorAll('.no').forEach(n=>n.onclick=()=>n.classList.toggle('aberto'));
+document.querySelectorAll('.mat').forEach(m=>m.querySelectorAll('.ato').forEach(a=>a.onclick=()=>{const al=a.nextElementSibling,ab=al.hidden;al.hidden=!ab;a.setAttribute('aria-expanded',ab);
+ a.classList.add('lido-'+a.dataset.t);m.querySelector('.lidos').textContent=m.querySelectorAll('[class*="lido-"]').length;m.querySelector('.alertas').textContent=m.querySelectorAll('.lido-al').length}));
+document.querySelectorAll('.priv').forEach(p=>p.querySelectorAll('.tarja').forEach(t=>t.onclick=()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');p.querySelector('.nt2').textContent=p.querySelectorAll('.tarja[aria-pressed="true"]').length}));
+document.querySelectorAll('.checklist').forEach(c=>{const ins=[...c.querySelectorAll('input')],up=()=>{c.querySelector('.ok').textContent=ins.filter(i=>i.checked).length};
+ ins.forEach(i=>{try{i.checked=localStorage.getItem('lavra-'+i.dataset.k)==='1'}catch(e){}i.onchange=()=>{try{localStorage.setItem('lavra-'+i.dataset.k,i.checked?'1':'0')}catch(e){}up();if(ins.every(x=>x.checked))toast('Tudo marcado. Pode seguir.')}});up()});
+(()=>{const SEQ=['Apresentacao-Conheca-o-LAVRA.html','M0-Aula-Comece-aqui.html','M1-Aula-IA-na-Pratica.html','M2-Aula-Fundamentos.html','M3-Aula-Os-seis-agentes.html','M4-Aula-Da-pendencia-a-providencia.html','M5-Aula-Ferramentas-de-trabalho.html','M6-Aula-Dossie-e-comunicacao.html','M7-Aula-Caso-integrado.html'];const aqui=decodeURIComponent(location.pathname.split('/').pop());const k=SEQ.indexOf(aqui);const b=$('prox');if(!b)return;const prox=(k>=0&&k<SEQ.length-1)?SEQ[k+1]:null;
+const rot=()=>{const fim=atual>=N-1;const t=fim?(prox?'Próxima aula →':'Concluir ✓'):'Avançar →';if(b.textContent!==t){b.textContent=t;b.setAttribute('aria-label',fim?(prox?'Ir para a próxima aula':'Concluir o curso'):'Próximo quadro')}};
+b.onclick=()=>{if(atual>=N-1){if(prox)location.href=prox;else toast('Parabéns! Você concluiu as aulas do Sistema L.A.V.R.A. Essencial.');return}vai(atual+1);rot()};
+setInterval(rot,300);rot()})();
+(()=>{const SEQ=['M0-Aula-Comece-aqui.html','M1-Aula-IA-na-Pratica.html','M2-Aula-Fundamentos.html','M3-Aula-Os-seis-agentes.html','M4-Aula-Da-pendencia-a-providencia.html','M5-Aula-Ferramentas-de-trabalho.html','M6-Aula-Dossie-e-comunicacao.html','M7-Aula-Caso-integrado.html'];const aqui=decodeURIComponent(location.pathname.split('/').pop());const k=SEQ.indexOf(aqui);document.querySelectorAll('[data-acao="fim"]').forEach(a=>{if(k>=0&&k<SEQ.length-1){a.href=SEQ[k+1];a.onclick=null}else{a.onclick=e=>{e.preventDefault();toast('Parabéns! Você concluiu as aulas do Sistema L.A.V.R.A. Essencial.')}}})})();
+
+// v3: faixa guia nos quadros interativos + convite no 1º cartão
+qs.forEach(q=>{if(q.querySelector('.flip,.lt,.ato,.ct,.tarja,.no,.checklist input')){const g=document.createElement('p');g.className='guia';g.innerHTML='<span aria-hidden="true">✦</span><span><b>Aula interativa:</b> clique nos cartões e nas perguntas para testar na prática.</span>';q.prepend(g)}
+ const f=q.querySelector('.flip');if(f){f.classList.add('convite');f.addEventListener('click',()=>f.classList.remove('convite'),{once:true});f.querySelector('.f').addEventListener('animationend',e=>{if(e.animationName==='convite')f.classList.remove('convite')})}});
+// v5: matrícula sincronizada com a voz
+function matSync(){if(!temAudio||modo!=='sync')return;const q=qs[atual];if(!q||toques[atual])return;const m=q.querySelector('.mat.sync');if(!m)return;
+ const a=ini[atual]*au.duration,b=ini[atual+1]*au.duration,fr=(au.currentTime-a)/(b-a);
+ let novo=null;m.querySelectorAll('.ato').forEach(x=>{const on=fr>=+x.dataset.at;if(on&&!x.classList.contains('acende'))novo=x;x.classList.toggle('acende',on);estadoAto(m,x,on)});contaMat(m);
+ if(novo&&!au.paused){const al=novo.nextElementSibling||novo,r=al.getBoundingClientRect();if(r.bottom>innerHeight-90||r.top<0)al.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+function estadoAto(m,x,on){const al=x.nextElementSibling;al.hidden=!on;x.setAttribute('aria-expanded',on);
+ x.classList.remove('lido-ok','lido-al');if(on)x.classList.add('lido-'+(x.classList.contains('cancelado')?'ok':x.dataset.t));
+ if(x.dataset.cancela){const alvo=m.querySelector('.ato[data-c="'+x.dataset.cancela+'"]');if(alvo){const aa=alvo.nextElementSibling;alvo.classList.toggle('cancelado',on);
+  aa.className='alerta '+(on?'ok':'al');aa.innerHTML=on?alvo.dataset.depois:alvo.dataset.antes;
+  if(alvo.getAttribute('aria-expanded')==='true'){alvo.classList.remove('lido-ok','lido-al');alvo.classList.add(on?'lido-ok':'lido-al')}}}}
+function contaMat(m){m.querySelector('.lidos').textContent=m.querySelectorAll('[class*="lido-"]').length;m.querySelector('.alertas').textContent=m.querySelectorAll('.lido-al').length}
+au.addEventListener('timeupdate',matSync);
+document.querySelectorAll('.mat.sync').forEach(m=>m.querySelectorAll('.ato').forEach(a=>a.onclick=()=>{toques[atual]=true;const on=a.getAttribute('aria-expanded')!=='true';estadoAto(m,a,on);contaMat(m)}));
+marcos();let m0='sync';try{m0=localStorage.getItem('lavra-modo')||'sync'}catch(e){}setModo(m0);mostra(0);
+})();
+</script>
+</body>
+</html>
