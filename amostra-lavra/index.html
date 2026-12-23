@@ -226,12 +226,15 @@ footer button.lk{font:inherit;color:inherit;background:none;border:0;padding:0;t
 :root[data-cor=a]{--x-tx:#A34A32;--x-fl:#B85D43;--x-ct:#B85D43;--x-da:#B85D43}
 :root[data-cor=b]{--x-tx:#6E2B3E;--x-fl:#8A3B52;--x-ct:#8A3B52;--x-da:#8A3B52}
 :root[data-cor=c]{--x-tx:#1A4331;--x-fl:#1E242B;--x-ct:#1E242B;--x-da:#1A4331}
+:root[data-cor=a][data-tema=noite]{--x-tx:#E08A6B;--x-fl:#C9714F;--x-ct:#C9714F;--x-da:#C9714F}
+:root[data-cor=b][data-tema=noite]{--x-tx:#CF8496;--x-fl:#B86F82;--x-ct:#B86F82;--x-da:#B86F82}
+:root[data-cor=c][data-tema=noite]{--x-tx:#8FD3B6;--x-fl:#C9D1D8;--x-ct:#C9D1D8;--x-da:#8FD3B6}
 .kick{position:relative}
-:root[data-cor]:not([data-tema=noite]) .kick b{color:var(--x-tx)}
-:root[data-cor]:not([data-tema=noite]) .kick::after{content:"";position:absolute;left:0;bottom:-1px;width:28px;height:2px;background:var(--x-fl)}
-:root[data-cor]:not([data-tema=noite]) #leitura .lei::before,:root[data-cor]:not([data-tema=noite]) #metodo .lpv::before{background:var(--x-fl)}
-:root[data-cor]:not([data-tema=noite]) .of{border-top:2px solid var(--x-ct)}
-:root[data-cor]:not([data-tema=noite]) .of li::before{background:var(--x-da);height:2px}
+:root[data-cor] .kick b{color:var(--x-tx)}
+:root[data-cor] .kick::after{content:"";position:absolute;left:0;bottom:-1px;width:28px;height:2px;background:var(--x-fl)}
+:root[data-cor] #leitura .lei::before,:root[data-cor] #metodo .lpv::before{background:var(--x-fl)}
+:root[data-cor] .of{border-top:2px solid var(--x-ct)}
+:root[data-cor] .of li::before{background:var(--x-da);height:2px}
 #amx{position:fixed;left:16px;top:84px;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100vw - 32px);padding:10px 12px;background:#FFFFFF;border:1px solid #C9D1D8;box-shadow:0 6px 24px rgba(30,36,43,.14);font:500 13px/1.2 Archivo,system-ui,sans-serif;color:#1E242B}
 #amx b{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-right:4px;color:#5F6B7A}
 #amx button{min-height:40px;min-width:44px;padding:0 12px;border:1px solid #C9D1D8;background:#FFFFFF;color:#1E242B;font:600 13px Archivo,system-ui,sans-serif;cursor:pointer}
@@ -335,7 +338,7 @@ var e=le();if(e==='aceitou')liga();else if(!e)a.hidden=false;
 document.addEventListener('focusin',function(v){if(v.target.matches('input,textarea'))document.body.classList.add('dig')});
 document.addEventListener('focusout',function(){document.body.classList.remove('dig')});
 })();</script><div id="amx" role="group" aria-label="Amostra de cores"><b>Amostra</b>
-<button data-c="a"><i style="background:#A34A32"></i>A Terracota</button><button data-c="b"><i style="background:#6E2B3E"></i>B Vinho</button><button data-c="c"><i style="background:#1E242B"></i>C Minimalista</button>
+<button data-c="a"><i style="background:#A34A32"></i>A Terracota Queimada</button><button data-c="b"><i style="background:#6E2B3E"></i>B Borgonha</button><button data-c="c"><i style="background:#1E242B"></i>C Minimalista Puro</button>
 <span class="sep"></span><button data-t="dia">Dia</button><button data-t="noite">Noite</button></div>
 <script>(function(){var r=document.documentElement,bt=document.querySelectorAll('#amx button');
 function sync(){bt.forEach(function(b){var on=b.dataset.c?r.getAttribute('data-cor')===b.dataset.c:((r.getAttribute('data-tema')==='noite')===(b.dataset.t==='noite'));b.setAttribute('aria-pressed',on)})}
