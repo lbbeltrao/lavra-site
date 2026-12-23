@@ -1,7 +1,7 @@
 """Gera amostra-lavra/index.html a partir da home oficial (index.html).
 
 Só a amostra muda: títulos seguem a Marcellus oficial, e a página ganha
- - cores A / B / C (dia e noite) no lugar do dourado;
+ - cores A e C (dia e noite), sem ouro (--ouro removido);
  - guia de destaque (cor só, ou itálico real pontual);
  - 3 animações do Bloco 03 (método L·A·V·R·A).
 Rodar depois de `python3 tools/verde.py`:  python3 tools/amostra.py
@@ -13,11 +13,9 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CSS = r"""
 /* cores A / B / C · dia */
 :root[data-cor=a]{--x-tx:#A34A32;--x-fl:#B85D43;--x-da:#B85D43}
-:root[data-cor=b]{--x-tx:#6E2B3E;--x-fl:#8A3B52;--x-da:#8A3B52}
 :root[data-cor=c]{--x-tx:#1A4331;--x-fl:#1E242B;--x-da:#1A4331}
 /* cores A / B / C · noite (tons claros, contraste >= 4,5 em #13171A e #1C2226) */
 :root[data-cor=a][data-tema=noite]{--x-tx:#E08A6B;--x-fl:#C9714F;--x-da:#C9714F}
-:root[data-cor=b][data-tema=noite]{--x-tx:#CF8496;--x-fl:#B86F82;--x-da:#B86F82}
 :root[data-cor=c][data-tema=noite]{--x-tx:#8FD3B6;--x-fl:#C9D1D8;--x-da:#8FD3B6}
 .kick{position:relative}
 :root[data-cor] .kick b{color:var(--x-tx)}
@@ -70,6 +68,9 @@ CSS = r"""
 :root[data-anim] #lpv>*,:root[data-anim] #lpv::before,:root[data-anim] .lpl .l{animation:none!important}
 :root[data-anim] .lpl::after,:root[data-anim] .lpl button i{transition:none!important}}
 
+/* Marcellus sem itálico ou negrito inventado pelo navegador */
+h1,h2,h3,.lpl button .l{font-synthesis:none}
+
 /* barra da amostra */
 #amx{position:fixed;left:16px;top:84px;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:calc(100vw - 32px);padding:6px 8px;background:#FFFFFF;border:1px solid #C9D1D8;box-shadow:0 6px 24px rgba(30,36,43,.14);font:500 13px/1.2 Archivo,system-ui,sans-serif;color:#1E242B}
 #amx .g{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
@@ -83,7 +84,7 @@ CSS = r"""
 """
 
 BARRA = """<div id="amx" role="group" aria-label="Controles da amostra">
-<div class="g"><b>Cor</b><button data-c="a"><i style="background:#A34A32"></i>A Terracota Queimada</button><button data-c="b"><i style="background:#6E2B3E"></i>B Borgonha</button><button data-c="c"><i style="background:#1E242B"></i>C Minimalista Puro</button></div>
+<div class="g"><b>Cor</b><button data-c="a"><i style="background:#A34A32"></i>A Terracota Queimada</button><button data-c="c"><i style="background:#1E242B"></i>C Minimalista Puro</button></div>
 <div class="g"><b>Modo</b><button data-t="dia">Dia</button><button data-t="noite">Noite</button></div>
 <div class="g"><b>Destaque</b><button data-d="cor">Só cor</button><button data-d="italico">Itálico pontual</button></div>
 <div class="g"><b>Bloco 03</b><button data-a="1">Animação 1</button><button data-a="2">Animação 2</button><button data-a="3">Animação 3</button></div>
@@ -126,6 +127,9 @@ FONTE_ITALICO = '<link href="https://fonts.googleapis.com/css2?family=Cormorant+
 
 def main():
     s = (RAIZ / "index.html").read_text(encoding="utf-8")
+    # zero ouro: a variável sai e o filete dos painéis usa a cor da opção
+    s = s.replace("--ouro:#C2A14D;", "").replace("--ouro:#C2A14D", "")
+    s = s.replace("var(--ouro)", "var(--x-fl,var(--ac))")
     s = s.replace("<title>", "<title>Amostra · ", 1)
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1)
     s = s.replace("</head>", FONTE_ITALICO + '\n<style id="amostra">' + CSS + "</style>\n</head>", 1)
