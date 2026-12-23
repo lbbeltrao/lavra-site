@@ -243,15 +243,9 @@ h1 em,h2 em{font-style:normal;color:var(--ac)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 h1 em .pw{display:inline-block;white-space:nowrap}
 h1 em .lt{display:inline-block;white-space:pre}
-/* Opção 1 · letra por letra (40 ms por letra, sobe e aparece) */
+/* definitivo · letra por letra (40 ms por letra, sobe e aparece), uma vez ao abrir */
 h1.t1 em .lt{animation:amx-lt .55s var(--ease) both;animation-delay:calc(var(--k) * 40ms + 150ms)}
 @keyframes amx-lt{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
-/* Opção 2 · sublinhado fino de 1,5 px desenhado da esquerda para a direita em 700 ms */
-h1 em{background-image:linear-gradient(var(--x-tx,var(--ac)),var(--x-tx,var(--ac)));background-repeat:no-repeat;background-position:0 100%;background-size:0 1.5px;padding-bottom:.06em;-webkit-box-decoration-break:slice;box-decoration-break:slice}
-:root[data-tit="2"] h1 em{background-size:100% 1.5px}
-h1.t2 em{animation:amx-sub .7s var(--ease) .35s both}
-@keyframes amx-sub{from{background-size:0 1.5px}to{background-size:100% 1.5px}}
-
 /* ===== Bloco 03 · Animação 2 "Documento sendo lavrado" ===== */
 .lpl button .l{display:inline-block;transform-origin:left bottom;transition:transform .5s var(--ease),text-shadow .5s var(--ease)}
 .lpl button[aria-selected=true] .l{transform:scale(1.14);text-shadow:0 0 22px rgba(26,67,49,.28)}
@@ -279,7 +273,7 @@ h1.t2 em{animation:amx-sub .7s var(--ease) .35s both}
 
 /* movimento reduzido: tudo parado e inteiro */
 @media (prefers-reduced-motion:reduce){
-h1 em .lt,h1 em,.lpl button .l,#lpv>*,#lpv::before,#lpv::after{animation:none!important;transition:none!important}
+h1 em .lt,.lpl button .l,#lpv>*,#lpv::before,#lpv::after{animation:none!important;transition:none!important}
 #lpv::after{transform:none}}
 
 /* barra da amostra */
@@ -391,32 +385,31 @@ document.addEventListener('focusout',function(){document.body.classList.remove('
 })();</script><div id="amx" role="group" aria-label="Controles da amostra">
 <div class="g"><b>Cor</b><button data-c="a"><i style="background:#A34A32"></i>A Terracota Queimada</button><button data-c="c"><i style="background:#1A4331"></i>C Minimalista Puro</button></div>
 <div class="g"><b>Modo</b><button data-t="dia">Dia</button><button data-t="noite">Noite</button></div>
-<div class="g"><b>Título (Bloco 01)</b><button data-h="1">Opção 1 · Letra por letra</button><button data-h="2">Opção 2 · Sublinhado</button></div>
+<div class="g"><b>Título (Bloco 01)</b><button data-h="1">Rever letra por letra</button></div>
 <div class="g"><b>Bloco 03</b><button data-m>Ver Animação 2</button></div>
 <button data-x aria-expanded="true">Ocultar</button></div>
 <script>(function(){
 var r=document.documentElement,bx=document.getElementById('amx'),bt=[].slice.call(bx.querySelectorAll('button')),
 rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,h1=document.querySelector('h1'),em=h1.querySelector('em'),
 lpl=document.querySelector('#metodo .lpl'),bs=[].slice.call(lpl.querySelectorAll('button')),v=document.getElementById('lpv');
-r.setAttribute('data-cor','a');r.setAttribute('data-tit','1');
+r.setAttribute('data-cor','a');
 /* letras: texto real fica para leitores de tela e buscadores; as letras animadas ficam escondidas deles */
 var txt=em.textContent;h1.setAttribute('aria-label',h1.textContent.replace(/\u00a0/g,' '));
 var k=0,html='<span class="sr">'+txt+'</span><span aria-hidden="true">';
 txt.split(' ').forEach(function(w,wi){if(wi)html+=' ';html+='<span class="pw">';
  for(var c of w){html+='<span class="lt" style="--k:'+(k++)+'">'+c+'</span>'}html+='</span>'});
 em.innerHTML=html+'</span>';
-function titulo(){var o=r.getAttribute('data-tit');h1.classList.remove('t1','t2');if(rm)return;void h1.offsetWidth;h1.classList.add('t'+o)}
+function titulo(){h1.classList.remove('t1');if(rm)return;void h1.offsetWidth;h1.classList.add('t1')}
 function anima(){v.classList.remove('ok');void v.offsetWidth;v.classList.add('ok')}
 new MutationObserver(function(){if(v.children.length)anima()}).observe(v,{childList:true});
 function topo(){window.scrollTo({top:0,behavior:rm?'auto':'smooth'});setTimeout(titulo,rm?0:Math.min(900,window.scrollY))}
 function sync(){bt.forEach(function(b){var d=b.dataset,on=null;
  if(d.c)on=r.getAttribute('data-cor')===d.c;else if(d.t)on=(r.getAttribute('data-tema')==='noite')===(d.t==='noite');
- else if(d.h)on=r.getAttribute('data-tit')===d.h;
  if(on!==null)b.setAttribute('aria-pressed',on)})}
 bt.forEach(function(b){b.addEventListener('click',function(){var d=b.dataset;
  if(d.c)r.setAttribute('data-cor',d.c);
  else if(d.t){var noite=r.getAttribute('data-tema')==='noite',t=document.querySelector('.tema');if((d.t==='noite')!==noite){if(t)t.click();else if(noite)r.removeAttribute('data-tema');else r.setAttribute('data-tema','noite')}}
- else if(d.h){r.setAttribute('data-tit',d.h);topo()}
+ else if(d.h){topo()}
  else if('m' in d){document.getElementById('metodo').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});setTimeout(function(){var i=0;for(var q=0;q<bs.length;q++)if(bs[q].getAttribute('aria-selected')==='true')i=q;bs[(i+1)%bs.length].click()},rm?0:600)}
  else if('x' in d){var m=bx.classList.toggle('min');b.textContent=m?'Mostrar amostra':'Ocultar';b.setAttribute('aria-expanded',!m)}
  sync()})});
