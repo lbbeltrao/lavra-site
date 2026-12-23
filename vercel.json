@@ -3,7 +3,7 @@
   "trailingSlash": true,
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!(?:privacidade|termos)/?$).+)",
       "headers": [
         {
           "key": "X-Robots-Tag",

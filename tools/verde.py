@@ -9,6 +9,17 @@ FONTE = os.path.join(ROOT, 'tools', 'fonte')
 FOTO = open(os.path.join(FONTE, 'foto.txt')).read().strip()
 ICON = open(os.path.join(FONTE, 'icon.txt')).read().strip()
 LEGAL = os.path.join(ROOT, 'tools', 'legal')
+
+# Links da Hotmart. Vazio = o site continua como está (botão leva à oferta com o aviso
+# "Pendente"; "Entrar" aponta para #entrar). Preenchido = troca em todas as páginas.
+CHECKOUT = ''  # link oficial do checkout do LAVRA Essencial
+ALUNO = ''     # link de entrada do aluno na área de membros
+for _l in (CHECKOUT, ALUNO):
+    assert not _l or _l.startswith('https://'), 'Link da Hotmart inválido: ' + _l
+COMPRA = H.escape(CHECKOUT) or '#comprar'
+PEND = '' if CHECKOUT else '<span class="pend">Pendente · link do checkout da Hotmart</span>'
+ENTRAR = (f'<a class="ent" href="{H.escape(ALUNO)}" target="_blank" rel="noopener noreferrer" title="Área do aluno na Hotmart (abre em nova aba)">Entrar</a>' if ALUNO
+          else '<a class="ent" href="#entrar" title="Área do aluno: o link entra quando o curso for publicado">Entrar</a>')
 MARCA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 128 138"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 V119 Q7 131 19 131 H109 Q121 131 121 119 V56"/><path d="M121 9 H59 Q47 9 47 21 V93 H86"/></g></symbol></svg>'
 
 CSS = r"""
@@ -246,7 +257,7 @@ def topo(venda=True):
     nav = '<a href="#leitura">A leitura</a><a href="#metodo">O método</a><a href="#recebe">O que você recebe</a><a href="#duvidas">Dúvidas</a>' if venda else ''
     cta = bx('Quero o LAVRA', '#comprar') if venda else bx('Conhecer o curso', '../')
     return f'''<header class="top"><div class="in gut"><a class="logo" href="#topo" aria-label="Sistema LAVRA"><svg aria-hidden="true"><use href="#marca"/></svg><span>Sistema <b>LAVRA</b></span></a>
-<nav class="nav" aria-label="Seções">{nav}</nav><div class="go"><button class="tema" type="button" aria-label="Modo noite" aria-pressed="false" onclick="var r=document.documentElement,n=r.dataset.tema!==\'noite\';if(n)r.dataset.tema=\'noite\';else delete r.dataset.tema;this.setAttribute(\'aria-pressed\',n);this.setAttribute(\'aria-label\',n?\'Modo dia\':\'Modo noite\');try{{localStorage.setItem(\'lavra-tema\',n?\'noite\':\'dia\')}}catch(e){{}}"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="ent" href="#entrar" title="Área do aluno: o link entra quando o curso for publicado">Entrar</a>{cta}</div></div></header>'''
+<nav class="nav" aria-label="Seções">{nav}</nav><div class="go"><button class="tema" type="button" aria-label="Modo noite" aria-pressed="false" onclick="var r=document.documentElement,n=r.dataset.tema!==\'noite\';if(n)r.dataset.tema=\'noite\';else delete r.dataset.tema;this.setAttribute(\'aria-pressed\',n);this.setAttribute(\'aria-label\',n?\'Modo dia\':\'Modo noite\');try{{localStorage.setItem(\'lavra-tema\',n?\'noite\':\'dia\')}}catch(e){{}}"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>{ENTRAR}{cta}</div></div></header>'''
 
 def kick(n, nome):
     return f'<div class="kick rot rv"><span><b>0{n}</b> · {nome}</span><span class="num">0{n} / 06</span></div>'
@@ -345,7 +356,7 @@ def venda():
 <h1 class="rv">A pendência mora num ato da&nbsp;matrícula. <em>Aprenda a&nbsp;encontrá-la.</em></h1>
 <p class="sub rv">O LAVRA Essencial é um curso escrito, em 8&nbsp;módulos (0 a 7), que ensina corretores e advogados a levantar, analisar e organizar a documentação de um imóvel antes da venda. Com casos fictícios, modelos editáveis e instruções para montar seus assistentes de&nbsp;IA.</p>
 <div class="preco rv"><span class="v num">R$ 297</span><span class="p">à vista (com opção de parcelamento no cartão pela Hotmart)</span></div>
-<div class="acts rv">{bx('Quero o LAVRA Essencial','#comprar')}{bx('Ver o método','#metodo',False)}</div>
+<div class="acts rv">{bx('Quero o LAVRA Essencial',COMPRA)}{bx('Ver o método','#metodo',False)}</div>
 <p class="lema rv">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>
 <div class="ass rv"><img src="{FOTO}" alt="Laura Beltrão" width="48" height="48"><span><b>Laura Beltrão</b> · Advogada (OAB/MG) e corretora de imóveis · CRECI-MG nº&nbsp;13359</span></div></div>
 <ul class="cov rv"><li><b class="num">8</b><span>módulos escritos, do 0 ao 7</span></li><li><b class="num">7</b><span>documentos do caso fictício</span></li><li><b class="num">6</b><span>agentes de leitura</span></li><li><b class="num">13</b><span>rotas de providência</span></li><li><b class="num">27</b><span>UFs no diretório</span></li><li><b class="num">4</b><span>estados da pendência</span></li></ul>
@@ -387,7 +398,7 @@ def venda():
 <h3>Leia a matrícula inteira antes de o negócio andar.</h3>
 <div class="pr num">R$ 297<small>à vista (com opção de parcelamento no cartão pela Hotmart)</small></div>
 <ul><li>Oito módulos escritos (Módulo 0 ao 7), do primeiro ato ao Dossiê do Imóvel.</li><li>8 áudios explicativos na voz da autora + quadros visuais interativos em todos os módulos (M0 a M7).</li><li>Caso fictício Casa das Paineiras, com 7 documentos para treinar.</li><li>Instruções para montar os 6 agentes de leitura na sua conta de IA.</li><li>13 rotas de providência e diretório das 27 UFs.</li><li>Acesso por 12 meses na área de membros da Hotmart.</li><li>Garantia de 7 dias pela Hotmart.</li></ul>
-{bx('Quero o LAVRA Essencial','#comprar')}<span class="pend">Pendente · link do checkout da Hotmart</span>
+{bx('Quero o LAVRA Essencial',COMPRA)}{PEND}
 <p class="fine">Pagamento e entrega pela Hotmart. Curso escrito com áudios e quadros visuais, sem videoaulas gravadas.</p></div>
 </div></div></section>'''
     # 06
@@ -397,7 +408,7 @@ def venda():
 <div><h2 class="rv">Antes de comprar, <em>leia&nbsp;isto.</em></h2><ol class="regras rv" style="margin-top:32px">{reg}</ol>
 <p class="gar rv"><b>Garantia de 7 dias.</b> Entre, leia, abra os modelos. Se não for para você, peça o reembolso em até 7 dias pela Hotmart, sem precisar explicar.</p></div>
 <div><h2 class="rv">Perguntas de quem <em>está chegando.</em></h2><div class="faq rv" style="margin-top:32px">{faq}</div></div></div>
-<div class="fim rv"><h2>Documentação com alma é olhar cada papel <em>como se a casa fosse sua.</em></h2><p class="lema">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>{bx('Quero o LAVRA Essencial · R$ 297 à vista','#comprar')}</div>
+<div class="fim rv"><h2>Documentação com alma é olhar cada papel <em>como se a casa fosse sua.</em></h2><p class="lema">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>{bx('Quero o LAVRA Essencial · R$ 297 à vista',COMPRA)}</div>
 </div></section></main>'''
     h += FOOT
     h += f'<div class="bar" aria-hidden="false"><span class="v num">R$ 297<small>à vista</small></span>{bx("Quero o LAVRA","#comprar")}</div>'
@@ -501,3 +512,23 @@ for base in ('', 'previa-verde'):
         dst = os.path.join(ROOT, base, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w').write(fn().replace('</body></html>', EXTRA + '</body></html>'))
 print('ok')
+
+# Google: só estas páginas podem ser indexadas. As outras seguem com noindex (aqui e no vercel.json).
+NOINDEX = '<meta name="robots" content="noindex,nofollow">'
+for rel in ('index.html', 'privacidade/index.html', 'termos/index.html'):
+    dst = os.path.join(ROOT, rel); pag = open(dst).read()
+    assert pag.count(NOINDEX) == 1, rel
+    open(dst, 'w').write(pag.replace(NOINDEX, ''))
+
+def nao_achei():
+    h = head('Página não encontrada · Sistema LAVRA', 'Este endereço não existe no site do Sistema LAVRA.')
+    # links a partir da raiz: a 404 aparece em qualquer endereço
+    h += topo(False).replace('href="../"', 'href="/"').replace('href="#topo"', 'href="/"')
+    h += f"""<main><section class="blk hero" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Erro 404</b> · Página não encontrada</span></div><div class="obr">
+<h1 class="rv">Esta página <em>não foi localizada.</em></h1>
+<p class="sub rv">O endereço pode ter mudado ou ter sido digitado com algum erro. Volte ao início para encontrar o que você procura.</p>
+<div class="acts rv">{bx('Voltar ao início', '/')}{bx('Ver o método', '/#metodo', False)}</div>
+</div></div></section></main>"""
+    return h + FOOT + f'<script>{JS_BASE}</script>' + EXTRA + '</body></html>'
+
+open(os.path.join(ROOT, '404.html'), 'w').write(nao_achei())
