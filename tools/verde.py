@@ -12,8 +12,8 @@ LEGAL = os.path.join(ROOT, 'tools', 'legal')
 
 # Links da Hotmart. Vazio = o site continua como está (botão leva à oferta com o aviso
 # "Pendente"; "Entrar" aponta para #entrar). Preenchido = troca em todas as páginas.
-CHECKOUT = ''  # link oficial do checkout do LAVRA Essencial
-ALUNO = ''     # link de entrada do aluno na área de membros
+CHECKOUT = 'https://pay.hotmart.com/D107609129I?off=xjbkit9s'  # link oficial do checkout do LAVRA Essencial
+ALUNO = 'https://hotmart.com/pt-br/club/laura-maria-batista-beltrao/products/8519497'     # link de entrada do aluno na área de membros
 for _l in (CHECKOUT, ALUNO):
     assert not _l or _l.startswith('https://'), 'Link da Hotmart inválido: ' + _l
 COMPRA = H.escape(CHECKOUT) or '#comprar'
