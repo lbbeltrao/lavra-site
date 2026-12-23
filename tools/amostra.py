@@ -89,11 +89,11 @@ rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,h1=document.que
 lpl=document.querySelector('#metodo .lpl'),bs=[].slice.call(lpl.querySelectorAll('button')),v=document.getElementById('lpv');
 r.setAttribute('data-cor','a');
 /* letras: texto real fica para leitores de tela e buscadores; as letras animadas ficam escondidas deles */
-var txt=em.textContent;h1.setAttribute('aria-label',h1.textContent.replace(/\\u00a0/g,' '));
+if(!em.querySelector('.sr')){var txt=em.textContent;h1.setAttribute('aria-label',h1.textContent.replace(/\\u00a0/g,' '));
 var k=0,html='<span class="sr">'+txt+'</span><span aria-hidden="true">';
 txt.split(' ').forEach(function(w,wi){if(wi)html+=' ';html+='<span class="pw">';
  for(var c of w){html+='<span class="lt" style="--k:'+(k++)+'">'+c+'</span>'}html+='</span>'});
-em.innerHTML=html+'</span>';
+em.innerHTML=html+'</span>'}
 function titulo(){h1.classList.remove('t1');if(rm)return;void h1.offsetWidth;h1.classList.add('t1')}
 function anima(){v.classList.remove('ok');void v.offsetWidth;v.classList.add('ok')}
 new MutationObserver(function(){if(v.children.length)anima()}).observe(v,{childList:true});
@@ -121,11 +121,14 @@ def main():
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1)
     s = s.replace("</head>", '<style id="amostra">' + CSS + "</style>\n</head>", 1)
     # Seção 06: a garantia sai da coluna da esquerda e ancora embaixo das perguntas
-    i = s.index('<p class="gar rv">'); j = s.index("</p>", i) + 4
-    gar = s[i:j]; s = s[:i] + s[j:]
+    # (desde 23/12 as páginas oficiais já trazem a garantia nesse lugar)
     fim = "</details></div></div></div>\n<div class=\"fim"
-    assert fim in s
-    s = s.replace(fim, "</details></div>" + gar + "</div></div>\n<div class=\"fim", 1)
+    if fim in s:
+        i = s.index('<p class="gar rv">'); j = s.index("</p>", i) + 4
+        gar = s[i:j]; s = s[:i] + s[j:]
+        s = s.replace(fim, "</details></div>" + gar + "</div></div>\n<div class=\"fim", 1)
+    else:
+        assert '</details></div>\n<p class="gar rv">' in s
     s = s.replace("</body>", BARRA + "</body>", 1)
     saida = RAIZ / "amostra-lavra" / "index.html"
     saida.parent.mkdir(exist_ok=True)
