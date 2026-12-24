@@ -2,7 +2,7 @@
 
 Última atualização: dezembro de 2026.
 
-Estes Termos de Uso regulam o acesso e a utilização dos materiais gratuitos, páginas digitais e do curso **"LAVRA Essencial" (Sistema L.A.V.R.A.)**, oferecidos por **LUMEN DIGITAL LTDA**, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº **64.109.934/0001-49**, com sede em Belo Horizonte/MG ("Lumen Digital"), de autoria e titularidade intelectual de **Laura Maria Batista Beltrão** (Advogada inscrita na OAB/MG e Corretora de Imóveis inscrita no CRECI-MG nº 13.359).
+Estes Termos de Uso regulam o acesso e a utilização dos materiais gratuitos, páginas digitais e do curso **"LAVRA Essencial" (Sistema L.A.V.R.A.)**, oferecidos por **LUMEN DIGITAL LTDA**, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº **64.109.934/0001-49**, com sede em Belo Horizonte/MG ("Lumen Digital"), de autoria e titularidade intelectual de **Laura Maria Batista Beltrão** (Advogada inscrita na OAB/MG 84.620 e Corretora de Imóveis inscrita no CRECI-MG nº 13359).
 
 Ao acessar nossas páginas, baixar materiais gratuitos ou adquirir o curso na plataforma Hotmart, você declara que leu, compreendeu e concorda integralmente com estes Termos.
 

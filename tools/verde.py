@@ -1,4 +1,4 @@
-# Gera previa-verde/ (venda) e previa-verde/captura/ (isca).
+# Gera o site: /, /captura/, /obrigado/, /termos/, /privacidade/, 404.html e sitemap.xml.
 # Arquitetura do Prazo Sentinela (blocos numerados 01/06, botão com seta que desliza,
 # abas, sanfona, rodapé claro) na identidade do LAVRA. Texto: só o do FINAL-13-12 e do site atual.
 import os, re
@@ -9,6 +9,17 @@ FONTE = os.path.join(ROOT, 'tools', 'fonte')
 FOTO = open(os.path.join(FONTE, 'foto.txt')).read().strip()
 ICON = open(os.path.join(FONTE, 'icon.txt')).read().strip()
 LEGAL = os.path.join(ROOT, 'tools', 'legal')
+
+# Links da Hotmart. Vazio = o site continua como está (botão leva à oferta com o aviso
+# "Pendente"; "Entrar" aponta para #entrar). Preenchido = troca em todas as páginas.
+CHECKOUT = 'https://pay.hotmart.com/D107609129I?off=xjbkit9s'  # link oficial do checkout do LAVRA Essencial
+ALUNO = 'https://hotmart.com/pt-br/club/laura-maria-batista-beltrao/products/8519497'     # link de entrada do aluno na área de membros
+for _l in (CHECKOUT, ALUNO):
+    assert not _l or _l.startswith('https://'), 'Link da Hotmart inválido: ' + _l
+COMPRA = H.escape(CHECKOUT) or '#comprar'
+PEND = '' if CHECKOUT else '<span class="pend">Pendente · link do checkout da Hotmart</span>'
+ENTRAR = (f'<a class="ent" href="{H.escape(ALUNO)}" target="_blank" rel="noopener noreferrer" title="Área do aluno na Hotmart (abre em nova aba)">Entrar</a>' if ALUNO
+          else '<a class="ent" href="#entrar" title="Área do aluno: o link entra quando o curso for publicado">Entrar</a>')
 MARCA = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 128 138"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 V119 Q7 131 19 131 H109 Q121 131 121 119 V56"/><path d="M121 9 H59 Q47 9 47 21 V93 H86"/></g></symbol></svg>'
 
 CSS = r"""
@@ -124,14 +135,14 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .lpv p{margin-top:16px;max-width:34em;text-wrap:pretty}
 .lpv .tg{display:inline-block;margin-top:18px;padding:4px 12px;background:var(--mn);color:var(--ac);font-size:14px;justify-self:start}
 /* plaquinha A · Pílula menta (amostra interativa: matrícula e método) */
-:root{--pl-bg:#F0F8F4;--pl-bd:#2E7D5B;--pl-tx:#276E50;--ouro:#C2A14D}
-:root[data-tema=noite]{--pl-bg:rgba(143,211,182,.10);--pl-bd:#8FD3B6;--pl-tx:#8FD3B6}
+:root{--pl-bg:var(--mn);--pl-bd:var(--ac);--pl-tx:var(--ac)}
+:root[data-tema=noite]{--pl-bg:var(--mn);--pl-bd:var(--ac);--pl-tx:var(--ac)}
 #leitura .cab .tag,#metodo .lpv .tg,#leitura .est li.on small{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans);letter-spacing:.02em;text-transform:none}
 #leitura .est li small{font-size:12px;letter-spacing:.02em;text-transform:none}
 #leitura .est li.on small{padding:3px 10px}
 #metodo .lpv .tg{margin-top:20px}
 #leitura .lei,#metodo .lpv{position:relative}
-#leitura .lei::before,#metodo .lpv::before{content:"";position:absolute;left:var(--pad);top:-1px;width:28px;height:2px;background:var(--ouro)}
+#leitura .lei::before,#metodo .lpv::before{content:"";position:absolute;left:var(--pad);top:-1px;width:28px;height:2px;background:var(--x-fl)}
 #leitura .est li{border-radius:10px}
 #leitura .est li.on{border-color:var(--pl-bd);background:var(--pl-bg)}
 #leitura .insp{display:inline-flex;align-items:center;gap:6px;margin:0 20px 0;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans)}
@@ -228,12 +239,59 @@ body:has(.ck:not([hidden])) .wa{bottom:calc(150px + env(safe-area-inset-bottom,0
 body:has(.ck:not([hidden])) .bar{transform:translateY(110%)}
 footer button.lk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media print{.wa,.ck{display:none}}
+/* ===== marca 23/12: zero itálico, Terracota (opção A) só em 3 pontos ===== */
+em,i,cite,dfn,var,address{font-style:normal}
+body,h1,h2,h3,.lpl button .l{font-synthesis:none}
+:root{--x-tx:#A34A32;--x-fl:#A34A32}
+:root[data-tema=noite]{--x-tx:#E08A6B;--x-fl:#E08A6B}
+.kick .n0{color:var(--x-tx)}
+.of{border-top:2px solid var(--x-fl)}
+/* Bloco 01: "Aprenda a encontrá-la." letra por letra, uma vez ao abrir */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+h1 em .pw{display:inline-block;white-space:nowrap}
+h1 em .lt{display:inline-block;white-space:pre}
+h1.t1 em .lt{animation:lv-lt .55s var(--ease) both;animation-delay:calc(var(--k) * 40ms + 150ms)}
+@keyframes lv-lt{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+/* Bloco 03: Animação 2 "Documento sendo lavrado" */
+.lpl button .l{display:inline-block;transform-origin:left bottom;transition:transform .5s var(--ease),text-shadow .5s var(--ease)}
+.lpl button[aria-selected=true] .l{transform:scale(1.14);text-shadow:0 0 22px rgba(26,67,49,.28);animation:lv-letra .8s var(--ease)}
+:root[data-tema=noite] .lpl button[aria-selected=true] .l{text-shadow:0 0 22px rgba(143,211,182,.45)}
+.lpl button[aria-selected=true]{box-shadow:inset 0 2px 0 var(--ac)}
+@keyframes lv-letra{from{letter-spacing:.3em;opacity:.35}to{letter-spacing:.06em;opacity:1}}
+#lpv::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ac);transform:scaleX(0);transform-origin:left;opacity:.55}
+#lpv.ok::after{animation:lv-borda 1.1s var(--ease) both}
+@keyframes lv-borda{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#lpv.ok::before{animation:lv-fio .9s var(--ease) .1s both}
+@keyframes lv-fio{from{width:0}to{width:28px}}
+#lpv.ok>*{animation:lv-escreve 1s var(--ease) both}
+#lpv.ok>*:nth-child(2){animation-delay:.18s}
+#lpv.ok>*:nth-child(3){animation-delay:.36s}
+#lpv.ok>*:nth-child(4){animation-delay:.54s}
+@keyframes lv-escreve{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+/* Seção 06: subtítulos proporcionais e garantia ancorada sob as perguntas */
+#duvidas .dois h2{font-size:var(--t3);line-height:1.15}
+#duvidas .dois .regras,#duvidas .dois .faq{margin-top:24px}
+#duvidas .gar{margin-top:24px;padding:20px 24px;border:1px solid var(--ln);border-top:2px solid var(--ac);background:var(--pn)}
+#duvidas .gar b{display:block;margin-bottom:6px;font:400 var(--t5)/1.2 var(--tit);color:var(--ink)}
+@media(min-width:1000px){#duvidas .dois{align-items:stretch}#duvidas .dois>div:last-child{display:flex;flex-direction:column}#duvidas .dois>div:last-child .gar{margin-top:auto}#duvidas .dois>div:last-child .faq{margin-bottom:32px}}
+@media (prefers-reduced-motion:reduce){h1 em .lt,.lpl button .l,#lpv>*,#lpv::before,#lpv::after{animation:none!important;transition:none!important}#lpv::after{transform:none}}
 """
 
-def head(title, desc):
+SITE = 'https://www.sistemalavra.com.br'
+OG = SITE + '/og-lavra.png'  # 1200x630, gerada por tools/og.js
+
+def social(title, desc, path, canonico):
+    # canonical só nas páginas que o Google pode indexar; og: para o cartão do link no WhatsApp e redes
+    c = f'<link rel="canonical" href="{SITE}{path}">' if canonico else ''
+    return c + f'''<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Sistema LAVRA">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{OG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sistema LAVRA · LAVRA Essencial, curso escrito de documentação imobiliária">
+<meta name="twitter:card" content="summary_large_image">'''
+
+def head(title, desc, path=None, canonico=False):
     return f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">
+<meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="{desc}">{social(title, desc, path, canonico) if path else ""}
 <meta name="theme-color" content="#F8F9FA"><script>try{{if(localStorage.getItem("lavra-tema")==="noite")document.documentElement.dataset.tema="noite"}}catch(e){{}}</script>{ICON}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
@@ -246,14 +304,14 @@ def topo(venda=True):
     nav = '<a href="#leitura">A leitura</a><a href="#metodo">O método</a><a href="#recebe">O que você recebe</a><a href="#duvidas">Dúvidas</a>' if venda else ''
     cta = bx('Quero o LAVRA', '#comprar') if venda else bx('Conhecer o curso', '../')
     return f'''<header class="top"><div class="in gut"><a class="logo" href="#topo" aria-label="Sistema LAVRA"><svg aria-hidden="true"><use href="#marca"/></svg><span>Sistema <b>LAVRA</b></span></a>
-<nav class="nav" aria-label="Seções">{nav}</nav><div class="go"><button class="tema" type="button" aria-label="Modo noite" aria-pressed="false" onclick="var r=document.documentElement,n=r.dataset.tema!==\'noite\';if(n)r.dataset.tema=\'noite\';else delete r.dataset.tema;this.setAttribute(\'aria-pressed\',n);this.setAttribute(\'aria-label\',n?\'Modo dia\':\'Modo noite\');try{{localStorage.setItem(\'lavra-tema\',n?\'noite\':\'dia\')}}catch(e){{}}"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="ent" href="#entrar" title="Área do aluno: o link entra quando o curso for publicado">Entrar</a>{cta}</div></div></header>'''
+<nav class="nav" aria-label="Seções">{nav}</nav><div class="go"><button class="tema" type="button" aria-label="Modo noite" aria-pressed="false" onclick="var r=document.documentElement,n=r.dataset.tema!==\'noite\';if(n)r.dataset.tema=\'noite\';else delete r.dataset.tema;this.setAttribute(\'aria-pressed\',n);this.setAttribute(\'aria-label\',n?\'Modo dia\':\'Modo noite\');try{{localStorage.setItem(\'lavra-tema\',n?\'noite\':\'dia\')}}catch(e){{}}"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>{ENTRAR}{cta}</div></div></header>'''
 
 def kick(n, nome):
-    return f'<div class="kick rot rv"><span><b>0{n}</b> · {nome}</span><span class="num">0{n} / 06</span></div>'
+    return f'<div class="kick rot rv"><span><b class="n0">0{n}</b> · {nome}</span><span class="num">0{n} / 06</span></div>'
 
 FOOT = '''<footer><div class="in gut"><div><div class="lg"><svg aria-hidden="true"><use href="#marca"/></svg>Sistema LAVRA</div>
 <p style="margin-top:14px">Curso oferecido por LUMEN&nbsp;DIGITAL&nbsp;LTDA · CNPJ&nbsp;64.109.934/0001-49</p>
-<p>Laura Beltrão · Advogada (OAB/MG) e corretora de imóveis · CRECI-MG nº&nbsp;13359</p>
+<p>Laura Beltrão · Advogada (OAB/MG&nbsp;84.620) e corretora de imóveis · CRECI-MG nº&nbsp;13359</p>
 <p>Sistema L.A.V.R.A. · marca em processo de registro no INPI</p></div>
 <div><p>Não é parecer jurídico. Resultados dependem do caso, do cartório e de quem aplica o método. Documentos exibidos são fictícios, para uso em treino.</p>
 <p><a href="/termos/">Termos de Uso</a> · <a href="/privacidade/">Política de Privacidade</a> · <button type="button" class="lk" data-ck>Cookies</button> · Pagamento e entrega pela Hotmart</p></div></div></footer>'''
@@ -338,16 +396,16 @@ FAQ = [
 EST = [('◆','Penhora AV-4','avaliação especializada'),('◇','Três áreas diferentes','providência a confirmar'),('○','Página 3 ilegível','informação pendente'),('●','Protocolo no RI','providência documentada')]
 
 def venda():
-    h = head('Sistema LAVRA · LAVRA Essencial, curso escrito de documentação imobiliária','Curso escrito em 8 módulos para ler a matrícula e a documentação do imóvel com método.')
+    h = head('Sistema LAVRA · LAVRA Essencial, curso escrito de documentação imobiliária','Curso escrito em 8 módulos para ler a matrícula e a documentação do imóvel com método.', '/', True)
     h += topo(True) + '<main>'
     # 01
     h += f'''<section class="blk hero" id="topo"><div class="in gut">{kick(1,'Abertura')}<div class="g"><div>
 <h1 class="rv">A pendência mora num ato da&nbsp;matrícula. <em>Aprenda a&nbsp;encontrá-la.</em></h1>
 <p class="sub rv">O LAVRA Essencial é um curso escrito, em 8&nbsp;módulos (0 a 7), que ensina corretores e advogados a levantar, analisar e organizar a documentação de um imóvel antes da venda. Com casos fictícios, modelos editáveis e instruções para montar seus assistentes de&nbsp;IA.</p>
 <div class="preco rv"><span class="v num">R$ 297</span><span class="p">à vista (com opção de parcelamento no cartão pela Hotmart)</span></div>
-<div class="acts rv">{bx('Quero o LAVRA Essencial','#comprar')}{bx('Ver o método','#metodo',False)}</div>
+<div class="acts rv">{bx('Quero o LAVRA Essencial',COMPRA)}{bx('Ver o método','#metodo',False)}</div>
 <p class="lema rv">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>
-<div class="ass rv"><img src="{FOTO}" alt="Laura Beltrão" width="48" height="48"><span><b>Laura Beltrão</b> · Advogada (OAB/MG) e corretora de imóveis · CRECI-MG nº&nbsp;13359</span></div></div>
+<div class="ass rv"><img src="{FOTO}" alt="Laura Beltrão" width="48" height="48"><span><b>Laura Beltrão</b> · Advogada (OAB/MG&nbsp;84.620) e corretora de imóveis · CRECI-MG nº&nbsp;13359</span></div></div>
 <ul class="cov rv"><li><b class="num">8</b><span>módulos escritos, do 0 ao 7</span></li><li><b class="num">7</b><span>documentos do caso fictício</span></li><li><b class="num">6</b><span>agentes de leitura</span></li><li><b class="num">13</b><span>rotas de providência</span></li><li><b class="num">27</b><span>UFs no diretório</span></li><li><b class="num">4</b><span>estados da pendência</span></li></ul>
 </div></div></section>'''
     # 02
@@ -382,33 +440,38 @@ def venda():
 <div class="bio rv"><img src="{FOTO}" alt="Laura Beltrão" width="168" height="168">
 <h2>A matrícula conta a história do&nbsp;imóvel. <em>Eu ensino você a&nbsp;ler.</em></h2>
 <p>Eu sou a Laura Beltrão. Sou corretora de imóveis há mais de 30&nbsp;anos e advogada, especialista em Direito Imobiliário. O LAVRA une o olhar de quem vende ao olhar de quem conhece a lei, para você conduzir o negócio com mais cuidado e mais autoridade diante do cliente.</p>
-<p class="cr">Advogada especialista em Direito Imobiliário (OAB/MG) · Corretora de imóveis · CRECI-MG nº&nbsp;13359 · Autora do Sistema&nbsp;LAVRA</p></div>
+<p class="cr">Advogada especialista em Direito Imobiliário (OAB/MG&nbsp;84.620) · Corretora de imóveis · CRECI-MG nº&nbsp;13359 · Autora do Sistema&nbsp;LAVRA</p></div>
 <div class="of rv"><div class="pk"><span class="rot">LAVRA Essencial</span><span class="tag">Curso escrito</span></div>
 <h3>Leia a matrícula inteira antes de o negócio andar.</h3>
 <div class="pr num">R$ 297<small>à vista (com opção de parcelamento no cartão pela Hotmart)</small></div>
 <ul><li>Oito módulos escritos (Módulo 0 ao 7), do primeiro ato ao Dossiê do Imóvel.</li><li>8 áudios explicativos na voz da autora + quadros visuais interativos em todos os módulos (M0 a M7).</li><li>Caso fictício Casa das Paineiras, com 7 documentos para treinar.</li><li>Instruções para montar os 6 agentes de leitura na sua conta de IA.</li><li>13 rotas de providência e diretório das 27 UFs.</li><li>Acesso por 12 meses na área de membros da Hotmart.</li><li>Garantia de 7 dias pela Hotmart.</li></ul>
-{bx('Quero o LAVRA Essencial','#comprar')}<span class="pend">Pendente · link do checkout da Hotmart</span>
+{bx('Quero o LAVRA Essencial',COMPRA)}{PEND}
 <p class="fine">Pagamento e entrega pela Hotmart. Curso escrito com áudios e quadros visuais, sem videoaulas gravadas.</p></div>
 </div></div></section>'''
     # 06
     reg = ''.join(f'<li><span><b>{a}</b> {b}</span></li>' for a,b in REGRAS)
     faq = ''.join(f'<details><summary>{q}<span class="x" aria-hidden="true">+</span></summary><div class="dz"><div><p>{a}</p></div></div></details>' for q,a in FAQ)
     h += f'''<section class="blk alt" id="duvidas"><div class="in gut">{kick(6,'Antes de comprar e dúvidas')}<div class="dois">
-<div><h2 class="rv">Antes de comprar, <em>leia&nbsp;isto.</em></h2><ol class="regras rv" style="margin-top:32px">{reg}</ol>
-<p class="gar rv"><b>Garantia de 7 dias.</b> Entre, leia, abra os modelos. Se não for para você, peça o reembolso em até 7 dias pela Hotmart, sem precisar explicar.</p></div>
-<div><h2 class="rv">Perguntas de quem <em>está chegando.</em></h2><div class="faq rv" style="margin-top:32px">{faq}</div></div></div>
-<div class="fim rv"><h2>Documentação com alma é olhar cada papel <em>como se a casa fosse sua.</em></h2><p class="lema">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>{bx('Quero o LAVRA Essencial · R$ 297 à vista','#comprar')}</div>
+<div><h2 class="rv">Antes de comprar, <em>leia&nbsp;isto.</em></h2><ol class="regras rv">{reg}</ol></div>
+<div><h2 class="rv">Perguntas de quem <em>está chegando.</em></h2><div class="faq rv">{faq}</div>
+<p class="gar rv"><b>Garantia de 7 dias.</b> Entre, leia, abra os modelos. Se não for para você, peça o reembolso em até 7 dias pela Hotmart, sem precisar explicar.</p></div></div>
+<div class="fim rv"><h2>Documentação com alma é olhar cada papel <em>como se a casa fosse sua.</em></h2><p class="lema">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>{bx('Quero o LAVRA Essencial · R$ 297 à vista',COMPRA)}</div>
 </div></section></main>'''
     h += FOOT
     h += f'<div class="bar" aria-hidden="false"><span class="v num">R$ 297<small>à vista</small></span>{bx("Quero o LAVRA","#comprar")}</div>'
     h += f'<script>{JS_BASE}</script><script>{JS_MAT}</script><script>{JS_MET}</script>'
+    h += r"""<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h1=document.querySelector('h1'),em=h1&&h1.querySelector('em');
+if(em){var txt=em.textContent;h1.setAttribute('aria-label',h1.textContent.replace(/\u00a0/g,' '));var k=0,o='<span class="sr">'+txt+'</span><span aria-hidden="true">';
+txt.split(' ').forEach(function(w,wi){if(wi)o+=' ';o+='<span class="pw">';for(var c of w){o+='<span class="lt" style="--k:'+(k++)+'">'+c+'</span>'}o+='</span>'});
+em.innerHTML=o+'</span>';if(!rm)h1.classList.add('t1')}
+var v=document.getElementById('lpv');if(v&&!rm)new MutationObserver(function(){if(v.children.length){v.classList.remove('ok');void v.offsetWidth;v.classList.add('ok')}}).observe(v,{childList:true})})();</script>"""
     # sanfona suave: fechar com animação
     h += r'''<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;[].forEach.call(document.querySelectorAll('details'),function(d){var s=d.querySelector('summary');s.addEventListener('click',function(e){if(d.open){e.preventDefault();d.querySelector('.dz').style.gridTemplateRows='0fr';d.classList.add('fx');setTimeout(function(){d.open=false;d.querySelector('.dz').style.gridTemplateRows=''},420)}else{d.open=true;e.preventDefault();var z=d.querySelector('.dz');z.style.gridTemplateRows='0fr';requestAnimationFrame(function(){requestAnimationFrame(function(){z.style.gridTemplateRows=''})})}})})})();</script>'''
     h += '</body></html>'
     return h
 
 def captura():
-    h = head('Sistema LAVRA · Matrícula de treino 18.742 grátis','Baixe grátis a Matrícula de treino 18.742 e o Checklist de certidões do Sistema L.A.V.R.A.')
+    h = head('Sistema LAVRA · Matrícula de treino 18.742 grátis','Baixe grátis a Matrícula de treino 18.742 e o Checklist de certidões do Sistema L.A.V.R.A.', '/captura/')
     h += topo(False) + '<main>'
     h += f'''<section class="blk hero cap" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Grátis</b> · Material de treino</span><span>L·A·V·R·A · Documentação com alma</span></div><div class="g"><div>
 <h1 class="rv">Leia uma matrícula de verdade, ato por ato, <em>antes do seu próximo cliente.</em></h1>
@@ -462,8 +525,8 @@ def md(path):
     if inlist: out.append('</ul>')
     return '\n'.join(out)
 
-def legal(arq, titulo):
-    h = head(titulo + ' · Sistema LAVRA', titulo + ' do curso LAVRA Essencial, oferecido por LUMEN DIGITAL LTDA.')
+def legal(arq, titulo, path):
+    h = head(titulo + ' · Sistema LAVRA', titulo + ' do curso LAVRA Essencial, oferecido por LUMEN DIGITAL LTDA.', path, True)
     h += topo(False) + f'<main><section class="blk hero" id="topo"><div class="in gut"><article class="leg">{md(os.path.join(LEGAL, arq))}</article></div></section></main>'
     h += FOOT + '</body></html>'
     return h
@@ -493,11 +556,32 @@ document.addEventListener('focusout',function(){document.body.classList.remove('
 })();</script>"""
 
 PAGS = {'index.html': venda, 'captura/index.html': captura, 'obrigado/index.html': obrigado,
-        'termos/index.html': lambda: legal('Termos-de-Uso-LAVRA.md','Termos de Uso'),
-        'privacidade/index.html': lambda: legal('Politica-de-Privacidade-LAVRA.md','Política de Privacidade')}
-for base in ('', 'previa-verde'):
-    for rel, fn in PAGS.items():
-        if base and rel.split('/')[0] in ('termos','privacidade','obrigado'): continue
-        dst = os.path.join(ROOT, base, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
-        open(dst, 'w').write(fn().replace('</body></html>', EXTRA + '</body></html>'))
+        'termos/index.html': lambda: legal('Termos-de-Uso-LAVRA.md','Termos de Uso','/termos/'),
+        'privacidade/index.html': lambda: legal('Politica-de-Privacidade-LAVRA.md','Política de Privacidade','/privacidade/')}
+for rel, fn in PAGS.items():
+    dst = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, 'w').write(fn().replace('</body></html>', EXTRA + '</body></html>'))
 print('ok')
+
+# Google: só estas páginas podem ser indexadas. As outras seguem com noindex (aqui e no vercel.json).
+NOINDEX = '<meta name="robots" content="noindex,nofollow">'
+for rel in ('index.html', 'privacidade/index.html', 'termos/index.html'):
+    dst = os.path.join(ROOT, rel); pag = open(dst).read()
+    assert pag.count(NOINDEX) == 1, rel
+    open(dst, 'w').write(pag.replace(NOINDEX, ''))
+
+def nao_achei():
+    h = head('Página não encontrada · Sistema LAVRA', 'Este endereço não existe no site do Sistema LAVRA.')
+    # links a partir da raiz: a 404 aparece em qualquer endereço
+    h += topo(False).replace('href="../"', 'href="/"').replace('href="#topo"', 'href="/"')
+    h += f"""<main><section class="blk hero" id="topo"><div class="in gut"><div class="kick rot rv"><span><b>Erro 404</b> · Página não encontrada</span></div><div class="obr">
+<h1 class="rv">Esta página <em>não foi localizada.</em></h1>
+<p class="sub rv">O endereço pode ter mudado ou ter sido digitado com algum erro. Volte ao início para encontrar o que você procura.</p>
+<div class="acts rv">{bx('Voltar ao início', '/')}{bx('Ver o método', '/#metodo', False)}</div>
+</div></div></section></main>"""
+    return h + FOOT + f'<script>{JS_BASE}</script>' + EXTRA + '</body></html>'
+
+open(os.path.join(ROOT, '404.html'), 'w').write(nao_achei())
+
+open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in ('/', '/termos/', '/privacidade/')) + '</urlset>\n')
