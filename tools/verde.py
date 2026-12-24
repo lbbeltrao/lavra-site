@@ -135,14 +135,14 @@ body,.top,.blk,.mt,.lp,.of,.est li,.gar{transition:background-color .5s var(--ea
 .lpv p{margin-top:16px;max-width:34em;text-wrap:pretty}
 .lpv .tg{display:inline-block;margin-top:18px;padding:4px 12px;background:var(--mn);color:var(--ac);font-size:14px;justify-self:start}
 /* plaquinha A · Pílula menta (amostra interativa: matrícula e método) */
-:root{--pl-bg:#F0F8F4;--pl-bd:#2E7D5B;--pl-tx:#276E50;--ouro:#C2A14D}
-:root[data-tema=noite]{--pl-bg:rgba(143,211,182,.10);--pl-bd:#8FD3B6;--pl-tx:#8FD3B6}
+:root{--pl-bg:var(--mn);--pl-bd:var(--ac);--pl-tx:var(--ac)}
+:root[data-tema=noite]{--pl-bg:var(--mn);--pl-bd:var(--ac);--pl-tx:var(--ac)}
 #leitura .cab .tag,#metodo .lpv .tg,#leitura .est li.on small{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans);letter-spacing:.02em;text-transform:none}
 #leitura .est li small{font-size:12px;letter-spacing:.02em;text-transform:none}
 #leitura .est li.on small{padding:3px 10px}
 #metodo .lpv .tg{margin-top:20px}
 #leitura .lei,#metodo .lpv{position:relative}
-#leitura .lei::before,#metodo .lpv::before{content:"";position:absolute;left:var(--pad);top:-1px;width:28px;height:2px;background:var(--ouro)}
+#leitura .lei::before,#metodo .lpv::before{content:"";position:absolute;left:var(--pad);top:-1px;width:28px;height:2px;background:var(--x-fl)}
 #leitura .est li{border-radius:10px}
 #leitura .est li.on{border-color:var(--pl-bd);background:var(--pl-bg)}
 #leitura .insp{display:inline-flex;align-items:center;gap:6px;margin:0 20px 0;padding:4px 12px;border-radius:999px;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-tx);font:600 12px/1.3 var(--sans)}
@@ -239,6 +239,42 @@ body:has(.ck:not([hidden])) .wa{bottom:calc(150px + env(safe-area-inset-bottom,0
 body:has(.ck:not([hidden])) .bar{transform:translateY(110%)}
 footer button.lk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 @media print{.wa,.ck{display:none}}
+/* ===== marca 23/12: zero itálico, Terracota (opção A) só em 3 pontos ===== */
+em,i,cite,dfn,var,address{font-style:normal}
+body,h1,h2,h3,.lpl button .l{font-synthesis:none}
+:root{--x-tx:#A34A32;--x-fl:#A34A32}
+:root[data-tema=noite]{--x-tx:#E08A6B;--x-fl:#E08A6B}
+.kick b{color:var(--x-tx)}
+.of{border-top:2px solid var(--x-fl)}
+/* Bloco 01: "Aprenda a encontrá-la." letra por letra, uma vez ao abrir */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+h1 em .pw{display:inline-block;white-space:nowrap}
+h1 em .lt{display:inline-block;white-space:pre}
+h1.t1 em .lt{animation:lv-lt .55s var(--ease) both;animation-delay:calc(var(--k) * 40ms + 150ms)}
+@keyframes lv-lt{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+/* Bloco 03: Animação 2 "Documento sendo lavrado" */
+.lpl button .l{display:inline-block;transform-origin:left bottom;transition:transform .5s var(--ease),text-shadow .5s var(--ease)}
+.lpl button[aria-selected=true] .l{transform:scale(1.14);text-shadow:0 0 22px rgba(26,67,49,.28);animation:lv-letra .8s var(--ease)}
+:root[data-tema=noite] .lpl button[aria-selected=true] .l{text-shadow:0 0 22px rgba(143,211,182,.45)}
+.lpl button[aria-selected=true]{box-shadow:inset 0 2px 0 var(--ac)}
+@keyframes lv-letra{from{letter-spacing:.3em;opacity:.35}to{letter-spacing:.06em;opacity:1}}
+#lpv::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--x-fl);transform:scaleX(0);transform-origin:left;opacity:.55}
+#lpv.ok::after{animation:lv-borda 1.1s var(--ease) both}
+@keyframes lv-borda{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#lpv.ok::before{animation:lv-fio .9s var(--ease) .1s both}
+@keyframes lv-fio{from{width:0}to{width:28px}}
+#lpv.ok>*{animation:lv-escreve 1s var(--ease) both}
+#lpv.ok>*:nth-child(2){animation-delay:.18s}
+#lpv.ok>*:nth-child(3){animation-delay:.36s}
+#lpv.ok>*:nth-child(4){animation-delay:.54s}
+@keyframes lv-escreve{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+/* Seção 06: subtítulos proporcionais e garantia ancorada sob as perguntas */
+#duvidas .dois h2{font-size:var(--t3);line-height:1.15}
+#duvidas .dois .regras,#duvidas .dois .faq{margin-top:24px}
+#duvidas .gar{margin-top:24px;padding:20px 24px;border:1px solid var(--ln);border-top:2px solid var(--ac);background:var(--pn)}
+#duvidas .gar b{display:block;margin-bottom:6px;font:400 var(--t5)/1.2 var(--tit);color:var(--ink)}
+@media(min-width:1000px){#duvidas .dois{align-items:stretch}#duvidas .dois>div:last-child{display:flex;flex-direction:column}#duvidas .dois>div:last-child .gar{margin-top:auto}#duvidas .dois>div:last-child .faq{margin-bottom:32px}}
+@media (prefers-reduced-motion:reduce){h1 em .lt,.lpl button .l,#lpv>*,#lpv::before,#lpv::after{animation:none!important;transition:none!important}#lpv::after{transform:none}}
 """
 
 def head(title, desc):
@@ -405,14 +441,19 @@ def venda():
     reg = ''.join(f'<li><span><b>{a}</b> {b}</span></li>' for a,b in REGRAS)
     faq = ''.join(f'<details><summary>{q}<span class="x" aria-hidden="true">+</span></summary><div class="dz"><div><p>{a}</p></div></div></details>' for q,a in FAQ)
     h += f'''<section class="blk alt" id="duvidas"><div class="in gut">{kick(6,'Antes de comprar e dúvidas')}<div class="dois">
-<div><h2 class="rv">Antes de comprar, <em>leia&nbsp;isto.</em></h2><ol class="regras rv" style="margin-top:32px">{reg}</ol>
-<p class="gar rv"><b>Garantia de 7 dias.</b> Entre, leia, abra os modelos. Se não for para você, peça o reembolso em até 7 dias pela Hotmart, sem precisar explicar.</p></div>
-<div><h2 class="rv">Perguntas de quem <em>está chegando.</em></h2><div class="faq rv" style="margin-top:32px">{faq}</div></div></div>
+<div><h2 class="rv">Antes de comprar, <em>leia&nbsp;isto.</em></h2><ol class="regras rv">{reg}</ol></div>
+<div><h2 class="rv">Perguntas de quem <em>está chegando.</em></h2><div class="faq rv">{faq}</div>
+<p class="gar rv"><b>Garantia de 7 dias.</b> Entre, leia, abra os modelos. Se não for para você, peça o reembolso em até 7 dias pela Hotmart, sem precisar explicar.</p></div></div>
 <div class="fim rv"><h2>Documentação com alma é olhar cada papel <em>como se a casa fosse sua.</em></h2><p class="lema">A IA prepara. Você confere. A decisão é&nbsp;humana.</p>{bx('Quero o LAVRA Essencial · R$ 297 à vista',COMPRA)}</div>
 </div></section></main>'''
     h += FOOT
     h += f'<div class="bar" aria-hidden="false"><span class="v num">R$ 297<small>à vista</small></span>{bx("Quero o LAVRA","#comprar")}</div>'
     h += f'<script>{JS_BASE}</script><script>{JS_MAT}</script><script>{JS_MET}</script>'
+    h += r"""<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,h1=document.querySelector('h1'),em=h1&&h1.querySelector('em');
+if(em){var txt=em.textContent;h1.setAttribute('aria-label',h1.textContent.replace(/\u00a0/g,' '));var k=0,o='<span class="sr">'+txt+'</span><span aria-hidden="true">';
+txt.split(' ').forEach(function(w,wi){if(wi)o+=' ';o+='<span class="pw">';for(var c of w){o+='<span class="lt" style="--k:'+(k++)+'">'+c+'</span>'}o+='</span>'});
+em.innerHTML=o+'</span>';if(!rm)h1.classList.add('t1')}
+var v=document.getElementById('lpv');if(v&&!rm)new MutationObserver(function(){if(v.children.length){v.classList.remove('ok');void v.offsetWidth;v.classList.add('ok')}}).observe(v,{childList:true})})();</script>"""
     # sanfona suave: fechar com animação
     h += r'''<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;[].forEach.call(document.querySelectorAll('details'),function(d){var s=d.querySelector('summary');s.addEventListener('click',function(e){if(d.open){e.preventDefault();d.querySelector('.dz').style.gridTemplateRows='0fr';d.classList.add('fx');setTimeout(function(){d.open=false;d.querySelector('.dz').style.gridTemplateRows=''},420)}else{d.open=true;e.preventDefault();var z=d.querySelector('.dz');z.style.gridTemplateRows='0fr';requestAnimationFrame(function(){requestAnimationFrame(function(){z.style.gridTemplateRows=''})})}})})})();</script>'''
     h += '</body></html>'
