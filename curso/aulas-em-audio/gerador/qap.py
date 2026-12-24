@@ -3,23 +3,23 @@ from q2 import head, flip, lavra_line, MODS
 FOTO = open("foto.b64").read().strip()
 ST = '''<style>
 .ap1{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(10px,4vw,40px) 0}
-.ap1 .ft{width:clamp(150px,22vw,260px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 2px var(--menta),var(--sh2)}
+.ap1 .ft{width:clamp(150px,22vw,260px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--card);box-shadow:0 0 0 2px var(--menta),var(--sh2)}
 .ap1 .ft img{width:100%;height:100%;object-fit:cover;display:block}
 .ap1 h1{font-size:clamp(40px,6vw,80px)}
 .cred{list-style:none;margin-top:18px;display:grid;gap:10px}
-.cred li{background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:12px 16px;display:flex;gap:12px;align-items:center}
+.cred li{background:var(--card);border:1px solid var(--borda);box-shadow:var(--sh);padding:12px 16px;display:flex;gap:12px;align-items:center}
 .cred .n-amb{font-weight:700}
 .pb3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;list-style:none}.pb3 li{display:flex;gap:12px;align-items:baseline}
 .dois-ap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .mods8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;list-style:none}
-.mods8 li{background:#fff;border:1px solid var(--borda);box-shadow:var(--sh);padding:12px;min-height:76px}
+.mods8 li{background:var(--card);border:1px solid var(--borda);box-shadow:var(--sh);padding:12px;min-height:76px}
 .mods8 .nm{display:block;font-weight:700;color:var(--verde);font-size:13px;letter-spacing:.08em}
 .mods8 .nt{display:block;font-family:var(--serif);font-size:17px;line-height:1.2;color:var(--graf);margin-top:4px}
 .fecho{text-align:center;padding:clamp(30px,8vw,90px) 0}
-.fecho .ft2{width:96px;height:96px;border-radius:50%;overflow:hidden;margin:0 auto 22px;border:4px solid #fff;box-shadow:0 0 0 2px var(--menta)}
+.fecho .ft2{width:96px;height:96px;border-radius:50%;overflow:hidden;margin:0 auto 22px;border:4px solid var(--card);box-shadow:0 0 0 2px var(--menta)}
 .fecho .ft2 img{width:100%;height:100%;object-fit:cover}
 .fecho h1{font-size:clamp(38px,6vw,76px)}
-.btn-ir{display:inline-flex;align-items:center;gap:12px;margin-top:28px;background:var(--verde);color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;min-height:48px}
+.btn-ir{display:inline-flex;align-items:center;gap:12px;margin-top:28px;background:var(--verde);color:var(--on);text-decoration:none;font-weight:600;padding:14px 20px;min-height:48px}
 .btn-ir b{display:inline-block;transition:transform .3s var(--ease)}.btn-ir:hover b{transform:translateX(5px)}
 @media(max-width:700px){.ap1{grid-template-columns:1fr;justify-items:start}.pb3{grid-template-columns:1fr}.dois-ap{grid-template-columns:1fr}.mods8{grid-template-columns:repeat(2,1fr)}}
 </style>'''

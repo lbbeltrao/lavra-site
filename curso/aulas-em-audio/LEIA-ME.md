@@ -30,3 +30,5 @@ Correção de 15/12: a página agora reconhece o áudio mesmo quando ele carrega
 Imagens de conferência: previas-v5/. Régua 1366/390/360: 0 problemas.
 
 Status: PRÉVIA PRIVADA. Nada publicado no domínio. A pasta versao-1-antiga guarda a primeira versão.
+
+Marca (24/12): paleta do site novo (verde-floresta, terracota só em números e alertas), Marcellus e Archivo retas, modo noite no botão da lua. A aula abre sempre no dia e o aparelho lembra a escolha. Áudios e textos não mudaram. Régua 1366/390/360, dia e noite: 0 problemas.
